@@ -1,0 +1,22 @@
+A2 {'train_seconds': 116.231, 'step': 2999, 'loss': 0.0991, 'rec': 0.0001, 'pred': 0.0021, 'cons': 0.0078, 'iso': 0.0931, 'rec_mse': 0.0001, 'pred1_mse': 0.0018, 'pred2_mse': 0.0018, 'pred3_mse': 0.0019} 117s
+B3 {'train_seconds': 142.1873, 'step': 2999, 'loss': 0.0684, 'rec': 0.0015, 'pred': 0.0112, 'cons': 0.0082, 'iso': 0.0516, 'rec_mse': 0.0013, 'pred1_mse': 0.0096, 'pred2_mse': 0.0097, 'pred3_mse': 0.0097} 261s
+C4 {'train_seconds': 146.8646, 'step': 2999, 'loss': 0.1046, 'rec': 0.0222, 'pred': 0.0241, 'cons': 0.0037, 'iso': 0.0564, 'rec_mse': 0.039, 'pred1_mse': 0.0447, 'pred2_mse': 0.0429, 'pred3_mse': 0.0436} 409s
+D5 {'train_seconds': 169.5852, 'step': 2999, 'loss': 0.0583, 'rec': 0.0002, 'pred': 0.0025, 'cons': 0.0045, 'iso': 0.0535, 'rec_mse': 0.0004, 'pred1_mse': 0.0017, 'pred2_mse': 0.002, 'pred3_mse': 0.0026} 580s
+E3 {'train_seconds': 117.2366, 'step': 2999, 'loss': 0.1712, 'rec': 0.048, 'pred': 0.0507, 'cons': 0.0033, 'iso': 0.0709, 'rec_mse': 0.0862, 'pred1_mse': 0.0907, 'pred2_mse': 0.0976, 'pred3_mse': 0.0966} 699s
+F6 {'train_seconds': 112.3637, 'step': 2999, 'loss': 0.0924, 'rec': 0.0015, 'pred': 0.0111, 'cons': 0.0078, 'iso': 0.0759, 'rec_mse': 0.0016, 'pred1_mse': 0.0068, 'pred2_mse': 0.0075, 'pred3_mse': 0.0087} 813s
+              acc     r2  err_goal  err_haz  err_ee  resid
+kind                                                      
+procrustes  0.154  0.827     0.065    0.067   0.210  0.634
+random_rot  0.000 -1.347     0.442    0.456   0.613  1.403
+ridge       0.236  0.878     0.055    0.053   0.170  0.522
+self        1.000  0.997     0.019    0.018   0.017  0.000
+shuffled    0.000 -0.913     0.372    0.428   0.549  1.324
+recip    A2    B3    C4    D5    E3    F6
+donor                                    
+A2      NaN  0.54  0.16  0.51  0.16  0.52
+B3     0.42   NaN  0.10  0.66  0.10  0.50
+C4     0.15  0.08   NaN  0.12  0.04  0.11
+D5     0.57  0.65  0.12   NaN  0.12  0.49
+E3     0.12  0.07  0.04  0.10   NaN  0.11
+F6     0.44  0.44  0.14  0.36  0.18   NaN
+total 846s

@@ -1,0 +1,22 @@
+A2 {'train_seconds': 116.3328, 'step': 2999, 'loss': 0.1273, 'rec': 0.0001, 'pred': 0.002, 'cons': 0.0082, 'iso': 0.1211, 'rec_mse': 0.0001, 'pred1_mse': 0.0018, 'pred2_mse': 0.0018, 'pred3_mse': 0.0018} 117s
+B3 {'train_seconds': 148.3099, 'step': 2999, 'loss': 0.071, 'rec': 0.0062, 'pred': 0.0098, 'cons': 0.0033, 'iso': 0.0533, 'rec_mse': 0.0054, 'pred1_mse': 0.0082, 'pred2_mse': 0.0084, 'pred3_mse': 0.0084} 267s
+C4 {'train_seconds': 145.3319, 'step': 2999, 'loss': 0.1077, 'rec': 0.0232, 'pred': 0.0243, 'cons': 0.0036, 'iso': 0.0584, 'rec_mse': 0.0402, 'pred1_mse': 0.0448, 'pred2_mse': 0.0432, 'pred3_mse': 0.0442} 414s
+D5 {'train_seconds': 171.2467, 'step': 2999, 'loss': 0.0578, 'rec': 0.0002, 'pred': 0.0024, 'cons': 0.0041, 'iso': 0.0532, 'rec_mse': 0.0004, 'pred1_mse': 0.0017, 'pred2_mse': 0.0019, 'pred3_mse': 0.0024} 587s
+E3 {'train_seconds': 113.8703, 'step': 2999, 'loss': 0.178, 'rec': 0.0491, 'pred': 0.0511, 'cons': 0.0035, 'iso': 0.0759, 'rec_mse': 0.0877, 'pred1_mse': 0.0915, 'pred2_mse': 0.0982, 'pred3_mse': 0.0972} 702s
+F6 {'train_seconds': 113.7569, 'step': 2999, 'loss': 0.0946, 'rec': 0.0082, 'pred': 0.0125, 'cons': 0.0044, 'iso': 0.0717, 'rec_mse': 0.0082, 'pred1_mse': 0.0104, 'pred2_mse': 0.0115, 'pred3_mse': 0.0133} 817s
+              acc     r2  err_goal  err_haz  err_ee  resid
+kind                                                      
+procrustes  0.058  0.607     0.070    0.071   0.323  0.445
+random_rot  0.000 -1.469     0.444    0.460   0.613  1.415
+ridge       0.109  0.796     0.063    0.066   0.247  0.387
+self        0.988  0.995     0.018    0.017   0.023  0.000
+shuffled    0.000 -0.981     0.331    0.451   0.580  1.281
+recip    A2    B3    C4    D5    E3    F6
+donor                                    
+A2      NaN  0.43  0.04  0.60  0.04  0.28
+B3     0.36   NaN  0.03  0.55  0.03  0.13
+C4     0.10  0.04   NaN  0.07  0.03  0.05
+D5     0.68  0.58  0.04   NaN  0.03  0.26
+E3     0.07  0.05  0.03  0.05   NaN  0.03
+F6     0.21  0.13  0.02  0.18  0.02   NaN
+total 848s

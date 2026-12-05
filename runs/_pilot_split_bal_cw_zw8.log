@@ -1,0 +1,2 @@
+A2 {'train_seconds': 71.4625, 'step': 2999, 'loss': 0.1005, 'rec': 0.0001, 'pred': 0.002, 'cons': 0.0077, 'iso': 0.0945, 'rec_mse': 0.0001, 'pred1_mse': 0.0018, 'pred2_mse': 0.0018, 'pred3_mse': 0.0018} 73s
+B3 {'train_seconds': 70.4612, 'step': 2999, 'loss': 0.0608, 'rec': 0.0003, 'pred': 0.0104, 'cons': 0.008, 'iso': 0.0457, 'rec_mse': 0.0003, 'pred1_mse': 0.0093, 'pred2_mse': 0.0089, 'pred3_mse': 0.0088} 146s

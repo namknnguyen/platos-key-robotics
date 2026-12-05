@@ -1,0 +1,22 @@
+A2 {'train_seconds': 84.3724, 'step': 2999, 'loss': 0.1147, 'rec': 0.0001, 'pred': 0.0018, 'cons': 0.0083, 'iso': 0.1086, 'rec_mse': 0.0001, 'pred1_mse': 0.0018, 'pred2_mse': 0.0019, 'pred3_mse': 0.0019} 85s
+B3 {'train_seconds': 91.6128, 'step': 2999, 'loss': 0.0658, 'rec': 0.0012, 'pred': 0.0094, 'cons': 0.0081, 'iso': 0.0511, 'rec_mse': 0.0012, 'pred1_mse': 0.0095, 'pred2_mse': 0.0094, 'pred3_mse': 0.0094} 178s
+C4 {'train_seconds': 96.3246, 'step': 2999, 'loss': 0.1355, 'rec': 0.0361, 'pred': 0.0393, 'cons': 0.0033, 'iso': 0.0584, 'rec_mse': 0.0355, 'pred1_mse': 0.0423, 'pred2_mse': 0.0407, 'pred3_mse': 0.042} 276s
+D5 {'train_seconds': 84.113, 'step': 2999, 'loss': 0.0625, 'rec': 0.0002, 'pred': 0.0017, 'cons': 0.0045, 'iso': 0.0584, 'rec_mse': 0.0002, 'pred1_mse': 0.0015, 'pred2_mse': 0.0017, 'pred3_mse': 0.0022} 361s
+E3 {'train_seconds': 90.3472, 'step': 2999, 'loss': 0.2424, 'rec': 0.0768, 'pred': 0.0923, 'cons': 0.0044, 'iso': 0.0711, 'rec_mse': 0.0771, 'pred1_mse': 0.0934, 'pred2_mse': 0.0988, 'pred3_mse': 0.0989} 452s
+F6 {'train_seconds': 105.7012, 'step': 2999, 'loss': 0.087, 'rec': 0.0009, 'pred': 0.0069, 'cons': 0.0074, 'iso': 0.0754, 'rec_mse': 0.0012, 'pred1_mse': 0.0064, 'pred2_mse': 0.0071, 'pred3_mse': 0.0082} 559s
+              acc     r2  err_goal  err_haz  err_ee  resid
+kind                                                      
+procrustes  0.018  0.033     0.071    0.070   0.547  0.708
+random_rot  0.000 -1.373     0.456    0.446   0.595  1.411
+ridge       0.034  0.647     0.060    0.057   0.338  0.542
+self        0.998  0.996     0.017    0.016   0.018  0.000
+shuffled    0.000 -1.179     0.381    0.424   0.583  1.362
+recip    A2    B3   C4    D5    E3    F6
+donor                                   
+A2      NaN  0.54  0.0  0.53  0.00  0.50
+B3     0.43   NaN  0.0  0.65  0.00  0.52
+C4     0.01  0.01  NaN  0.02  0.01  0.02
+D5     0.61  0.69  0.0   NaN  0.00  0.48
+E3     0.02  0.02  0.0  0.02   NaN  0.02
+F6     0.41  0.45  0.0  0.32  0.00   NaN
+total 587s
