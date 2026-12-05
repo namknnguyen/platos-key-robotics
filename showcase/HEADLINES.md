@@ -8,7 +8,7 @@ is worth going, where the hazard is) into a brand-new body through one closed-fo
 from its first run, with **zero task labels of its own**.
 
 All results are in simulation. Each number below is copied from the audited report (`REPORT.md`, section in brackets),
-where every number is checked against saved run files by `evidence/` (112 checks, 0 failures).
+where every number is checked against saved run files by `evidence/` (121 checks of 866 numbers, 0 failures).
 
 ## The headlines
 
@@ -45,6 +45,13 @@ where every number is checked against saved run files by `evidence/` (112 checks
 8. **It is instant.** The key is one rotation and one scale, fitted in closed form with no gradient steps: a median
    **0.37 ms** in the head-start race and 0.50 ms per robot in the 20-robot sweep. Bringing up a new robot took a median
    262 s of play and world-model training plus 2.1 s of calibration. [§4.7, §4.9]
+
+9. **Bodies transfer too (exploratory).** With a second key for the body part of the latent, a robot steered with
+   another robot's entire world model, its dynamics included: the fleet's D5 arm with each of three sensors succeeded in
+   **59.4%** of episodes, against 35.7% for the straight line, 34.3% with the body key replaced by a random rotation and
+   1.4% with both keys random, better than all three in **12 of 12** pair-seeds. Between two similar but different
+   3-link arms (B3, E3): 49.5% against 34.5%, in 4 of 4 pair-seeds. The new robot still trains its own encoder; the keys
+   map it into the donor's frame. [§4.12]
 
 ## Where to see it
 

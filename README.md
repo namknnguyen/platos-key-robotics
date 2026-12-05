@@ -62,6 +62,8 @@ Headlines (all in simulation; every number is copied from [`REPORT.md`](REPORT.m
 - **Labels and practice saved:** a from-scratch head needed 300 of the robot's own labels to match the key; after only 25
   practice runs the keyed robot succeeded in 43.1% of episodes against 30.1% with its own 1,025 labelled states.
 - **Instant:** one closed-form rotation, fitted in a median 0.37 ms.
+- **Bodies transfer too (exploratory):** with a second key for the body, a robot steered with another robot's whole
+  world model, dynamics included: 59.4% against 35.7% for the straight line, better than every control in 12 of 12 pair-seeds.
 
 The full report, [`REPORT.md`](REPORT.md), has every result (including what did not work), the method, the limits and
 the provenance of each number; [`evidence/index.html`](evidence/index.html) (open in a browser) traces each claim to its

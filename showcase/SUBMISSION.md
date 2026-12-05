@@ -10,7 +10,7 @@ each criterion /10, equal weight. All numbers below are copied from `REPORT.md` 
   routine, lets a brand-new robot body reuse its fleet's learned value and safety knowledge with zero task labels.
 - **Repo link:** the GitHub repo (currently private: make it public or share it before submitting; see "Before going
   public" below).
-- **3-minute video:** unlisted YouTube: `FINAL/platos_key_film.mp4` (2:45, no voice-over; kinetic text, animated arms,
+- **3-minute video:** unlisted YouTube: `FINAL/platos_key_film.mp4` (2:53, no voice-over; kinetic text, animated arms,
   real latent data and simulation clips, original synthesized music). Thumbnail and description: `FINAL/README.md`.
 - **Slides (backup):** must be a live Google Slides / Canva / Pitch / Figma link. Import `showcase/video/slides/` PNGs
   (one per slide) or `showcase/deck.pptx` into Google Slides.
@@ -21,7 +21,7 @@ each criterion /10, equal weight. All numbers below are copied from `REPORT.md` 
 | Criterion | What earns the 8 ("anchor") | Our evidence |
 |---|---|---|
 | **Problem worth solving** | "A gap only their outside field could see; insiders say 'huh, true'" | The brief says every robot has different joints, sensors, compute and physics. So everything a robot learns (where the goal is worth going, where the hazard is) is locked to its body, and every new robot relearns it through its own failures. Our idea comes from LLM interpretability (Plato's Key, Hazy Research, 25 Nov 2026: two language models store a fact so similarly that one rotation maps one onto the other). We show robot world models behave the same way. It answers two of the organisers' questions: "What breaks at robot 100 that did not break at robot 1?" and "How does every run make the next run better?" |
-| **Degree of difficulty** | "You wouldn't have believed it could be done in a day" | Built from scratch today: world-model pipeline, closed-form key, KeyRing, label-free read-back gate, latent MPC. Pre-registered hypotheses tested on fresh seeds; 60 of 60 pair-seeds; 20 never-seen robot designs trained and evaluated on Antioch; real UR5e / Franka Panda / SO-101 kinematics in 3-D; a practice-budget lane and a pixel lane; 112 automated checks tie all 773 numbers in the report to saved runs. |
+| **Degree of difficulty** | "You wouldn't have believed it could be done in a day" | Built from scratch today: world-model pipeline, closed-form key, KeyRing, label-free read-back gate, latent MPC. Pre-registered hypotheses tested on fresh seeds; 60 of 60 pair-seeds; 20 never-seen robot designs trained and evaluated on Antioch; real UR5e / Franka Panda / SO-101 kinematics in 3-D; five research lanes (3-D arms, pixels, practice budget, RL, body transfer: a robot steering with another robot's whole world model, 59.4% vs 35.7%, 12 of 12 pair-seeds); 121 automated checks tie all 866 numbers in the report to saved runs. |
 | **Fun** | "The room laughs or gasps, and judges ask to try it themselves" | A judge designs a robot (links, base, sensor) and watches it get keyed in and steer around the hot plate, side by side with the same robot on a random rotation driving into it. |
 | **Live demo** | "Live, first try, end to end" | `demo/bring_up_new_robot.py` runs the whole loop live on a laptop: random play, world-model training, calibration, key fit, gate, 50 to 100 zero-label episodes, side-by-side animation. With the fleet's KeyRing cached, a full bring-up took 145 s before rendering while another job shared the laptop (sweep robot 05 re-run, `showcase/videos/sweep_demo_runs/152433/summary.json`). Stop other jobs before pitching. |
 
@@ -39,7 +39,8 @@ ran there. Our simulator is our own kinematic arm world, run on Antioch compute 
 locked inside its body), the outside-field insight (Plato's Key from language-model interpretability, shown with real
 latents of two fleet robots), the live-demo robot (67% vs 0%), the fleet results (67.1% vs 35.5%, hazard 12.5% vs
 62.1%, 60/60), 20 never-seen robots on Antioch (all 19 cleared by the gate beat both baselines), Franka Panda in 3-D
-(69.3% vs its own labelled 61.5%), labels and practice saved, and what was built today. Scene-by-scene list with
+(69.3% vs its own labelled 61.5%), bodies transfer too (59.4% vs 35.7%, 12 of 12 pair-seeds, exploratory), labels and
+practice saved, and what was built today. Scene-by-scene list with
 sources: `FINAL/README.md`. The earlier narrated draft used a synthetic voice and was removed.
 
 ## Live pitch run-of-show (3 min + 2 min Q&A)

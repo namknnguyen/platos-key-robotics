@@ -48,9 +48,13 @@ Open the animation: `open demo/out/<time>/episode_0.gif` (left: the key; right: 
 **2:30 Built today (20 s) [slides 8, 10]**
 "On Antioch we generated twenty random robot designs: the gate cleared 19 and all 19 beat both baselines [§4.9]. On Franka
 Panda kinematics the fleet's knowledge beat the Panda's own fully labelled model, 69.3% to 61.5% [§4.8]. All built today,
-with pre-registered tests and 112 automated checks tying every number to its run."
+with pre-registered tests and 121 automated checks tying every number to its run."
 
 **2:50 Close (10 s) [slide 11]** "Every robot you train leaves a key behind."
+
+**If there is time:** "Bodies transfer too: with a second key for the body, a robot steered with another robot's
+whole world model, dynamics included, 59.4% against 35.7% for the straight line, 12 of 12 pair-seeds [§4.12,
+exploratory]."
 
 **If the run is slow:** keep talking through slides 8–9 (labels and practice saved: about 300 labels [§4.2]; after 25
 practice runs, 43.1% vs 30.1% [§4.11]); backup clip `showcase/videos/new_robot_heatmap_keyed_vs_random.mp4`.

@@ -79,3 +79,9 @@ Showcase (`showcase/`): positive-only by the user's request; every number is cop
   `showcase/film/make_music.py`). The narrated mp4 was removed from the repo. `check_numbers.py` now also checks the
   film's on-screen text: no number outside REPORT.md except the build count 773. The latent animation is labelled as an
   illustration and shows no number. The Panda clip is labelled "seed 11"; the 69.3% beside it is labelled "2 seeds".
+- 16:50: lanes t2_rl (REPORT §4.13, merged from branch `t2_rl`, `evidence/claims_t2.py`) and t5_body (§4.12, written and
+  checked by the side session, `evidence/claims_t5_body.py`) added. Build: 121 claims, 866 numbers, 0 failures, 0
+  uncovered. Showcase and film gained one positive item, the t5 same-body result (59.4% vs 35.7%, 12 of 12, labelled
+  exploratory, with the caveat that the new robot still trains its own encoder); t2_rl stays report-only (plate contacts
+  rose). Evidence counts in the film, deck, HEADLINES, PITCH and SUBMISSION updated to 121/866; slides re-rendered
+  (`showcase/make_slides.py`, no video or voice).

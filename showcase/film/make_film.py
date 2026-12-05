@@ -151,6 +151,8 @@ PCOL = [tuple(int(255 * c) for c in colorsys.hsv_to_rgb(((g + math.pi) / (2 * ma
 SWEEP = [dict(robot=int(r["robot"]), deploy=r["deploy"] == "True", spec=json.loads(r["spec"]))
          for r in csv.DictReader(open(os.path.join(ROOT, "analysis", "sweep", "robots.csv")))]
 SNAME = dict(cart="Cartesian", polar="polar", heat="heat-map")
+N_CLAIMS, N_NUMBERS = 121, 866   # evidence build (python3 evidence/build.py REPORT.md): claims, numbers checked
+LANES = ("5 lanes", "3-D arms · pixels · practice", "RL · new bodies, in parallel")
 
 
 def cloud3d(d, cx, cy, scale, ang, a, tilt=0.35):
@@ -347,6 +349,38 @@ def s_panda(im, d, t, D, tg):
     footer(d, ease(t))
 
 
+def s_body(im, d, t, D, tg):
+    rich(d, "Bodies transfer too", 135, 50, 62, "heavy", t, 0.2)
+    rich(d, [("A robot steers with another robot's entire world model, its dynamics included", DIM)], 137, 135, 28, "med", t, 0.9, per=0.03)
+    sp = FLEET["D5"]; tw = 330
+    for k, (x, lab, mod) in enumerate([(135, "donor", "Cartesian"), (585, "new robot", "heat-map")]):
+        a = ease((t - 0.8 - 0.3 * k) / 0.6)
+        paste_card(im, arm_tile(sp, tg, tw, goal=(0.2, -0.15), haz=(-0.15, 0.2), seed=3), x, 230, a)
+        txt(d, f"D5 · {mod} sensor", x + tw / 2, 580, 26, "demi", WHITE, a, "ma")
+        txt(d, lab, x + tw / 2, 616, 24, "med", DIM, a, "ma")
+    a = ease((t - 2.0) / 0.6)
+    if a > 0:
+        d.line((478, 395, 572, 395), fill=fade(BLUE_L, a), width=5); d.polygon([(572, 383), (584, 395), (572, 407)], fill=fade(BLUE_L, a))
+        txt(d, "world key", 528, 330, 20, "demi", BLUE_L, a, "ma"); txt(d, "+ body key", 528, 418, 20, "demi", BLUE_L, a, "ma")
+    rows = [("Borrowed whole world model, through the keys", 59.4, BLUE), ("Straight line that knows the goal", 35.7, ORANGE),
+            ("Body key replaced by a random rotation", 34.3, GRAY), ("Both keys random", 1.4, GRAY)]
+    for k, (lab, v, c) in enumerate(rows):
+        a = ease((t - 2.6 - 0.3 * k) / 0.5); p = (t - 3.0 - 0.3 * k) / 2.0; y = 230 + k * 100
+        txt(d, lab, 1010, y, 26, "demi", WHITE, a)
+        bar(d, 1010, y + 38, 640, 36, v / 100 * eout(p), c, a)
+        txt(d, countup(v, p), 1010 + max(36, 640 * v / 100 * eout(p)) + 20, y + 30, 40, "heavy", c if c != GRAY else WHITE, a)
+    a = ease((t - 7.0) / 0.6)
+    if a > 0:
+        d.rounded_rectangle((1010, 660, 1840, 790), 22, fill=fade((20, 40, 80), a), outline=fade(BLUE_L, a), width=3)
+        txt(d, countup(12, (t - 7.0) / 1.2, 0, "") + " of 12", 1050, 680, 72, "heavy", BLUE_L, a)
+        txt(d, "pair-seeds: beat every control", 1425, 710, 28, "demi", WHITE, a)
+    txt(d, "Exploratory lane, in simulation: the same arm with each of three sensors, seeds 50 and 51, 100 episodes per robot-seed.",
+        W / 2, 905, 24, "med", DIM, ease((t - 8.5) / 0.6), "ma")
+    txt(d, "The new robot still trains its own encoder; the keys map it into the donor's frame, and the donor's dynamics and heads plan.",
+        W / 2, 945, 24, "med", DIM, ease((t - 9.0) / 0.6), "ma")
+    footer(d, ease(t))
+
+
 def s_labels(im, d, t, D, tg):
     rich(d, "Fewer labels. Less practice.", 135, 50, 62, "heavy", t, 0.2)
     # left: label curve (v2, median held-out value-head R²)
@@ -392,7 +426,7 @@ def s_today(im, d, t, D, tg):
     rich(d, "Built from scratch, today", W / 2, 70, 66, "heavy", t, 0.2, center=True)
     tiles = [("60/60", "pre-registered pair-seeds:", "the key beat both controls"), ("12/12", "on published UR5e, Panda", "and SO-101 kinematics"),
              ("20", "never-seen robot designs", "trained and tested on Antioch"), ("~1 ms", "to fit a new robot's key", "(closed form, no training)"),
-             ("112", "automated checks tie all 773", "numbers to the runs that made them"), ("3 lanes", "3-D arms · pixels · practice budget", "explored in parallel")]
+             (f"{N_CLAIMS}", f"automated checks tie all {N_NUMBERS}", "numbers to the runs that made them"), (LANES[0], LANES[1], LANES[2])]
     tw, th = 520, 300
     for k, (big, l1, l2) in enumerate(tiles):
         a = ease((t - 1.0 - 0.45 * k) / 0.6); x = 135 + (k % 3) * (tw + 45); y = 230 + (k // 3) * (th + 40)
@@ -415,8 +449,8 @@ def s_close(im, d, t, D, tg):
     txt(d, "All results in simulation. Code, report and every run: in the repository.", W / 2, 960, 24, "it", FAINT, ease((t - 6.0) / 0.8), "ma")
 
 
-SCENES = [(9, s_title), (17, s_problem), (19, s_insight), (21, s_demo), (19, s_bars), (19, s_sweep), (16, s_panda),
-          (18, s_labels), (15, s_today), (12, s_close)]
+SCENES = [(9, s_title), (17, s_problem), (18, s_insight), (21, s_demo), (18, s_bars), (18, s_sweep), (16, s_panda),
+          (13, s_body), (17, s_labels), (14, s_today), (12, s_close)]
 TOTAL = sum(s[0] for s in SCENES)
 
 
