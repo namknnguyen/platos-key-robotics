@@ -46,7 +46,7 @@ knowledge through that rotation, with zero task labels?**
 ## Results
 
 See [`REPORT.md`](REPORT.md) for all numbers with links to the saved outputs that produced them,
-and the evidence page for claim-by-claim traces.
+and [`evidence/index.html`](evidence/index.html) (open it in a browser) for claim-by-claim traces.
 
 ## Run it
 

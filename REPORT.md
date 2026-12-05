@@ -1,8 +1,8 @@
 # Plato's Key for robots: one rotation moves a fleet's knowledge into a new robot body
 
-*Alloy Robotics × OpenAI Physical AI Hackathon, 5 December 2026. Everything below is a simulation of 2-D
-planar arms (see "What is simulated"). Every number links to the saved output that produced it on the
-evidence page.*
+*Alloy Robotics × OpenAI Physical AI Hackathon, 5 December 2026. Everything below is simulation: 2-D
+planar arms, plus the kinematics of three real arm models in §4.8 (see "What is simulated"). Every number is checked
+against the saved output that produced it; the evidence page `evidence/index.html` shows each one highlighted in its file.*
 
 ## Summary
 
@@ -382,7 +382,8 @@ Descriptive, no test; no robot was dropped or re-drawn. Source: `analysis/sweep/
 ## 5. What is simulated, mocked or limited
 
 - Everything runs in a simple simulator: 2-D planar arms, kinematic joint-velocity control, contact checked
-  for the end effector only. No physics engine and no real hardware.
+  for the end effector only. No physics engine and no real hardware. §4.8 uses the published kinematic chains of three
+  real arms in three dimensions, but still kinematics only, with our own task, sensors and base placement (`lanes/t1_3d/RESULTS.md`).
 - The library robots' value and clearance heads are trained on exact geometric labels from the simulator
   (shortest path around the hot plate). In a real fleet these labels would come from RL, human labels or
   failures. This prototype tests what happens after a robot has them.
@@ -406,8 +407,8 @@ Descriptive, no test; no robot was dropped or re-drawn. Source: `analysis/sweep/
 ## 6. Provenance
 
 Every number in this report is checked by `evidence/claims_*.py` against a saved output of the code that produced
-it (`cd evidence && python3 build.py ../REPORT.md --html`); the evidence page shows each claim with the value
-highlighted in its file. The finding → code → run → raw-output table is `PROVENANCE.md`. Pipeline problems and their
+it (`cd evidence && python3 build.py ../REPORT.md --html`); the evidence page (`evidence/index.html`, open it in a
+browser) shows each claim with the value highlighted in its file. The finding → code → run → raw-output table is `PROVENANCE.md`. Pipeline problems and their
 effect on results are in `ERRATA.md`; audits are in `AUDIT.md`.
 
 ## AI tools used
