@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fit a key between two arms</title><style>
+*{box-sizing:border-box}body{font:17px/1.4 system-ui;color:#191919;margin:0 auto;padding:26px;max-width:1160px}h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.055em;margin:8px 0}h2{font-size:21px;margin:12px 0 0}p{margin:.4em 0}.arms,.controls{display:flex;gap:22px;flex-wrap:wrap}.arm{flex:1;min-width:290px}.arm canvas{background:#f8f9fa;width:100%;touch-action:none}label,button,select{font:inherit}button,select{padding:7px}button{background:#257de0;color:white;border:0;border-radius:5px}.controls{align-items:center;margin:18px 0}.note{color:#666}.plot{width:100%;max-width:680px}output{font-variant-numeric:tabular-nums}canvas{display:block}b{color:#257de0}
+</style><h1>Fit a key between two arms</h1><p><strong>Toy illustration: synthetic latents, not the trained models</strong></p>
+<p>Drag the green goal or the red hot plate in either view. Move the pointer through the square to guide both tips. Hollow marks show what B reads from A.</p>
+<div class="arms"><div class="arm"><h2>Robot A · two links</h2><canvas id="a" width="520" height="370"></canvas></div><div class="arm"><h2>Robot B · four links</h2><canvas id="b" width="520" height="370"></canvas></div></div>
+<div class="controls"><label>Anchors <output id="count">64</output><br><input id="n" type="range" min="4" max="256" value="64"></label><button id="fit">Run calibration</button><select id="kind" aria-label="Key method"><option>Plato's Key (rotation)</option><option>Control: random rotation</option><option>Control: shuffled anchors</option></select></div>
+<p><output id="timing"></output> · <b><output id="error"></output></b></p><h2>Decoded position error on held-out scenes</h2><p class="note">Mean Euclidean distance in workspace units. Blue shows the fitted key. Grey solid shows random rotation, grey dashed shows shuffled anchors.</p><canvas class="plot" id="chart" width="680" height="190"></canvas>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i);
+const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0),norm=a=>Math.sqrt(dot(a,a)),tr=m=>m[0].map((_,i)=>m.map(r=>r[i]));
+const rowMul=(x,m)=>tr(m).map(c=>dot(x,c)), matMul=(a,b)=>a.map(x=>rowMul(x,b));
+const mean=m=>tr(m).map(c=>c.reduce((a,b)=>a+b)/c.length), sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]);
+function random(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+const identity=n=>range(n).map(i=>range(n).map(j=>+(i===j)));
+function orth(v,cols){let x=v.slice();for(const c of cols){let k=dot(x,c);x=x.map((a,i)=>a-k*c[i])}return x}
+function basis(seed){const rng=random(seed),cols=[];for(let j=0;j<8;j++){const x=orth(range(8).map(()=>rng()*2-1),cols),l=norm(x);cols.push(x.map(v=>v/l))}return tr(cols)}
+// One-sided Jacobi SVD. Rotate column pairs until orthogonal, then complete null-space columns.
+function svd(m){
+ let col=tr(m),v=identity(col.length);
+ for(let sweep=0;sweep<64;sweep++){let changed=false;
+  for(let p=0;p<col.length;p++)for(let q=p+1;q<col.length;q++){
+   let a=dot(col[p],col[p]),b=dot(col[q],col[q]),g=dot(col[p],col[q]);
+   if(Math.abs(g)<1e-14*Math.sqrt(a*b)+1e-20)continue;
+   const angle=.5*Math.atan2(2*g,b-a),c=Math.cos(angle),s=Math.sin(angle);
+   for(const arr of [col,v]){const x=arr[p],y=arr[q];arr[p]=x.map((z,i)=>c*z-s*y[i]);arr[q]=x.map((z,i)=>s*z+c*y[i])}changed=true
+  }if(!changed)break
+ }
+ const order=range(col.length).sort((a,b)=>norm(col[b])-norm(col[a])),u=[],sigma=[];
+ for(const j of order){let l=norm(col[j]);let x=l>1e-10?orth(col[j].map(z=>z/l),u):[];
+  if(norm(x)<1e-8){x=identity(col[0].length).map(e=>orth(e,u)).sort((a,b)=>norm(b)-norm(a))[0]}
+  let h=norm(x);u.push(x.map(z=>z/h));sigma.push(l)
+ }return {u:tr(u),v:tr(order.map(j=>v[j])),sigma}
+}
+function keyFit(A,B,mode=0){
+ const ma=mean(A),mb=mean(B),X=A.map(x=>sub(x,ma)),Y=B.map(y=>sub(y,mb)),perm=range(B.length),rng=random(83);
+ if(mode===2)for(let i=perm.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]]}
+ const {u,v}=svd(matMul(tr(X),perm.map(i=>Y[i]))),rot=mode===1?basis(92):matMul(u,tr(v));
+ const scale=Math.sqrt(Y.reduce((s,y)=>s+dot(y,y),0)/X.reduce((s,x)=>s+dot(x,x),0));
+ return {rot,apply:x=>add(mb,rowMul(sub(x,ma),rot).map(z=>z*scale))}
+}
+function readout(X,Y){
+ const mx=mean(X),my=mean(Y),xc=X.map(x=>sub(x,mx)),yc=Y.map(y=>sub(y,my));
+ // Use the eigensystem of X'X for a compact pseudoinverse even at small N.
+ const gram=matMul(tr(xc),xc),{u,v,sigma}=svd(gram);
+ const pinv=matMul(v.map(r=>r.map((z,i)=>sigma[i]>sigma[0]*1e-10?z/sigma[i]:0)),tr(u));
+ const w=matMul(pinv,matMul(tr(xc),yc));return x=>add(my,rowMul(sub(x,mx),w))
+}
+const robots=[{base:[-.95,0],theta:0,l:[.95,.85],q:[-.85,1.9],Q:basis(12),s:1.4},{base:[0,-.95],theta:Math.PI/2,l:[.50,.45,.45,.40],q:[-.9,.45,.8,.8],Q:basis(56),s:.75}];
+function points(r){let pts=[r.base],phi=r.theta;for(let i=0;i<r.q.length;i++){phi+=r.q[i];pts.push(add(pts.at(-1),[r.l[i]*Math.cos(phi),r.l[i]*Math.sin(phi)]))}return pts}
+function ik(r,t){for(let j=0;j<60;j++){const tip=points(r).at(-1);if(norm(sub(tip,t))<1e-5)break;for(let k=r.q.length-1;k>=0;k--){const pts=points(r),p=pts[k],a=sub(pts.at(-1),p),b=sub(t,p);r.q[k]+=Math.atan2(a[0]*b[1]-a[1]*b[0],dot(a,b))}}}
+const toBase=(p,r)=>{let [x,y]=sub(p,r.base),c=Math.cos(r.theta),s=Math.sin(r.theta);return [c*x+s*y,-s*x+c*y]};
+const toWorld=(p,r)=>{let c=Math.cos(r.theta),s=Math.sin(r.theta);return add(r.base,[c*p[0]-s*p[1],s*p[0]+c*p[1]])};
+function latent(scene,index){
+ const r=robots[index],local=scene.flatMap(p=>toBase(p,r)),center=toBase([0,0],r);
+ const white=local.map((v,i)=>(v-center[i%2])/(.45/Math.sqrt(3)));
+ return rowMul([...white,.012*Math.sin(dot(white,[2,3,1,4,2,3])+index),.012*Math.cos(dot(white,[3,1,2,3,4,2])+index)],r.Q).map(v=>v*r.s)
+}
+const scenes=(n,seed)=>{const rng=random(seed);return range(n).map(()=>range(3).map(()=>[rng()*.9-.45,rng()*.9-.45]))};
+function calibrate(n){
+ const s=scenes(n,1234),A=s.map(x=>latent(x,0)),B=s.map(x=>latent(x,1));
+ return {keys:range(3).map(i=>keyFit(A,B,i)),decode:readout(B,s.map(x=>x.flatMap(p=>toBase(p,robots[1]))))}
+}
+function decoded(model,mode,scene){const v=model.decode(model.keys[mode].apply(latent(scene,0)));return range(3).map(i=>toWorld(v.slice(i*2,i*2+2),robots[1]))}
+const err=(a,b)=>a.reduce((s,p,i)=>s+norm(sub(p,b[i])),0)/3;
+let goal=[.29,.29],plate=[.04,.03],target=[-.22,-.12],model;
+const cx=260,cy=160,scale=146,px=p=>[cx+p[0]*scale,cy-p[1]*scale];
+function draw(){const state=[goal,plate,points(robots[0]).at(-1)],ghost=decoded(model,el('kind').selectedIndex,state);
+ robots.forEach((r,i)=>{const canvas=el(i?'b':'a'),g=canvas.getContext('2d');g.clearRect(0,0,520,370);
+ const [sx,sy]=px([-.45,.45]);g.strokeStyle='#bec5cc';g.strokeRect(sx,sy,.9*scale,.9*scale);
+ const disk=(p,rad,color,outline=false)=>{let [x,y]=px(p);g.beginPath();g.arc(x,y,rad,0,2*Math.PI);g.strokeStyle=g.fillStyle=color;g.lineWidth=outline?2:1;outline?g.stroke():g.fill()};
+ disk(plate,scale*.15,'#e4572e');disk(goal,8,'#29a745');
+ const pts=points(r);g.beginPath();pts.map(px).forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle='#364555';g.lineWidth=5;g.stroke();pts.forEach(p=>disk(p,4,'#191919'));disk(pts.at(-1),5,'#257de0');
+ if(i)ghost.forEach((p,j)=>disk(p,[12,scale*.15+3,9][j],['#29a745','#e4572e','#257de0'][j],true));
+ const z=latent([goal,plate,pts.at(-1)],i);g.fillStyle='#666';g.font='14px system-ui';g.fillText('Latent coordinates',16,316);g.strokeStyle='#bbc1c6';g.lineWidth=1;g.beginPath();g.moveTo(150,330);g.lineTo(495,330);g.stroke();z.forEach((v,k)=>{g.fillStyle='#257de0';g.fillRect(155+k*42,330,27,-v*10)})
+ });el('error').value='Mean position error '+err(ghost,[goal,plate,points(robots[1]).at(-1)]).toFixed(4)}
+function plot(){const g=el('chart').getContext('2d'),ns=[4,8,16,32,64,128,256],hold=scenes(30,987),ys=ns.map(n=>{const m=calibrate(n);return range(3).map(k=>hold.reduce((a,s)=>a+err(s,decoded(m,k,s)),0)/hold.length)});
+ const top=Math.max(.1,...ys.flat())*1.08,x=i=>65+i*93,y=v=>145-v/top*120;g.clearRect(0,0,680,190);g.font='13px system-ui';g.fillStyle='#666';g.strokeStyle='#ccc';g.beginPath();g.moveTo(55,20);g.lineTo(55,145);g.lineTo(650,145);g.stroke();g.fillText(top.toFixed(2),12,25);g.fillText('0',30,148);ns.forEach((n,i)=>g.fillText(n,x(i)-6,165));g.fillText('Calibration anchors',270,186);
+ range(3).forEach(k=>{g.strokeStyle=k===0?'#257de0':k===1?'#888':'#aaa';g.lineWidth=2;g.setLineDash(k===2?[6,3]:[]);g.beginPath();ys.forEach((v,i)=>i?g.lineTo(x(i),y(v[k])):g.moveTo(x(i),y(v[k])));g.stroke()});g.setLineDash([])}
+function fit(){const t=performance.now();model=calibrate(+el('n').value);el('timing').value='Key fitted in '+(performance.now()-t).toFixed(1)+' ms (including controls and readout)';draw()}
+el('fit').onclick=fit;el('n').oninput=()=>el('count').value=el('n').value;el('kind').onchange=draw;
+for(const id of ['a','b']){const canvas=el(id);let drag='';
+ const pos=e=>{const rect=canvas.getBoundingClientRect();return [((e.clientX-rect.left)*520/rect.width-cx)/scale,(cy-(e.clientY-rect.top)*370/rect.height)/scale]};
+ canvas.onpointerdown=e=>{const p=pos(e);drag=norm(sub(p,goal))<.09?'goal':norm(sub(p,plate))<.15?'plate':'tip';canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointerup=canvas.onpointercancel=()=>drag='';
+ canvas.onpointermove=e=>{const p=pos(e);if(!drag&&p.some(v=>Math.abs(v)>.45))return;const t=p.map(v=>Math.max(-.45,Math.min(.45,v)));if(drag==='goal')goal=t;else if(drag==='plate')plate=t;else{target=t;robots.forEach(r=>ik(r,t))}draw()}
+}
+const rng=random(7),test=range(64).map(()=>range(8).map(()=>rng()*2-1)),truth=basis(87),got=keyFit(test,matMul(test,truth)).rot;
+const maxError=Math.max(...got.flatMap((r,i)=>r.map((x,j)=>Math.abs(x-truth[i][j]))));console.log('Known rotation max entry error',maxError);if(maxError>=1e-6)throw Error('Rotation self-test failed');
+robots.forEach(r=>ik(r,target));fit();plot();
+</script></html>
