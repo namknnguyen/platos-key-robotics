@@ -7,7 +7,7 @@
 - 14:58: §4.4 ablation table, v2 metric-sensor median written as 0.97 from a 3-decimal printout (0.965); the saved value is
   0.96491, which rounds to 0.96. Fixed before release.
 
-## 2026-12-05 15:20 AEDT — mechanical pass on the full report (MAIN)
+## 2026-12-05 15:11 AEDT — mechanical pass on the full report (MAIN)
 - `evidence/build.py` on all of REPORT.md (§Summary–§6): 98 claims, 598 numbers checked, 0 failures, 0 uncovered.
 - §4.9 (sweep) re-computed independently from the raw `runs/20261205-034851/csv/robot*.csv` (not via the analysis
   files): 20 robots present, 19 deployed, robot 2 refused, keyed beats both baselines on 19/19, means and timing medians
@@ -16,7 +16,7 @@
   (scratch > keyed zero-shot and within 0.01 of keyed + fine-tune); report header and §5 no longer say "2-D only" now that
   §4.8 (3-D kinematics) is in; pre-registration header times vs git times logged as ERRATA 8.
 
-## 2026-12-05 15:25 AEDT — independent audit (fresh subagent, read-only; report + code + saved outputs, not my reasoning)
+## 2026-12-05 15:17 AEDT — independent audit (fresh subagent, read-only; report + code + saved outputs, not my reasoning)
 Scope: all of REPORT.md except §4.9 (re-checked from raw CSVs by MAIN, entry above). The auditor recomputed the v2 and v1
 control tables, H1 wins and swap medians, gate ranges, label equivalents, race and key-time numbers and the 3-D lane rows
 from the raw run files; all matched apart from the items below. 15 findings; all addressed (text fixed and claims updated):
@@ -43,3 +43,4 @@ from the raw run files; all matched apart from the items below. 15 findings; all
 15. Pre-registration timing: every addendum commit precedes its run; header-time mismatches (incl. the lane's target rung)
     and the 28 s gap of the main pre-registration are in ERRATA 8.
 After fixes: `build.py` 100 claims, 646 numbers checked, 0 failures, 0 uncovered.
+- 15:20: header times in this log, ERRATA 8–9 and HANDOFF were typed ahead of the clock; corrected to the git commit times.
