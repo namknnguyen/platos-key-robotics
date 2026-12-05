@@ -450,6 +450,23 @@ design was pre-registered before any T3 seed (`lanes/t3_budget/PREREG.md`). Full
 
 ![Practice budget: key vs own labels](lanes/t3_budget/runs/20261205-133932/budget_curve.png)
 
+### 4.13 Keyed reward shaping for reinforcement learning (lane t2_rl)
+
+A fifth lane asked whether the fleet's keyed knowledge speeds up reinforcement learning on a new arm. PPO trained each
+target for 131,072 environment steps per variant: no shaping (scratch), reward shaped by the cost head borrowed from A2
+through the key, shaped through a random-rotation key, and shaped by a head trained on the target's own labels. Arms D5
+and B3, seeds 21 to 23, 128 held-out episodes per variant and seed; every key passed the read-back gate (read-back 0.027
+to 0.066). The D5 comparison was pre-registered (`lanes/t2_rl/PREREG.md`) but finished after the 15:45 results freeze;
+B3 is an exploratory extension. Full write-up: `lanes/t2_rl/RESULTS.md`, `lanes/t2_rl/analysis/fleet.md`.
+
+- **D5 (pre-registered): keyed shaping met the criterion, but success stayed low and plate contacts rose.** Keyed shaping
+  gave more safe reaches than scratch on all 3 seeds (the two-of-three criterion): 14 of 384 (3.6%) against 2 (0.5%) for
+  scratch; random key 3, own labels 16. Keyed policies touched the plate in 94 episodes against 24 for scratch.
+- **B3 (exploratory extension): no advantage.** Keyed 3 of 384, random key 3, scratch 2, own labels 6; plate
+  contacts 78 keyed against 28 for scratch.
+- No variant came near 80% safe success at this budget, so time-to-80% and compute savings were not measured. The F6
+  extension was still running at submission.
+
 ## 5. What is simulated, mocked or limited
 
 - Everything runs in a simple simulator: 2-D planar arms, kinematic joint-velocity control, contact checked
@@ -465,8 +482,8 @@ design was pre-registered before any T3 seed (`lanes/t3_budget/PREREG.md`). Full
   but they share models. The bootstrap resamples episodes within each robot-seed, not robots.
 - A third head (success detector) is trained and scored in the head tables (`success_auc`) but is not used by
   the planner and is not part of any hypothesis. It is not discussed here.
-- Sections 4.3 to 4.11 (except the 3-D lane's H1 and H2, the pixel lane's alignment target and the practice-budget lane's
-  verdict) are exploratory and descriptive. The recipe ablation was listed in the
+- Sections 4.3 to 4.13 (except the 3-D lane's H1 and H2, the pixel lane's alignment target, the practice-budget lane's
+  verdict and the RL lane's D5 comparison) are exploratory and descriptive. The recipe ablation was listed in the
   original plan as exploratory; its fresh-seed design, the never-seen-robot sweep and the head-start race were added
   after the confirmatory results were known, to answer headline questions (cost, labels, unseen bodies). Each was written
   down before it ran (`PREREGISTRATION.md`, addenda C to E).

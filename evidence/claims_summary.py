@@ -94,10 +94,10 @@ def _(ev):
             ("after seeing some v1 ring-membership logs", Fact("ring membership for A2, B3, C4, D5 only" in open("../PREREGISTRATION.md").read(), "addendum A says so"))]
 
 
-@claim("lim-exploratory", "~Sections 4.3 to 4.11 (except", "Limits: which sections are exploratory")
+@claim("lim-exploratory", "~Sections 4.3 to 4.13 (except", "Limits: which sections are exploratory")
 def _(ev):
     pre = open(ev.path("code/PREREGISTRATION.md") if hasattr(ev, "path") else "../PREREGISTRATION.md").read()
-    return [("Sections |4.3| to", 4.3), ("to |4.11| (except", 4.11), ("the |3|-D lane's", 3), ("H|1| and", 1), ("and H|2|, the pixel", 2),
+    return [("Sections |4.3| to", 4.3), ("to |4.13| (except", 4.13), ("the |3|-D lane's", 3), ("H|1| and", 1), ("and H|2|, the pixel", 2),
             ("addenda C to E", Fact(all(f"## Addendum {x}" in pre for x in "CDE"), "addenda C, D, E present")),
             ("after the confirmatory results were known", Fact("Exploratory." in pre.split("## Addendum C")[1][:200], "addenda C-E are labelled exploratory"))]
 
