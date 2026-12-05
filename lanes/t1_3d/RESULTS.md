@@ -165,6 +165,15 @@ Honest reading:
 - Control pilot (seed 10, exploratory, run `20261205-132259`, `figures/pilot_control3d.png`): key 65 / 58 / 56% vs
   straight line 55 / 53 / 48%; SO-101 looked better in the pilot than in the confirmatory seeds.
 
+## Floor demo videos (illustration, not evidence)
+
+`figures/floor_demo_UR5e_to_Panda_seed11.mp4` (best pair) and `figures/floor_demo_Panda_to_SO101_seed11.mp4` (weakest
+pair), with `_frame.png` stills. The donor arm moves through 12 of the 1,000 held-out calibration poses (picked at
+random, `runs/20261205-144948/csv/poses_*.csv`); solid markers = true goal / hazard / hand, hollow = the recipient's
+read-out of the donor's latents through the key (left) or a random rotation (right). Made by `floorvid3d.py`, which
+re-runs the floor setup for seed 11; its R² reproduces the confirmatory CSV exactly (UR5e→Panda 0.9711 key /
+−0.6854 random; Panda→SO101 0.9497 / −0.6396; `runs/20261205-144948/events.csv`).
+
 ## Demo video (illustration, not evidence)
 
 `figures/demo_Panda_seed11_ep78.mp4` (+ `_final.png`): Panda, seed 11, episode 78, side by side: the straight-line

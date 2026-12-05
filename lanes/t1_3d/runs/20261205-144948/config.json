@@ -1,0 +1,23 @@
+{
+ "env": {
+  "run": "20261205-144948",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.12.16",
+  "host": "DESKTOP-TSOCRTQ",
+  "git_commit": "abbef65"
+ },
+ "config": {
+  "pairs": [
+   "UR5e:Panda",
+   "Panda:SO101"
+  ],
+  "seed": 11,
+  "n_poses": 12,
+  "fps": 12,
+  "threads": 6,
+  "lane": "t1_3d",
+  "purpose": "floor demo video",
+  "calib_fit_seed": 333,
+  "calib_test_seed": 444
+ }
+}
