@@ -175,6 +175,29 @@ The episode is **chosen**: the one with the clearest detour among the 39 of 200 
 key succeeds and the straight line fails. The video states this and the overall rates (seed 11: key 64% vs straight
 line 52%). Stick-figure rendering of the kinematic chain; no dynamics or contact.
 
-## Stretch
+## Stretch (reduced) — the read-back gate does NOT predict SO-101's failure (EXPLORATORY, post hoc)
 
-Not run yet. Needs its own PREREG entry before confirmatory seeds.
+The pre-registered 5-arm stretch (`stretch3d.py`, PREREG stretch entry) has not run. This reduced check (`gate3d.py`,
+run `20261205-143012`, `csv/gate3_exploratory.csv`) uses the 3 floor arms, seeds 11–12, the gate threshold fixed in
+the stretch PREREG before any read-back was computed (0.05 m), and the target rung's saved control outcomes. It is
+post hoc: we already knew SO-101 failed the target rung.
+
+| Seed | Target | Read-back error | Gate | Key − straight-line success |
+|---|---|---|---|---|
+| 11 | UR5e  | 2.9 cm | DEPLOY | +7.5 pts |
+| 11 | Panda | 3.6 cm | DEPLOY | +11.5 pts |
+| 11 | SO101 | 2.8 cm | DEPLOY | **−4.5 pts** |
+| 12 | UR5e  | 2.9 cm | DEPLOY | +17.0 pts |
+| 12 | Panda | 3.3 cm | DEPLOY | +18.5 pts |
+| 12 | SO101 | 3.1 cm | DEPLOY | **−4.0 pts** |
+
+Spearman(read-back error, key − straight) = +0.60 over 6 cases (the wrong sign for a useful gate; n = 6).
+Reading: SO-101's world map translates as accurately as the others (2.8–3.1 cm, consistent with its floor R² 0.95+),
+so its control failure is **not** a translation failure that a calibration read-back can see. The weak link is the
+borrowed steering heads (value / clearance trained on UR5e + Panda experience) on SO-101's body; SO-101's own heads
+reach 67.5%. A position read-back gate is therefore not sufficient to decide when to trust borrowed skills; checking
+the borrowed heads on a few labelled SO-101 states would be the next test (not done).
+
+## Stretch (pre-registered, 5 arms)
+
+Not run (time). `stretch3d.py` and its PREREG entry are committed. Needs its own PREREG entry before confirmatory seeds.
