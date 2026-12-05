@@ -1,5 +1,7 @@
 # T3 results: does a new robot benefit from the fleet’s experience?
 
+![After 25 practice runs, own examples yielded 241 safe reaches and transferred predictions yielded 345, out of 800 attempts each.](figures/25_practice_runs.png)
+
 At 25 practice trajectories the experimental group completed **104 more tasks out of 800**. The lead narrowed to 38 at 50 trajectories. The control completed more tasks at all four larger budgets.
 
 Both groups used the same new robot, practice data, planner and test layouts. Success meant reaching the goal without hitting the hazard.
