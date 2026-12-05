@@ -191,6 +191,18 @@ from 0.25 to 0.55. Calibration whitening raised metric-sensor pairs to 0.97 but 
 0.53. Per-stream encoders (a separate encoder for the end-effector stream) brought heat-map pairs to 0.94 while
 keeping metric-sensor pairs at 0.97, and cut the median keyed end-effector error to 0.02.
 
+**Replication on fresh seeds (pre-registered as exploratory, addendum C).** The three main recipes were re-run with the same
+swap test on seeds 5 and 6 (60 pair-seeds per recipe), all on one Antioch cloud session (Python 3.12, torch 2.11) rather than
+the laptop. Source: `analysis/ablation/recipe_fresh_seeds.csv` (run `20261205-033455`; the run id is in UTC).
+
+| Recipe (seeds 5 and 6, 60 pair-seeds) | Rotation R², median | Metric-sensor pairs | Pairs involving a heat-map robot | Pairs with R² ≥ 0.9 |
+|---|---|---|---|---|
+| Plain world model | 0.73 | 0.75 | 0.70 | 0% |
+| v1 recipe | 0.79 | 0.97 | 0.52 | 40% |
+| v2 recipe | 0.96 | 0.96 | 0.96 | 100% |
+
+The pilot's ordering holds on fresh seeds: v2 is the only recipe in which every robot pair is rotation-compatible.
+
 ### 4.5 Stretch: keys without paired calibration poses (exploratory)
 
 Can a new robot be keyed in without visiting the same poses as the library, by matching the two latent

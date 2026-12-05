@@ -18,4 +18,5 @@ SKIPS = [
     ("~Runs 20261205-114143 (seed 1)", "2", "seed label"),
     ("~Runs 20261205-121047 (seed 3)", "20261205", "run id"), ("~Runs 20261205-121047 (seed 3)", "3", "seed label"),
     ("~Runs 20261205-121047 (seed 3)", "4", "seed label"),
+    ("~Replication on fresh seeds (pre-registered", "20261205", "run id"),
 ]
