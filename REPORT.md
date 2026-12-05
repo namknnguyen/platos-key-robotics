@@ -185,6 +185,8 @@ straight line); lower 99% bounds of the differences +63.7, +63.3 and +28.7 point
 work: keyed success 60–70% on C4 and E3 (v1: 3–11%). Keyed heads with zero labels beat the robot's own heads trained on 100
 labels by 23.7 points (lower 99% bound +20.8); own heads with 1,000 labels still do better (92.0%). Table in §4.1.
 
+![Task success on new robots, v2 recipe](figures/v2/fig1_control.png)
+
 **H3, v2 (head start): supported.** The keyed value head beat a head trained on 100 of the robot's own labels in 11 of 12
 target-seeds (median R² 0.96 vs 0.91). Measured as labels, the key was worth 300 labels in 11 target-seeds and 100 in 1
 (`analysis/v2/label_equivalent.csv`).
