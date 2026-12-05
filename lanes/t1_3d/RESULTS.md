@@ -165,6 +165,16 @@ Honest reading:
 - Control pilot (seed 10, exploratory, run `20261205-132259`, `figures/pilot_control3d.png`): key 65 / 58 / 56% vs
   straight line 55 / 53 / 48%; SO-101 looked better in the pilot than in the confirmatory seeds.
 
+## Demo video (illustration, not evidence)
+
+`figures/demo_Panda_seed11_ep78.mp4` (+ `_final.png`): Panda, seed 11, episode 78, side by side: the straight-line
+baseline touches the hazard; the key (heads from UR5e + SO-101 only) goes around it and reaches the goal. Made by
+`record3d.py`, which re-runs the confirmatory target setup for Panda / seed 11 and records the joint angles. The
+replay reproduces the confirmatory CSV exactly (0 of 200 key episodes differ; `runs/20261205-140047/events.csv`).
+The episode is **chosen**: the one with the clearest detour among the 39 of 200 where the hazard is in the way, the
+key succeeds and the straight line fails. The video states this and the overall rates (seed 11: key 64% vs straight
+line 52%). Stick-figure rendering of the kinematic chain; no dynamics or contact.
+
 ## Stretch
 
 Not run yet. Needs its own PREREG entry before confirmatory seeds.
