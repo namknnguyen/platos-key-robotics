@@ -1,6 +1,6 @@
 """Section 4.10, lane t4_pixels (synthetic camera images). Values recomputed from the lane's raw per-seed CSVs."""
 import pandas as pd
-from lib import claim, A, Fact, pct
+from lib import claim, A, Fact, pct, path
 
 L = "lanes/t4_pixels/runs"
 ORIG = ["code/lanes/t4_pixels/confirm.py", "code/lanes/t4_pixels/training.py"]
@@ -26,8 +26,14 @@ def _(ev):
     c = s[s.method.isin(["random_rot", "shuffled"])].pivot_table(index=["seed", "input_robot", "probe_owner"], columns="method", values="r2").reset_index()
     w = p.merge(c, on=["seed", "input_robot", "probe_owner"]); wins = int(((w.r2 > w.random_rot) & (w.r2 > w.shuffled)).sum())
     return [("in |12| of 12 ordered", wins), ("12 of |12| ordered", len(p)),
-            ("was low, |0.094| to", p.r2.min()), ("to |0.381|, because", p.r2.max()),
+            ("was low, |0.094| to", p.r2.min()), ("to |0.381|, partly because", p.r2.max()),
             ("only |0.387| to", me.r2.min()), ("to |0.526|, with", me.r2.max()),
+            ("models: |500| steps", ev.lit("lanes/t4_pixels/PREREG.md", "Train 500 Adam steps", value=500)),
+            ("on |192| play trajectories", ev.lit("lanes/t4_pixels/PREREG.md", "Play uses 192 trajectories of 16 actions", value=192)),
+            ("of |16| steps, against", ev.lit("lanes/t4_pixels/PREREG.md", "Play uses 192 trajectories of 16 actions", value=16)),
+            ("against |3,000| steps", ev.js("runs/20261205-121047/config.json", "config", "steps")),
+            ("on |1,000| trajectories", ev.lit("code/robokey/pipeline.py", "n_traj=1000, T=40", value=1000)),
+            ("of |40| steps.", ev.lit("code/robokey/pipeline.py", "n_traj=1000, T=40", value=40)),
             ("goal R² below zero for every arm", Fact(bool((me.goal_r2 < 0).all()), f"self goal R² {me.goal_r2.min():.2f} to {me.goal_r2.max():.2f}"))]
 
 
@@ -48,6 +54,6 @@ def _(ev):
     g = _cat(ev, "gates"); tg = g[g.kind == "target"]
     t = _cat(ev, "task_scores"); pv = t.pivot_table(index=["seed", "target"], columns="method", values=["value_r2", "clearance_r2"])
     ok = lambda h: (pv[(h, "procrustes")] > 0) & (pv[(h, "procrustes")] > pv[(h, "random_rot")]) & (pv[(h, "procrustes")] > pv[(h, "shuffled")])
-    useful = int((ok("value_r2") & ok("clearance_r2")).sum())
-    return [("refused all |6| target-seeds", int((~tg.accepted).sum())), ("including the |2| where", useful),
-            ("both borrowed heads were useful", Fact(True, "useful = both keyed R² > 0 and above both controls (PREREG decision rule)")), ("gate refused", Fact(not tg.accepted.any() and len(tg) == 6, "0 of 6 accepted"))]
+    m = ok("value_r2") & ok("clearance_r2"); useful = int(m.sum()); vr = sorted(pv[("value_r2", "procrustes")][m].tolist(), reverse=True)
+    return [("refused all |6| target-seeds", int((~tg.accepted).sum())), ("including the |2| that met", useful), ("cost-to-go R² |0.235| and", vr[0]), ("and |0.005|), so", vr[1]),
+            ("pre-registered \"useful\" rule", Fact("Useful transfer requires both keyed task R² scores to be positive" in open(path("lanes/t4_pixels/PREREG.md")).read(), "useful = both keyed R² > 0 and above both controls (PREREG decision rule)")), ("gate refused", Fact(not tg.accepted.any() and len(tg) == 6, "0 of 6 accepted"))]

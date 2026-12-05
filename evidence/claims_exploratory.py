@@ -49,7 +49,7 @@ def _(ev):
     c1 = c("v1", "scratch", 100) >= c("v1", "keyed_zeroshot", 100)
     c2 = c("v2", "scratch", 100) < c("v2", "keyed_zeroshot", 100) and c("v2", "scratch", 300) >= c("v2", "keyed_zeroshot", 300)
     return [("With |30| labels", 30), ("far ahead of training from scratch", Fact(ahead, "keyed (both) > scratch + 0.25 at 30 labels, v1 and v2")),
-            ("catches up by |100| labels in v1", Fact(c1, f"v1 at 100 labels: scratch {c('v1', 'scratch', 100):.3f} >= keyed {c('v1', 'keyed_zeroshot', 100):.3f}")),
+            ("keyed head by |100| labels in v1", Fact(c1, f"v1 at 100 labels: scratch {c('v1', 'scratch', 100):.3f} >= keyed {c('v1', 'keyed_zeroshot', 100):.3f}")),
             ("by |300| in v2", Fact(c2, f"v2: scratch {c('v2', 'scratch', 100):.3f} < keyed at 100; {c('v2', 'scratch', 300):.3f} >= {c('v2', 'keyed_zeroshot', 300):.3f} at 300")),
             ("on |30| labels slightly", 30), ("(|0.92| against", c("v2", "keyed_finetune", 30)), ("against |0.96| with no labels", c("v2", "keyed_zeroshot", 30))]
 

@@ -33,3 +33,11 @@ Rebuilt the deck after reducing slide 13 to two source-bound panels from analysi
 ## 14:45 AEDT · 14:45 scheduled checkpoint
 
 148 evidence keys added, 40 removed and 2 retained keys changed value or status. v1 keyed control: (0.6175, 'final'). v2 keyed control: (None, 'pending'). Deck contains 17 slides, 4 pending figure panels and 4 pending lane entries. PDF and PNG export remains scheduled for the late window.
+
+## 15:09 AEDT · v2 control and video ready
+
+Rebuilt the offline deck from the updated v2 summary and figures. Verified the dashboard control means against analysis/v2/summary.json, confirmed that all figure panels are populated, and checked that both VIDEO.md narration placeholders now resolve to final analysis fields. The 15:30, 15:50 and 16:30 checkpoints remain scheduled; final PDF and PNG export is due in the late window.
+
+## 15:30 AEDT · 15:30 checkpoint
+
+10 added, 0 removed, 0 changed evidence keys (values, statuses and source fields checked). Affected groups: scope. Team-lane slide changed. 17 slides, 0 figure panels pending and 1 lane entries pending. PDF and PNG export is scheduled from 15:50, subject to CPU availability.

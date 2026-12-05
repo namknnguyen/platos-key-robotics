@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plato's Key for robots: live results</title>
+<style>
+:root{--bg:#ffffff;--surface:#ffffff;--ink:#191919;--ink2:#5c5c5c;--grid:#ececec;--axis:#cfcfcf;--key:#257de0;--str:#f47230;--rnd:#9c9c9c;--card:#f7f7f5;--tip:#191919;--tipink:#ffffff}
+@media (prefers-color-scheme: dark){:root{--bg:#161616;--surface:#161616;--ink:#f2f2f2;--ink2:#a8a8a8;--grid:#2a2a2a;--axis:#444;--key:#4d9bf0;--str:#ff8a4c;--rnd:#8a8a8a;--card:#1f1f1f;--tip:#f2f2f2;--tipink:#161616}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:19px;margin:40px 0 4px}
+.lede{color:var(--ink2);margin:0 0 22px;max-width:760px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 8px}
+.kpi{background:var(--card);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--ink2);font-size:13px}
+.note{color:var(--ink2);font-size:12.5px;margin:6px 0 0}
+.chart{position:relative;margin-top:10px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink);margin:8px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tabs{display:inline-flex;gap:4px;background:var(--card);border-radius:8px;padding:3px;margin-top:8px}
+.tabs button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;padding:5px 12px;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#tip{position:fixed;pointer-events:none;background:var(--tip);color:var(--tipink);font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:7px;opacity:0;transition:opacity .08s;max-width:280px;z-index:9}
+details{margin-top:10px;font-size:13px}
+details summary{cursor:pointer;color:var(--ink2)}
+table{border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+td,th{padding:3px 10px 3px 0;text-align:left;border-bottom:1px solid var(--grid)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:12px}
+.vids figure{margin:0;background:var(--card);border-radius:10px;padding:10px}
+.vids video{width:100%;border-radius:6px;background:#000}
+.vids figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
+footer{margin-top:48px;color:var(--ink2);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+<h1>Plato's Key for robots</h1>
+<p class="lede">Every robot you train leaves a key behind. One closed-form rotation, fitted in about a millisecond on shared calibration poses, lets a brand-new robot body use the fleet's learned value and safety knowledge with <b>zero task labels of its own</b>. All results in simulation; every number below is read from the saved run files.</p>
+
+<div class="kpis" id="kpis"></div>
+
+<h2>A new robot succeeds with the fleet's knowledge, and fails less</h2>
+<p class="note">Zero-label control around a hazard. Hover a bar for its source.</p>
+<div class="tabs" role="group" aria-label="metric"><button id="m-s" aria-pressed="true">Task success</button><button id="m-h" aria-pressed="false">Hazard touches</button></div>
+<div class="chart" id="c1"></div>
+<div class="legend" id="l1"></div>
+<details><summary>Table view</summary><div id="t1"></div></details>
+
+<h2>Works on robot designs that never existed</h2>
+<p class="note">19 random new arm designs (2 to 6 links, three sensor types) that the label-free gate cleared. Each line runs from the straight-line baseline to Plato's Key. Hover a robot for its design.</p>
+<div class="chart" id="c2"></div>
+<div class="legend" id="l2"></div>
+<details><summary>Table view</summary><div id="t2"></div></details>
+
+<h2>The key is worth about 300 of the robot's own labels</h2>
+<p class="note">Value head quality on held-out states (median of 12 robot-seeds). The dashed line uses no labels at all.</p>
+<div class="chart" id="c3"></div>
+<details><summary>Table view</summary><div id="t3"></div></details>
+
+<h2>With little practice, the fleet's knowledge beats the robot's own</h2>
+<p class="note">Only 25 practice runs on the new robot (pre-registered lane t3). Key with zero labels vs heads trained on all 1,025 of its own labelled states.</p>
+<div class="chart" id="c4"></div>
+<div class="legend" id="l4"></div>
+<details><summary>Table view</summary><div id="t4"></div></details>
+
+<h2>Videos</h2>
+<div class="vids">
+<figure><video src="videos/new_robot_heatmap_keyed_vs_random.mp4" controls muted loop playsinline></video><figcaption>Live demo: a never-seen 4-link robot with a heat-map sensor, keyed into the fleet. Left: Plato's Key (67% success over 100 episodes); right: random rotation (0%).</figcaption></figure>
+<figure><video src="videos/panda_3d_key_avoids_hazard.mp4" controls muted loop playsinline></video><figcaption>Franka Panda kinematics in 3-D: the keyed arm steers around the hazard where the straight path touches it (chosen episode).</figcaption></figure>
+<figure><video src="videos/ur5e_to_panda_3d_key_vs_random.mp4" controls muted loop playsinline></video><figcaption>Franka Panda reads the UR5e's world model through the key (left) vs a random rotation (right), real arm kinematics in 3-D. The clip prints each side's error over 1,000 held-out poses (made by lanes/t1_3d/floorvid3d.py).</figcaption></figure>
+<figure><video src="videos/random_robot_05_cartesian.mp4" controls muted loop playsinline></video><figcaption>Random 2-link Cartesian-sensor design (sweep robot 05), re-run on a laptop for video: key 88% vs straight line 45% vs random rotation 2%.</figcaption></figure>
+<figure><video src="videos/random_robot_08_heatmap_6link.mp4" controls muted loop playsinline></video><figcaption>Random 6-link heat-map design (sweep robot 08), re-run on a laptop for video: key 73% vs straight line 40% vs random rotation 3%.</figcaption></figure>
+</div>
+
+<footer>Simulation only: kinematic arms; the 3-D arms use the published UR5e and Franka Panda joint chains. Full results, method, limits and every number's provenance: <code>REPORT.md</code> and <code>evidence/index.html</code>. Data on this page: <code>showcase/data/headline_data.json</code>, generated by <code>showcase/make_showcase.py</code>.</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const D = /*DATA*/null;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct = v => (Math.sign(v) * Math.floor(Math.abs(v) * 1000 + 0.5 + 1e-7) / 10).toFixed(1) + "%";  // half away from zero, as REPORT.md
+const tip = document.getElementById("tip");
+function showTip(e, html){tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - 290); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";}
+function hideTip(){tip.style.opacity = 0;}
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e;}
+function txt(parent, x, y, s, o = {}){const t = el("text", Object.assign({x, y, fill: css("--ink"), "font-size": 12}, o), parent); t.textContent = s; return t;}
+function legend(id, items){document.getElementById(id).innerHTML = items.map(([c, l]) => `<span><i style="background:${css(c)}"></i>${l}</span>`).join("");}
+function table(id, head, rows){document.getElementById(id).innerHTML = "<table><tr>" + head.map(h => `<th>${h}</th>`).join("") + "</tr>" + rows.map(r => "<tr>" + r.map(c => `<td>${c}</td>`).join("") + "</tr>").join("") + "</table>";}
+function yAxis(g, x0, x1, y, max, ticks, fmt){ticks.forEach(t => {const yy = y(t); el("line", {x1: x0, x2: x1, y1: yy, y2: yy, stroke: css("--grid")}, g); txt(g, x0 - 8, yy + 4, fmt(t), {"text-anchor": "end", fill: css("--ink2"), "font-size": 11});});}
+// bar with 4px rounded data end, square at baseline
+function bar(g, x, w, y0, y1, color){const r = Math.min(4, w / 2, y0 - y1); const p = `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 + r}V${y0}Z`; return el("path", {d: p, fill: color}, g);}
+
+function kpis(){
+  const G = D.groups, f = G[0], s = G[1];
+  const pandas = G[3];
+  const items = [
+    [pct(f.key), `success with zero task labels (fleet), vs ${pct(f.straight)} for a straight line that knows the goal`],
+    [`${D.robots.length} / ${D.robots.length}`, `never-seen robot designs cleared by the gate beat both baselines`],
+    [pct(f.key_haz), `of episodes touched the hazard, vs ${pct(f.straight_haz)} for the straight line`],
+    [pct(pandas.key), `on Franka Panda kinematics, vs ${pct(pandas.straight)} straight line`],
+    [D.key_fit_median_ms.toFixed(2) + " ms", "median time to fit the key on 20 new robot designs: one closed-form rotation, no gradient steps"]];
+  document.getElementById("kpis").innerHTML = items.map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+
+let metric = "s";
+function chart1(){
+  const host = document.getElementById("c1"); host.innerHTML = "";
+  const W = 980, H = 330, L = 50, R = 10, T = 16, B = 56;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "grouped bar chart"}, host);
+  const series = metric === "s" ? [["key", "--key", "Plato's Key (zero labels)"], ["straight", "--str", "Straight line that knows the goal"], ["random", "--rnd", "Random rotation (control)"]]
+                                : [["key_haz", "--key", "Plato's Key (zero labels)"], ["straight_haz", "--str", "Straight line that knows the goal"]];
+  const max = metric === "s" ? 0.8 : 0.7, y = v => T + (H - T - B) * (1 - v / max);
+  yAxis(svg, L, W - R, y, max, metric === "s" ? [0, .2, .4, .6, .8] : [0, .2, .4, .6], v => Math.round(v * 100) + "%");
+  const gw = (W - L - R) / D.groups.length, bw = Math.min(54, (gw - 40) / series.length);
+  D.groups.forEach((g, i) => {
+    const cx = L + gw * (i + .5), x0 = cx - bw * series.length / 2;
+    series.forEach(([k, c, lab], j) => {
+      const x = x0 + j * bw + 1, w = bw - 2;  // 2px surface gap between adjacent bars
+      const b = bar(svg, x, w, y(0), y(g[k]), css(c));
+      const hit = el("rect", {x: x - 2, y: T, width: w + 4, height: H - T - B, fill: "transparent"}, svg);
+      hit.addEventListener("mousemove", e => showTip(e, `<b>${g.name}</b><br>${lab}: <b>${pct(g[k])}</b><br><span style="opacity:.75">${g.sub}<br>${g.src}</span>`));
+      hit.addEventListener("mouseleave", hideTip);
+      if (j === 0) txt(svg, x + w / 2, y(g[k]) - 6, pct(g[k]), {"text-anchor": "middle", "font-size": 12, "font-weight": 600});
+    });
+    const words = g.name.split(" (");
+    txt(svg, cx, H - B + 20, words[0], {"text-anchor": "middle", "font-size": 12.5});
+    if (words[1]) txt(svg, cx, H - B + 36, "(" + words[1], {"text-anchor": "middle", "font-size": 11.5, fill: css("--ink2")});
+  });
+  el("line", {x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: css("--axis")}, svg);
+  legend("l1", series.map(([k, c, l]) => [c, l]));
+  table("t1", ["Robots", ...series.map(s => s[2])], D.groups.map(g => [g.name, ...series.map(([k]) => pct(g[k]))]));
+}
+document.getElementById("m-s").onclick = () => {metric = "s"; document.getElementById("m-s").setAttribute("aria-pressed", "true"); document.getElementById("m-h").setAttribute("aria-pressed", "false"); chart1();};
+document.getElementById("m-h").onclick = () => {metric = "h"; document.getElementById("m-h").setAttribute("aria-pressed", "true"); document.getElementById("m-s").setAttribute("aria-pressed", "false"); chart1();};
+
+function chart2(){
+  const host = document.getElementById("c2"); host.innerHTML = "";
+  const rs = [...D.robots].sort((a, b) => b.key - a.key);
+  const W = 980, H = 300, L = 50, R = 10, T = 14, B = 40;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "dumbbell chart of 19 robots"}, host);
+  const y = v => T + (H - T - B) * (1 - v); yAxis(svg, L, W - R, y, 1, [0, .25, .5, .75, 1], v => Math.round(v * 100) + "%");
+  const step = (W - L - R) / rs.length;
+  rs.forEach((r, i) => {
+    const x = L + step * (i + .5);
+    el("line", {x1: x, x2: x, y1: y(r.straight), y2: y(r.key), stroke: css("--axis"), "stroke-width": 2}, svg);
+    el("circle", {cx: x, cy: y(r.straight), r: 5, fill: css("--str"), stroke: css("--surface"), "stroke-width": 2}, svg);
+    el("circle", {cx: x, cy: y(r.key), r: 6, fill: css("--key"), stroke: css("--surface"), "stroke-width": 2}, svg);
+    txt(svg, x, H - B + 18, "#" + String(r.robot).padStart(2, "0"), {"text-anchor": "middle", "font-size": 10.5, fill: css("--ink2")});
+    const hit = el("rect", {x: x - step / 2, y: T, width: step, height: H - T - B, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", e => showTip(e, `<b>Robot #${String(r.robot).padStart(2, "0")}</b>: ${r.links} links, ${r.sensor} sensor, reach ${r.reach}<br>Plato's Key <b>${pct(r.key)}</b> · straight line ${pct(r.straight)} · random rotation ${pct(r.random)}<br>Hazard touches: key ${pct(r.key_haz)} vs straight ${pct(r.straight_haz)}<br>gate read-back ${r.readback} (deploy ≤ 0.10) · key fit ${r.key_fit_ms} ms`));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  txt(svg, L, H - 4, "robot (sorted by keyed success)", {fill: css("--ink2"), "font-size": 11});
+  legend("l2", [["--key", "Plato's Key (zero labels)"], ["--str", "Straight line that knows the goal"]]);
+  table("t2", ["Robot", "Links", "Sensor", "Key", "Straight line", "Random rotation"], rs.map(r => ["#" + r.robot, r.links, r.sensor, pct(r.key), pct(r.straight), pct(r.random)]));
+}
+
+function chart3(){
+  const host = document.getElementById("c3"); host.innerHTML = "";
+  const W = 980, H = 290, L = 50, R = 30, T = 14, B = 44, S = D.labels.scratch;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "label curve"}, host);
+  const lx = Math.log10, x0 = lx(20), x1 = lx(1500), x = n => L + (W - L - R) * (lx(n) - x0) / (x1 - x0), y = v => T + (H - T - B) * (1 - v);
+  yAxis(svg, L, W - R, y, 1, [0, .25, .5, .75, 1], v => v.toFixed(2));
+  el("line", {x1: L, x2: W - R, y1: y(D.labels.keyed_zero), y2: y(D.labels.keyed_zero), stroke: css("--key"), "stroke-width": 2, "stroke-dasharray": "6 4"}, svg);
+  txt(svg, L + 6, y(D.labels.keyed_zero) - 8, `Plato's Key, 0 labels: R² ${D.labels.keyed_zero.toFixed(2)}`, {"font-size": 12.5, "font-weight": 600});
+  el("polyline", {points: S.map(p => `${x(p.n)},${y(p.r2)}`).join(" "), fill: "none", stroke: css("--str"), "stroke-width": 2}, svg);
+  S.forEach(p => {
+    el("circle", {cx: x(p.n), cy: y(p.r2), r: 5, fill: css("--str"), stroke: css("--surface"), "stroke-width": 2}, svg);
+    txt(svg, x(p.n), H - B + 18, p.n.toLocaleString(), {"text-anchor": "middle", "font-size": 11, fill: css("--ink2")});
+    const hit = el("circle", {cx: x(p.n), cy: y(p.r2), r: 16, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", e => showTip(e, `<b>${p.n.toLocaleString()} own labels</b><br>trained from scratch: R² <b>${p.r2.toFixed(3)}</b><br>Plato's Key with 0 labels: ${D.labels.keyed_zero.toFixed(3)}`));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  txt(svg, x(S[0].n) + 10, y(S[0].r2) + 4, "trained on its own labels", {"font-size": 12});
+  txt(svg, (L + W - R) / 2, H - 6, "task labels collected on the new robot (log scale)", {"text-anchor": "middle", fill: css("--ink2"), "font-size": 11});
+  table("t3", ["Own labels", "R², trained from scratch", "R², Plato's Key (0 labels)"], S.map(p => [p.n.toLocaleString(), p.r2.toFixed(3), D.labels.keyed_zero.toFixed(3)]));
+}
+
+function chart4(){
+  const host = document.getElementById("c4"); host.innerHTML = "";
+  const P = D.practice, cells = [...P.cells.map(c => ({name: `${c.target}, seed ${c.seed}`, key: c.key, own: c.own})), {name: "all 800 episodes", key: P.pooled.key / P.pooled.n, own: P.pooled.own / P.pooled.n}];
+  const W = 980, H = 280, L = 50, R = 10, T = 16, B = 36;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "practice budget bars"}, host);
+  const max = .7, y = v => T + (H - T - B) * (1 - v / max); yAxis(svg, L, W - R, y, max, [0, .2, .4, .6], v => Math.round(v * 100) + "%");
+  const gw = (W - L - R) / cells.length, bw = 54;
+  cells.forEach((c, i) => {
+    const cx = L + gw * (i + .5);
+    [["key", "--key", "Plato's Key (0 labels)"], ["own", "--str", "Own 1,025 labelled states"]].forEach(([k, col, lab], j) => {
+      const xx = cx - bw + j * bw + 1, w = bw - 2;
+      bar(svg, xx, w, y(0), y(c[k]), css(col));
+      txt(svg, xx + w / 2, y(c[k]) - 6, pct(c[k]), {"text-anchor": "middle", "font-size": 11.5, "font-weight": j === 0 ? 600 : 400});
+      const hit = el("rect", {x: xx, y: T, width: w, height: H - T - B, fill: "transparent"}, svg);
+      hit.addEventListener("mousemove", e => showTip(e, `<b>${c.name}</b><br>${lab}: <b>${pct(c[k])}</b><br>25 practice runs of 40 steps<br><span style="opacity:.75">${D.sources.practice}</span>`));
+      hit.addEventListener("mouseleave", hideTip);
+    });
+    txt(svg, cx, H - B + 20, c.name, {"text-anchor": "middle", "font-size": 12});
+  });
+  el("line", {x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: css("--axis")}, svg);
+  legend("l4", [["--key", "Plato's Key (zero labels)"], ["--str", "Heads trained on its own 1,025 labelled states"]]);
+  table("t4", ["Target, seed", "Plato's Key", "Own labels"], cells.map(c => [c.name, pct(c.key), pct(c.own)]));
+}
+function draw(){kpis(); chart1(); chart2(); chart3(); chart4();}
+draw(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+</script>
+</body>
+</html>

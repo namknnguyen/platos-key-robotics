@@ -30,3 +30,9 @@
 ## Stretch: unpaired keys (exploratory, addendum B), run `20261205-125950`, v2 seed-3 models
 - `analysis/stretch/unpaired_summary.csv`: paired Procrustes R² median 0.968 (30/30 pairs ≥ 0.9); unpaired Wasserstein
   Procrustes R² median −0.820 (0/30 ≥ 0.9); decoded goal nearer the true plate in 13/30 unpaired pairs. Prediction (failure) confirmed.
+
+## Lane t3_budget (practice budget, pre-registered; PR #5 merged), run `20261205-133932`, seeds 31–32
+- 25 play trajectories: keyed 345/800 (43.1%) vs own labels (1,025 labelled states) 241/800 (30.1%), keyed better in 4/4
+  target-seeds; 50 trajectories 456 vs 418 (3/4). From 100 trajectories on own labels win (1,000: 92.4% vs 65.5%), mostly F6.
+- Every key passed the gate (24/24); keyed value R² 0.94–0.97. Pre-registered verdict: no qualifying budget (`verdict.json`).
+- Lane t2_rl (keyed reward shaping for PPO): pre-registered, runs in progress at 15:40; no results yet (draft PR #2).

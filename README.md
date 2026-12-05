@@ -45,18 +45,27 @@ knowledge through that rotation, with zero task labels?**
 
 ## Results
 
-Headlines, copied from the Summary of [`REPORT.md`](REPORT.md) (all in simulation; each number is checked there):
-- One closed-form rotation beat a random rotation and a shuffled-anchor key in 60 of 60 robot pair-seeds (pre-registered);
-  with the v2 recipe every pair could read the other robot's world state (R² ≥ 0.9 in 60 of 60).
-- Zero task labels: keyed robots succeeded in 67.1% of episodes, against 1.3% with a random rotation and 35.5% for a
-  straight-line controller that knows the goal (v2; pre-registered H2).
-- 20 robots that never existed: the gate deployed 19, and on all 19 the keyed robot beat both baselines (68.1% vs 35.9%).
-- The key is worth about 100 to 300 of the robot's own labels and is fitted in about a millisecond.
-- Real arm kinematics: beat every baseline on UR5e and Franka Panda, not on SO-101. An MLP adapter steers better than the
-  rotation, and a robot's own heads with 1,000 labels beat the key. All negatives are in the report.
+**Start here: [`showcase/`](showcase/)**: headline sheet ([`HEADLINES.md`](showcase/HEADLINES.md)), interactive plots and
+videos ([`live.html`](showcase/live.html), open in a browser), pitch ([`PITCH.md`](showcase/PITCH.md)) and slide deck
+([`deck.html`](showcase/deck.html)).
 
-See [`REPORT.md`](REPORT.md) for all numbers with links to the saved outputs that produced them,
-and [`evidence/index.html`](evidence/index.html) (open it in a browser) for claim-by-claim traces.
+Headlines (all in simulation; every number is copied from [`REPORT.md`](REPORT.md), where each is checked against saved runs):
+- **One rotation links different robot bodies.** It beat a random rotation and a shuffled-anchor key in 60 of 60
+  pair-seeds across six arms with different joints and sensors (pre-registered), and in 12 of 12 on the real kinematic
+  chains of UR5e, Franka Panda and SO-101.
+- **Zero task labels, 67.1% success**, against 35.5% for a straight-line controller that knows the goal and 1.3% with a
+  random rotation (pre-registered H2). **It fails less:** hazard touches 12.5% against 62.1%.
+- **Robots that never existed:** of 20 random new arm designs the label-free gate cleared 19, and all 19 beat both
+  baselines (68.1% vs 35.9%).
+- **Real arm kinematics:** 62.0% on UR5e and 69.3% on Franka Panda with zero labels; on Panda the borrowed knowledge beat
+  the Panda's own fully labelled heads (61.5%).
+- **Labels and practice saved:** a from-scratch head needed 300 of the robot's own labels to match the key; after only 25
+  practice runs the keyed robot succeeded in 43.1% of episodes against 30.1% with its own 1,025 labelled states.
+- **Instant:** one closed-form rotation, fitted in a median 0.37 ms.
+
+The full report, [`REPORT.md`](REPORT.md), has every result (including what did not work), the method, the limits and
+the provenance of each number; [`evidence/index.html`](evidence/index.html) (open in a browser) traces each claim to its
+saved output.
 
 ## Run it
 
@@ -70,12 +79,13 @@ python3 experiments/headstart_race.py runs/_cache_main/<keyring>.pt   # head-sta
 python3 experiments/random_robot_sweep.py launch <ring.pt> 20 8 100   # 20 never-seen robots (§4.9; we ran it on Antioch)
 python3 experiments/analyze_extra.py race|sweep|ablation runs/<run-id>
 cd evidence && python3 build.py ../REPORT.md --html                   # re-check every number in REPORT.md, write evidence/index.html
+python3 showcase/make_showcase.py && python3 showcase/check_numbers.py # headline figures + live.html; numbers cross-checked against REPORT.md
 ```
 
 Layout: `robokey/` (env, world model, keys, keyring, MPC, render) · `experiments/` · `runs/<run-id>/` (raw
 per-row CSVs, events, config) · `analysis/` · `figures/` · `PREREGISTRATION.md` · `findings.md` · `ERRATA.md`.
 
-## Honest scope
+## Scope
 
 - Everything is in a simple simulator: 2-D planar arms, kinematic joint-velocity control, end-effector-only
   hazard contact. No physics engine, no real hardware. Lane `t1_3d` uses the published kinematic chains of UR5e, Franka
@@ -90,4 +100,5 @@ per-row CSVs, events, config) · `analysis/` · `figures/` · `PREREGISTRATION.m
 ## AI tools used
 
 - Claude Code (Claude Opus 5.5): research, code, experiments, analysis and write-up.
-- Codex (OpenAI): read-only code review (`codex_work/REVIEW.md`), slide deck and video shot list (`codex_work/`).
+- Codex (OpenAI): read-only code review (`codex_work/REVIEW.md`), an explainer page, a draft slide deck and video shot list (`codex_work/`).
+- The showcase deck, live plots and pitch in `showcase/` were written by Claude Code from the checked report.

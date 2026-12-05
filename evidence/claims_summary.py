@@ -21,7 +21,7 @@ def _(ev):
             ("key in |60| of 60 pair-seeds", w("v1", "random_rot")), ("60 of |60| pair-seeds, in both", summ(ev, "v1", "H1_swap", "random_rot", "n")),
             ("in both recipes", Fact(both, "v1 and v2: 60/60 wins vs random rotation and vs shuffled anchors")),
             ("(v|2|) recipe", 2), ("(R² ≥ |0.9| in 60", 0.9), ("in |60| of 60);", int((r2.r2 >= 0.9).sum())), ("60 of |60|);", len(r2)),
-            ("pre-registered v|1| recipe", 1), ("only |24| of 60", int((r1.r2 >= 0.9).sum())), ("24 of |60| could", len(r1)),
+            ("pre-registered v|1| recipe", 1), ("only |24| of 60", int((r1.r2 >= 0.9).sum())), ("24 of |60| reached", len(r1)), ("reached R² ≥ |0.9| (§4.1", 0.9),
             ("(§4.|1|, §4.2)", 1), ("§4.|2|). On", 2),
             ("SO-101 scaled ×|2|", ev.js("lanes/t1_3d/runs/20261205-125926/config.json", "config", "arms")["SO101"]["scale"]),
             ("passed in |12| of 12", ev.js(FV, "n_pass")), ("12 of |12| pair-seeds", ev.js(FV, "n_cases")),
@@ -45,22 +45,29 @@ def _(ev):
     m100 = ev.cell(RS, {"head": "v", "method": "scratch", "n_labels": 100}, "matched"); k = ev.csv(KT)
     return [("about |100| to 300", 100), ("100 to |300| of", 300),
             ("about a millisecond", Fact(k.rotation_key_ms.max() < 1.5 and ev.js("demo/final/summary.json", "key", "key_fit_ms") < 1.5, "race max and demo key fit both under 1.5 ms")),
-            ("With v|2|, a value", 2), ("trained on |300| of", 300), ("in |11| of 12 target-seeds", int((l2.label_equivalent == 300).sum())), ("11 of |12| target-seeds", len(l2)),
-            ("(§4.|2|);", 2), ("with v|1|, 100", 1), ("v1, |100| labels already", 100), ("in |5| of 8", int((l1.label_equivalent == 100).sum())), ("5 of |8|.", len(l1)),
+            ("With v|2|, a value", 2), ("needed |300| of", 300), ("(|100| were enough", int((l2.label_equivalent == 100).sum()) * 100 if (l2.label_equivalent == 100).sum() == 1 else -1), ("in |11| of 12 target-seeds", int((l2.label_equivalent == 300).sum())), ("11 of |12| target-seeds", len(l2)),
+            ("other one; §4.|2|)", 2), ("with v|1|, 100", 1), ("v1, |100| labels already", 100), ("in |5| of 8", int((l1.label_equivalent == 100).sum())), ("5 of |8|.", len(l1)),
             ("race |100| labels were", 100), ("any of |6| robots", ev.cell(RS, {"head": "v", "method": "scratch", "n_labels": 100}, "n")),
             ("were not enough on any", Fact(m100 == 0, "scratch value head with 100 labels matched the keyed head on 0 of 6 robots")),
             ("(§4.|7|, exploratory)", 7), ("a median |0.37| ms", float(k.rotation_key_ms.median())),
             ("and |1.0| ms in the demo", ev.js("demo/final/summary.json", "key", "key_fit_ms"))]
 
 
-@claim("sum-gate", "~A label-free gate separated working from failing keys", "Summary: H4 v1, confound, ungated ring", origin=MAIN)
+@claim("sum-gate", "~In v1, keys the label-free gate deployed", "Summary: H4 v1, confound, ungated ring", origin=MAIN)
 def _(ev):
     g = ev.csv("analysis/v1/gate_targets.csv"); r = g[~g.accepted]
     mlp_ref, _ = control_row(ev, "v1", "keyring_mlp", False)
     o_ref, _ = control_row(ev, "v1", "own_labels_1000", False); o_dep, _ = control_row(ev, "v1", "own_labels_1000", True)
     g2 = ev.csv("analysis/v2/gate_targets.csv")
-    return [("in v|1|, with", 1), ("succeeded in |61.8|% of", pct(control_row(ev, "v1", "keyring_procrustes", True)[0])),
-            ("refused in |7.9|%", pct(control_row(ev, "v1", "keyring_procrustes", False)[0])),
+    c = ev.csv("analysis/v1/control_per_target.csv").set_index(["seed", "target", "condition"]).success
+    gi = g.set_index(["seed", "robot"])
+    below = [(s, t) for s, t in gi[gi.accepted].index if c[(s, t, "keyring_procrustes")] < c[(s, t, "straight_line_privileged")]]
+    return [("In v|1|, keys", 1), ("Deployed: |61.8|% of", pct(control_row(ev, "v1", "keyring_procrustes", True)[0])),
+            ("refused: |7.9|% (pooled", pct(control_row(ev, "v1", "keyring_procrustes", False)[0])),
+            ("one deployed target-seed", Fact(below == [(1, "A2")], f"deployed target-seeds below the straight line: {below}")),
+            ("(A|2|, seed 1", 2), ("seed |1|, fallback", 1), ("fallback ring", Fact(bool(gi.loc[(1, "A2"), "ring_fallback_all_candidates"]), "A2 seed 1 ring fell back to all candidates")),
+            ("line (|27.0|% vs", pct(ev.cell("analysis/v1/control_per_target.csv", {"seed": 1, "target": "A2", "condition": "keyring_procrustes"}, "success"))),
+            ("vs |39.5|%).", pct(ev.cell("analysis/v1/control_per_target.csv", {"seed": 1, "target": "A2", "condition": "straight_line_privileged"}, "success"))),
             ("success to |24.0|%", pct(control_row(ev, "v1", "keyring_ungated_procrustes", True)[0])),
             ("every refused robot had a heat-map sensor", Fact(set(r.robot) <= {"C4", "E3"}, f"refused: {sorted(set(r.robot))}")),
             ("also did worse with their own heads", Fact(o_ref < o_dep, f"own 1,000 labels: refused {pct(o_ref):.1f}% vs deployed {pct(o_dep):.1f}%")),
@@ -87,18 +94,19 @@ def _(ev):
             ("after seeing some v1 ring-membership logs", Fact("ring membership for A2, B3, C4, D5 only" in open("../PREREGISTRATION.md").read(), "addendum A says so"))]
 
 
-@claim("lim-exploratory", "~Sections 4.3 to 4.10 (except", "Limits: which sections are exploratory")
+@claim("lim-exploratory", "~Sections 4.3 to 4.11 (except", "Limits: which sections are exploratory")
 def _(ev):
     pre = open(ev.path("code/PREREGISTRATION.md") if hasattr(ev, "path") else "../PREREGISTRATION.md").read()
-    return [("Sections |4.3| to", 4.3), ("to |4.10| (except", 4.10), ("the |3|-D lane's", 3), ("H|1| and", 1), ("and H|2| and the pixel", 2),
+    return [("Sections |4.3| to", 4.3), ("to |4.11| (except", 4.11), ("the |3|-D lane's", 3), ("H|1| and", 1), ("and H|2|, the pixel", 2),
             ("addenda C to E", Fact(all(f"## Addendum {x}" in pre for x in "CDE"), "addenda C, D, E present")),
             ("after the confirmatory results were known", Fact("Exploratory." in pre.split("## Addendum C")[1][:200], "addenda C-E are labelled exploratory"))]
 
 
-@claim("lim-machines", "~Three machines ran the experiments", "Limits: compute environments")
+@claim("lim-machines", "~The experiments ran on the main laptop", "Limits: compute environments")
 def _(ev):
     a = ev.js("runs/20261205-033455/config.json", "config", "compute"); l3 = ev.js("lanes/t1_3d/runs/20261205-125926/config.json", "config", "machine")
-    return [("|Three| machines", Fact(a == "antioch" and l3.startswith("Windows"), "laptop (macOS) + Antioch + Windows lane laptop")),
+    h1 = ev.js("runs/20261205-033455/config.json", "env", "host"); h2 = ev.js("runs/20261205-034851/config.json", "env", "host"); h4 = ev.js("lanes/t4_pixels/runs/seed41/config.json", "env", "host")
+    return [("Antioch cloud machines", Fact(a == "antioch" and h1 == h2 and h4 != h1 and l3.startswith("Windows"), f"ablation/sweep host {h1}; pixel-lane host {h4}; 3-D lane on Windows")), ("another host with a GPU", Fact(bool(ev.js("lanes/t4_pixels/runs/seed41/config.json", "config", "gpu")), "pixel lane config records a GPU")),
             ("the |3|-D lane's Windows", 3)]
 
 
@@ -106,7 +114,7 @@ def _(ev):
 def _(ev):
     SJ = "analysis/sweep/sweep_summary.json"
     return [
-            ("Of |20| randomly", ev.js(SJ, "n_robots")), ("deployed |19|, and", ev.js(SJ, "n_deployed")),
+            ("Of |20| new arm designs", ev.js(SJ, "n_robots")), ("(§4.|9| gives", 9), ("deployed |19|, and", ev.js(SJ, "n_deployed")),
             ("on all |19| the keyed", ev.js(SJ, "n_deployed_keyed_beats_both")),
             ("(mean success |68.1|% vs", pct(ev.js(SJ, "mean_success_deployed", "keyed"))), ("vs |35.9|%)", pct(ev.js(SJ, "mean_success_deployed", "straight"))),
             ("(§4.|9|)", 9)]

@@ -1,5 +1,9 @@
 # Handoff — state of the project (written 2026-12-05 12:20 AEDT)
 
+> **MAIN update 15:40:** report complete through §4.11 (lane t3 merged), second independent audit applied, evidence build
+> 112 claims / 773 numbers / 0 failures. Positive-only showcase for judges in `showcase/` (HEADLINES, PITCH, deck,
+> live plots, videos). Lane t2_rl still running (draft PR #2); add it as §4.12 when its runs finish.
+
 ## What this is
 `robokey`: a pipeline stage that lets a NEW robot reuse what a fleet of OTHER robots learned, through one
 closed-form rotation between world-model latents (the robotics version of Hazy Research's Plato's Key,

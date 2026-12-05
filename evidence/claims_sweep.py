@@ -1,5 +1,5 @@
 """Section 4.9, 20 robots that never existed (addendum D, exploratory, Antioch)."""
-from lib import claim, A, Fact, pct
+from lib import claim, A, Fact, pct, path
 
 RUN = "runs/20261205-034851"; CFG = RUN + "/config.json"
 SJ, R = "analysis/sweep/sweep_summary.json", "analysis/sweep/robots.csv"
@@ -52,8 +52,26 @@ def _(ev):
             ("polar |60.1|%", pct(m["polar"]["mean"])), ("(|9|)", m["polar"]["count"])]
 
 
-@claim("sweep-time", "~Per robot (median): world-model training", "Sweep: time per robot", origin=ORIG)
+@claim("sweep-time", "~Per robot (median): play data and world-model training", "Sweep: time per robot", origin=ORIG)
 def _(ev):
     return [("training |262| s", ev.js(SJ, "median_wm_train_s")), ("calibration |2.1| s", ev.js(SJ, "median_calibration_s")),
             ("key fit |0.50| ms", ev.js(SJ, "median_key_fit_ms")), ("(at most |0.63| ms)", ev.js(SJ, "max_key_fit_ms")),
             ("(|3| threads per robot", ev.js(CFG, "config", "threads_per_worker")), ("|8| robots at a time", ev.js(CFG, "config", "workers"))]
+
+
+@claim("sweep-family", "~None is in the fleet, but all come from its design family", "Sweep: draw ranges vs fleet", origin=ORIG + ["code/robokey/env.py::ZOO_SPEC = {"])
+def _(ev):
+    import sys, numpy as np
+    sys.path.insert(0, path("code/robokey/..")); from robokey.env import ZOO_SPEC
+    F = list(ZOO_SPEC.values()); P = "code/experiments/random_robot_sweep.py"
+    d = [float(np.hypot(*f["base"])) for f in F]; reach = [sum(f["links"]) for f in F]; gain = [f["gain"] for f in F]; nl = [len(f["links"]) for f in F]
+    faces = all(abs(((f["theta"] - np.arctan2(-f["base"][1], -f["base"][0]) + np.pi) % (2 * np.pi)) - np.pi) < 1e-9 for f in F)
+    return [("link count (|2| to 6)", ev.lit(P, "n = int(rng.integers(2, 7))", value=min(nl))), ("(2 to |6|)", max(nl)),
+            ("joint gain (|0.8| to 1.2)", ev.lit(P, "rng.uniform(0.8, 1.2)", value=min(gain))), ("(0.8 to |1.2|)", max(gain)),
+            ("span the fleet's own ranges", Fact(min(nl) == 2 and max(nl) == 6 and min(gain) == 0.8 and max(gain) == 1.2 and {f["modality"] for f in F} == {"cart", "polar", "heat"}, "fleet: 2-6 links, gain 0.8-1.2, cart/polar/heat")),
+            ("Base distance (|0.75| to", ev.lit(P, "d = rng.uniform(0.75, 1.0)", value=0.75)), ("0.75 to |1.0| from", 1.0),
+            ("within ±|0.4| rad", ev.lit(P, "rng.uniform(-0.4, 0.4)", value=0.4)),
+            ("total reach (|1.35| to", ev.lit(P, "reach = rng.uniform(max(1.35, (d + 0.64) / 0.95), 1.95)", value=1.35)), ("1.35 to |1.95|, and", 1.95),
+            ("(d + |0.64|)/0.95", 0.64), ("(d + 0.64)/|0.95| for", 0.95),
+            ("fleet (|0.88| to 0.95", min(d)), ("(0.88 to |0.95|, facing", max(d)), ("facing the centre exactly", Fact(faces, "every fleet base faces the workspace centre")),
+            ("exactly, |1.75| to", min(reach)), ("to |1.80|).", max(reach))]

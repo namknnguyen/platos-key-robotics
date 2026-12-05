@@ -1,0 +1,378 @@
+{
+ "key_fit_median_ms": 0.4968643188476562,
+ "groups": [
+  {
+   "name": "6-robot 2-D fleet",
+   "sub": "12 robot-seeds \u00d7 200 episodes",
+   "src": "analysis/v2/control_by_condition_deploy.csv",
+   "key": 0.67125,
+   "straight": 0.3545833333333333,
+   "random": 0.0125,
+   "key_haz": 0.1254166666666666,
+   "straight_haz": 0.62125
+  },
+  {
+   "name": "19 never-seen robot designs",
+   "sub": "mean of 19 deployed robots \u00d7 100 episodes",
+   "src": "analysis/sweep/sweep_summary.json",
+   "key": 0.6805263157894736,
+   "straight": 0.3594736842105263,
+   "random": 0.025789473684210532,
+   "key_haz": 0.16263157894736846,
+   "straight_haz": 0.6278947368421053
+  },
+  {
+   "name": "UR5e kinematics (3-D)",
+   "sub": "2 seeds \u00d7 200 episodes",
+   "src": "lanes/t1_3d/runs/20261205-1333{43,46}/csv/control3d_seed*.csv",
+   "key": 0.62,
+   "straight": 0.4975,
+   "random": 0.005,
+   "key_haz": 0.3625,
+   "straight_haz": 0.5025
+  },
+  {
+   "name": "Franka Panda kinematics (3-D)",
+   "sub": "2 seeds \u00d7 200 episodes",
+   "src": "lanes/t1_3d/runs/20261205-1333{43,46}/csv/control3d_seed*.csv",
+   "key": 0.6925,
+   "straight": 0.5425,
+   "random": 0.0125,
+   "key_haz": 0.23,
+   "straight_haz": 0.45
+  }
+ ],
+ "robots": [
+  {
+   "robot": 0,
+   "links": 5,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.051,
+   "key": 0.64,
+   "straight": 0.39,
+   "random": 0.02,
+   "key_haz": 0.26,
+   "straight_haz": 0.59,
+   "key_fit_ms": 0.49,
+   "reach": 1.77
+  },
+  {
+   "robot": 1,
+   "links": 6,
+   "sensor": "heat",
+   "deploy": true,
+   "readback": 0.059,
+   "key": 0.64,
+   "straight": 0.4,
+   "random": 0.0,
+   "key_haz": 0.22,
+   "straight_haz": 0.58,
+   "key_fit_ms": 0.46,
+   "reach": 1.81
+  },
+  {
+   "robot": 3,
+   "links": 3,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.057,
+   "key": 0.48,
+   "straight": 0.23,
+   "random": 0.02,
+   "key_haz": 0.23,
+   "straight_haz": 0.75,
+   "key_fit_ms": 0.43,
+   "reach": 1.63
+  },
+  {
+   "robot": 4,
+   "links": 2,
+   "sensor": "heat",
+   "deploy": true,
+   "readback": 0.041,
+   "key": 0.75,
+   "straight": 0.39,
+   "random": 0.0,
+   "key_haz": 0.08,
+   "straight_haz": 0.61,
+   "key_fit_ms": 0.59,
+   "reach": 1.76
+  },
+  {
+   "robot": 5,
+   "links": 2,
+   "sensor": "cart",
+   "deploy": true,
+   "readback": 0.038,
+   "key": 0.88,
+   "straight": 0.47,
+   "random": 0.02,
+   "key_haz": 0.08,
+   "straight_haz": 0.53,
+   "key_fit_ms": 0.55,
+   "reach": 1.82
+  },
+  {
+   "robot": 6,
+   "links": 4,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.059,
+   "key": 0.68,
+   "straight": 0.33,
+   "random": 0.02,
+   "key_haz": 0.11,
+   "straight_haz": 0.66,
+   "key_fit_ms": 0.46,
+   "reach": 1.87
+  },
+  {
+   "robot": 7,
+   "links": 4,
+   "sensor": "cart",
+   "deploy": true,
+   "readback": 0.041,
+   "key": 0.7,
+   "straight": 0.37,
+   "random": 0.03,
+   "key_haz": 0.22,
+   "straight_haz": 0.61,
+   "key_fit_ms": 0.45,
+   "reach": 1.9
+  },
+  {
+   "robot": 8,
+   "links": 6,
+   "sensor": "heat",
+   "deploy": true,
+   "readback": 0.049,
+   "key": 0.73,
+   "straight": 0.37,
+   "random": 0.06,
+   "key_haz": 0.14,
+   "straight_haz": 0.62,
+   "key_fit_ms": 0.5,
+   "reach": 1.72
+  },
+  {
+   "robot": 9,
+   "links": 3,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.058,
+   "key": 0.52,
+   "straight": 0.39,
+   "random": 0.03,
+   "key_haz": 0.23,
+   "straight_haz": 0.61,
+   "key_fit_ms": 0.51,
+   "reach": 1.78
+  },
+  {
+   "robot": 10,
+   "links": 6,
+   "sensor": "cart",
+   "deploy": true,
+   "readback": 0.037,
+   "key": 0.84,
+   "straight": 0.41,
+   "random": 0.02,
+   "key_haz": 0.08,
+   "straight_haz": 0.59,
+   "key_fit_ms": 0.51,
+   "reach": 1.83
+  },
+  {
+   "robot": 11,
+   "links": 5,
+   "sensor": "heat",
+   "deploy": true,
+   "readback": 0.045,
+   "key": 0.71,
+   "straight": 0.37,
+   "random": 0.02,
+   "key_haz": 0.14,
+   "straight_haz": 0.61,
+   "key_fit_ms": 0.63,
+   "reach": 1.74
+  },
+  {
+   "robot": 12,
+   "links": 6,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.07,
+   "key": 0.61,
+   "straight": 0.39,
+   "random": 0.03,
+   "key_haz": 0.19,
+   "straight_haz": 0.6,
+   "key_fit_ms": 0.54,
+   "reach": 1.66
+  },
+  {
+   "robot": 13,
+   "links": 2,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.063,
+   "key": 0.6,
+   "straight": 0.34,
+   "random": 0.02,
+   "key_haz": 0.12,
+   "straight_haz": 0.66,
+   "key_fit_ms": 0.49,
+   "reach": 1.59
+  },
+  {
+   "robot": 14,
+   "links": 2,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.052,
+   "key": 0.69,
+   "straight": 0.4,
+   "random": 0.04,
+   "key_haz": 0.11,
+   "straight_haz": 0.6,
+   "key_fit_ms": 0.44,
+   "reach": 1.72
+  },
+  {
+   "robot": 15,
+   "links": 5,
+   "sensor": "cart",
+   "deploy": true,
+   "readback": 0.034,
+   "key": 0.81,
+   "straight": 0.28,
+   "random": 0.05,
+   "key_haz": 0.07,
+   "straight_haz": 0.7,
+   "key_fit_ms": 0.56,
+   "reach": 1.6
+  },
+  {
+   "robot": 16,
+   "links": 4,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.07,
+   "key": 0.58,
+   "straight": 0.34,
+   "random": 0.04,
+   "key_haz": 0.25,
+   "straight_haz": 0.65,
+   "key_fit_ms": 0.45,
+   "reach": 1.75
+  },
+  {
+   "robot": 17,
+   "links": 4,
+   "sensor": "polar",
+   "deploy": true,
+   "readback": 0.074,
+   "key": 0.61,
+   "straight": 0.36,
+   "random": 0.02,
+   "key_haz": 0.22,
+   "straight_haz": 0.63,
+   "key_fit_ms": 0.53,
+   "reach": 1.95
+  },
+  {
+   "robot": 18,
+   "links": 4,
+   "sensor": "heat",
+   "deploy": true,
+   "readback": 0.048,
+   "key": 0.67,
+   "straight": 0.29,
+   "random": 0.03,
+   "key_haz": 0.18,
+   "straight_haz": 0.66,
+   "key_fit_ms": 0.5,
+   "reach": 1.94
+  },
+  {
+   "robot": 19,
+   "links": 4,
+   "sensor": "cart",
+   "deploy": true,
+   "readback": 0.041,
+   "key": 0.79,
+   "straight": 0.31,
+   "random": 0.02,
+   "key_haz": 0.16,
+   "straight_haz": 0.67,
+   "key_fit_ms": 0.4,
+   "reach": 1.82
+  }
+ ],
+ "labels": {
+  "keyed_zero": 0.9558079913258553,
+  "scratch": [
+   {
+    "n": 30,
+    "r2": 0.3156755566596985
+   },
+   {
+    "n": 100,
+    "r2": 0.8741616494953632
+   },
+   {
+    "n": 300,
+    "r2": 0.9717798139899968
+   },
+   {
+    "n": 1000,
+    "r2": 0.981013017706573
+   }
+  ]
+ },
+ "practice": {
+  "cells": [
+   {
+    "target": "D5",
+    "seed": 31,
+    "key": 0.57,
+    "own": 0.38
+   },
+   {
+    "target": "D5",
+    "seed": 32,
+    "key": 0.58,
+    "own": 0.43
+   },
+   {
+    "target": "F6",
+    "seed": 31,
+    "key": 0.35,
+    "own": 0.255
+   },
+   {
+    "target": "F6",
+    "seed": 32,
+    "key": 0.225,
+    "own": 0.14
+   }
+  ],
+  "pooled": {
+   "key": 345,
+   "own": 241,
+   "n": 800
+  }
+ },
+ "sources": {
+  "groups": [
+   "analysis/v2/control_by_condition_deploy.csv",
+   "analysis/sweep/sweep_summary.json",
+   "lanes/t1_3d/runs/20261205-1333{43,46}/csv/control3d_seed*.csv",
+   "lanes/t1_3d/runs/20261205-1333{43,46}/csv/control3d_seed*.csv"
+  ],
+  "robots": "analysis/sweep/robots.csv",
+  "labels": "analysis/v2/finetune_median_deploy.csv",
+  "practice": "lanes/t3_budget/runs/20261205-133932/csv/episodes_*_25.csv"
+ }
+}

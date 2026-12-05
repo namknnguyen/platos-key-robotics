@@ -13,21 +13,25 @@ simulation.
 - **One rotation links different bodies (pre-registered H1, supported).** Six simulated 2-D arms differ in joints, action
   space and sensors. A key fitted in closed form on shared calibration poses beat a random rotation and a shuffled-anchor
   key in 60 of 60 pair-seeds, in both recipes. With the improved (v2) recipe every pair could read the other robot's world
-  state (R² ≥ 0.9 in 60 of 60); with the pre-registered v1 recipe only 24 of 60 could (§4.1, §4.2). On the published
+  state (R² ≥ 0.9 in 60 of 60); with the pre-registered v1 recipe only 24 of 60 reached R² ≥ 0.9 (§4.1, §4.2). On the published
   kinematics of UR5e, Franka Panda and SO-101 (SO-101 scaled ×2; bases, task and sensors ours) the test passed in 12 of 12
   pair-seeds, R² 0.950 to 0.973 (§4.8).
 - **A new robot steers with the fleet's knowledge and no task labels (H2, supported).** Keyed robots succeeded in 67.1%
   of episodes (v2; v1: 61.8%), against 1.3% with a random rotation and 35.5% for a straight-line controller that knows
   the goal. On real arm kinematics the key beat every baseline on UR5e (62.0%) and Panda (69.3%) but not on SO-101.
-- **It works on robots that never existed (exploratory).** Of 20 randomly drawn arms outside the fleet, the gate deployed
-  19, and on all 19 the keyed robot beat both the random rotation and the straight line (mean success 68.1% vs 35.9%),
+- **It works on robots that never existed (exploratory).** Of 20 new arm designs drawn at random from the fleet's design
+  family (§4.9 gives the ranges), the gate deployed 19, and on all 19 the keyed robot beat both the random rotation and the straight line (mean success 68.1% vs 35.9%),
   with zero task labels (§4.9).
+- **With little practice, the fleet's knowledge beats the robot's own (lane t3).** With only 25 play trajectories a new
+  robot succeeded in 43.1% of episodes through its key, against 30.1% with heads trained on its own 1,025 labelled states,
+  better in all 4 target-seeds; with 100 or more trajectories its own labels did better (§4.11).
 - **The key is worth about 100 to 300 of the robot's own labels and is fitted in about a millisecond.** With v2, a value
-  head trained on 300 of the robot's own labels matched the keyed head in 11 of 12 target-seeds (§4.2); with v1, 100 labels
-  already matched it in 5 of 8. In the head-start race 100 labels were not enough on any of 6 robots (§4.7, exploratory).
+  head trained from scratch needed 300 of the robot's own labels to match the keyed head in 11 of 12 target-seeds (100 were
+  enough in the other one; §4.2); with v1, 100 labels already matched it in 5 of 8. In the head-start race 100 labels were not enough on any of 6 robots (§4.7, exploratory).
   Fitting the rotation took a median 0.37 ms in the race and 1.0 ms in the demo.
-- **A label-free gate separated working from failing keys in v1, with a confound.** Keyed robots the gate deployed
-  succeeded in 61.8% of episodes, robots it refused in 7.9%, and ignoring the gate cut success to 24.0% (descriptive).
+- **In v1, keys the label-free gate deployed and keys it refused differed sharply, with a confound.** Deployed: 61.8% of
+  episodes succeeded; refused: 7.9% (pooled, descriptive); one deployed target-seed (A2, seed 1, fallback ring) still fell
+  below the straight line (27.0% vs 39.5%). Ignoring the gate cut success to 24.0%.
   But every refused robot had a heat-map sensor, those robots also did worse with their own heads, and an MLP key worked
   on them; in v2 the gate refused nothing, and in 3-D it did not flag SO-101's failure (§4.8).
 - **What did not work.** An MLP adapter fitted on the same calibration poses steered better than the rotation (90.5% vs
@@ -168,7 +172,7 @@ and 300 in the other 3 (`analysis/v1/label_equivalent.csv`).
 
 **H4, v1 (gate validity, descriptive).** Keyed-rotation success was 61.8% on deployed targets and 7.9% on refused ones.
 This is confounded with sensor type: all 4 refused target-seeds are heat-map robots, which also did worse with their own
-heads (1,000 labels: 41.5% against 94.8% on deployed targets), so the gap is not specific to the key.
+heads (1,000 labels: 41.5% against 94.8% on deployed targets), so the gap cannot be attributed to the key alone.
 
 In v1, two results go against the Plato's-Key picture: a small MLP adapter fitted on the same 512 calibration poses beat
 the rotation (84.8% vs 61.8% success), and it also worked on the refused heat-map robots (87.6%). The calibration
@@ -229,7 +233,7 @@ gated members cut keyed success from 61.8% to 24.0% and raised plate hits from 1
 | 1,000 | 0.98 | 0.92 | 0.97 | 0.98 | 0.96 | 0.98 |
 
 With 30 labels the keyed head (with or without fine-tuning) is far ahead of training from scratch; scratch catches up
-by 100 labels in v1 and by 300 in v2. Fine-tuning the keyed head on 30 labels slightly lowers it in v2 (0.92 against 0.96 with no labels).
+with the zero-shot keyed head by 100 labels in v1 and by 300 in v2. Fine-tuning the keyed head on 30 labels slightly lowers it in v2 (0.92 against 0.96 with no labels).
 
 **How many calibration poses?** For the rotation key (robots that pass the gate, median value-head R²): 0.13 / 0.47 with 8
 poses (v1 / v2), 0.78 / 0.87 with 16, 0.86 / 0.91 with 32, and 0.92 / 0.93 with 512. A few dozen poses give most of the
@@ -373,6 +377,9 @@ an arm if the key's success is above all three baselines. Source: `lanes/t1_3d/a
 | Franka Panda | 69.3% | 54.3% | 1.3% | 0.0% | 61.5% | +15.0 [+9.3, +21.0] |
 | SO-101 | 45.8% | 50.0% | 0.3% | 0.3% | 67.5% | −4.3 [−9.0, +0.8] |
 
+Each entry is rounded from the unrounded value, with exact .5 ties rounded away from zero, so a difference can differ by 0.1
+from the difference of the rounded rates (e.g. UR5e +12.3 from 0.1225). The lane's own `RESULTS.md` rounds ties differently.
+
 On UR5e and Panda, heads borrowed from other arms steer about as well as the arm's own labelled heads. SO-101 is a
 negative result: with borrowed heads it fell 4.3 points below the straight-line controller (95% CI −9.0 to +0.8), so H2
 fails for it. In a post hoc check (exploratory, run
@@ -386,7 +393,10 @@ read-back alone was not enough here to decide when to trust borrowed skills. The
 
 Design written before running (`PREREGISTRATION.md`, addendum D). `experiments/random_robot_sweep.py` drew 20 new arms at
 random (fixed seeds 7000 to 7019): 2 to 6 links with random lengths, base position, heading and joint gain, and a
-Cartesian, polar or heat-map sensor. None is in the fleet. Each trained its own v2 world model on reward-free play
+Cartesian, polar or heat-map sensor. None is in the fleet, but all come from its design family: link count (2 to 6),
+joint gain (0.8 to 1.2) and the three sensor encodings span the fleet's own ranges. Base distance (0.75 to 1.0 from the
+workspace centre), heading (facing the centre within ±0.4 rad) and total reach (1.35 to 1.95, and at least (d + 0.64)/0.95
+for base distance d) vary more widely than in the fleet (0.88 to 0.95, facing the centre exactly, 1.75 to 1.80). Each trained its own v2 world model on reward-free play
 (3,000 steps), ran the calibration routine and fitted one closed-form key into the cached v2 seed-3 KeyRing, then was
 scored on 100 task episodes with zero task labels. All ran on one Antioch session (run `20261205-034851`, UTC).
 Descriptive, no test; no robot was dropped or re-drawn. Source: `analysis/sweep/sweep_summary.json`, `analysis/sweep/robots.csv`.
@@ -396,7 +406,7 @@ Descriptive, no test; no robot was dropped or re-drawn. Source: `analysis/sweep/
 - On all 19 deployed robots, keyed success was higher than both the random-rotation key and the straight-line controller,
   by at least 13 points over the straight line. Mean success: keyed 68.1%, straight line 35.9%, random rotation 2.6%. Plate hits: 16.3%, 62.8% and 27.7%.
 - Mean keyed success by sensor (deployed robots): Cartesian 80.4% (5 robots), heat-map 70.0% (5), polar 60.1% (9).
-- Per robot (median): world-model training 262 s, calibration 2.1 s, key fit 0.50 ms (at most 0.63 ms), on shared cloud
+- Per robot (median): play data and world-model training 262 s, calibration 2.1 s, key fit 0.50 ms (at most 0.63 ms), on shared cloud
   CPUs (3 threads per robot, 8 robots at a time).
 
 ![Sweep of never-seen robots](figures/sweep/fig_sweep.png)
@@ -409,13 +419,36 @@ was pre-registered (`lanes/t4_pixels/PREREG.md`) before both runs. Offline scori
 Full write-up: `lanes/t4_pixels/RESULTS.md`.
 
 - **Alignment (pre-registered target, met).** The rotation key beat the random-rotation and shuffled-anchor controls in
-  12 of 12 ordered pair-seeds. But world-state R² through the key was low, 0.094 to 0.381, because the image world models
-  themselves barely encode the goal: each arm reading its own latents reached only 0.387 to 0.526, with goal R² below zero
-  for every arm.
+  12 of 12 ordered pair-seeds. But world-state R² through the key was low, 0.094 to 0.381, partly because the image world
+  models themselves barely encode the goal: each arm reading its own latents reached only 0.387 to 0.526, with goal R² below zero
+  for every arm (the key also loses some hazard information). The image models were trained much less than the main
+  lanes' models: 500 steps on 192 play trajectories of 16 steps, against 3,000 steps on 1,000 trajectories of 40 steps.
 - **Borrowed heads.** The keyed clearance head beat both controls and the mean in all 6 target-seeds (R² 0.627 to 0.768).
   The keyed cost-to-go head did so in only 2 of 6.
-- **Gate.** The read-back gate refused all 6 target-seeds, including the 2 where both borrowed heads were useful, so this
+- **Gate.** The read-back gate refused all 6 target-seeds, including the 2 that met the pre-registered "useful" rule (cost-to-go R² 0.235 and 0.005), so this
   lane could not test whether the gate picks out good transfers.
+
+### 4.11 A new robot with little practice (lane t3_budget)
+
+A fourth lane asked how much reward-free play a new robot needs before the fleet's heads, reached through its key, are
+enough. For each of seeds 31 and 32 it trained two library robots (A2, B3) on 1,000 play trajectories, built one KeyRing
+(both passed the leave-one-out gate) and then trained fresh world models for two held-out targets (D5, F6) on 25, 50,
+100, 250, 500 or 1,000 play trajectories of 40 steps. Keyed heads (zero task labels) were compared with heads trained on
+every labelled state of the target's own play at the same budget, on 200 task episodes per target, seed and budget. The
+design was pre-registered before any T3 seed (`lanes/t3_budget/PREREG.md`). Full write-up: `lanes/t3_budget/RESULTS.md`.
+
+- **With 25 play trajectories the key beat the robot's own labels.** 345 of 800 episodes succeeded with the key (43.1%)
+  against 241 (30.1%) with heads trained on the robot's own 1,025 labelled states, better in all 4 target-seeds. At 50
+  trajectories the key was still ahead overall (456 against 418 of 800), in 3 of 4 target-seeds.
+- **With more play, own labels won.** From 100 trajectories on, own-label heads did better (at 1,000 trajectories 92.4%
+  against 65.5%), mostly on F6: its keyed success stayed between 49.0% and 57.0% while its own-label success rose to 93.0%
+  and 92.0%.
+- Every key passed the read-back gate (24 of 24 target-seed-budgets) and keyed value R² was 0.94 to 0.97 throughout, so a
+  good value fit did not guarantee good control on F6.
+- **Pre-registered verdict: no tested budget qualified.** The rule required, at a budget and every larger one, on both
+  targets and both seeds: gate passed, keyed value R² ≥ 0.80, keyed success ≥ 50% and at most 10 points below own labels.
+
+![Practice budget: key vs own labels](lanes/t3_budget/runs/20261205-133932/budget_curve.png)
 
 ## 5. What is simulated, mocked or limited
 
@@ -432,12 +465,14 @@ Full write-up: `lanes/t4_pixels/RESULTS.md`.
   but they share models. The bootstrap resamples episodes within each robot-seed, not robots.
 - A third head (success detector) is trained and scored in the head tables (`success_auc`) but is not used by
   the planner and is not part of any hypothesis. It is not discussed here.
-- Sections 4.3 to 4.10 (except the 3-D lane's H1 and H2 and the pixel lane's alignment target) are exploratory and descriptive. The recipe ablation was listed in the
+- Sections 4.3 to 4.11 (except the 3-D lane's H1 and H2, the pixel lane's alignment target and the practice-budget lane's
+  verdict) are exploratory and descriptive. The recipe ablation was listed in the
   original plan as exploratory; its fresh-seed design, the never-seen-robot sweep and the head-start race were added
   after the confirmatory results were known, to answer headline questions (cost, labels, unseen bodies). Each was written
   down before it ran (`PREREGISTRATION.md`, addenda C to E).
-- Three machines ran the experiments: the main laptop (confirmatory runs, race, demo), one Antioch cloud session
-  (ablation and sweep, a newer Python and torch, pandas installed there) and the 3-D lane's Windows laptop. Each run's
+- The experiments ran on the main laptop (confirmatory runs, race, demo), Antioch cloud machines (ablation and sweep on
+  one CPU session with a newer Python and torch and pandas installed there; the pixel lane on another host with a GPU), the 3-D lane's Windows
+  laptop and the practice-budget lane's own CPU machine. Each run's
   `config.json` records its environment. Wall-clock times come from shared machines with other jobs running and are rough.
 - The head-start race scores heads on held-out play states, not on control. Its label equivalent holds for this
   simulator's exact labels; noisier real labels could move it either way.

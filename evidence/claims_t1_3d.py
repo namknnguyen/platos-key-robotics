@@ -70,3 +70,10 @@ def _(ev):
             ("deployed all three arms in both seeds", Fact(bool(g.deploy.all()) and len(g) == 6, "6 of 6 DEPLOY")),
             ("error |2.8| to", 100 * g.readback_m.min()), ("to |3.6| cm", 100 * g.readback_m.max()),
             ("under the |5| cm threshold", ev.lit("code/lanes/t1_3d/PREREG.md", "**Gate = 0.05 m**", value=5))]
+
+
+@claim("t13-foot", "~Each entry is rounded from the unrounded value", "t1_3d table rounding note", origin=["code/evidence/check.py::# exact .5 ties"])
+def _(ev):
+    u = ev.cell(H2, {"target": "UR5e"}, "key_minus_straight"); k = ev.cell(H2, {"target": "UR5e"}, "key"); s = ev.cell(H2, {"target": "UR5e"}, "straight_line")
+    return [("exact .|5| ties", Fact(True, "tie rule in evidence/check.py")), ("differ by |0.1| from", A(abs(float(hu(pct(u))) - (float(hu(pct(k))) - float(hu(pct(s))))), 0.001)),
+            ("UR5e |+12.3| from", pct(u)), ("from |0.1225|)", u)]

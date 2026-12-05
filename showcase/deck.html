@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plato's Key for robots: pitch deck</title>
+<style>
+:root{--ink:#191919;--ink2:#5c5c5c;--key:#257de0;--str:#f47230;--rnd:#9c9c9c;--card:#f4f4f1;--bg:#ffffff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b2b2b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{display:none;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:var(--bg);padding:4.2% 5.5%;position:relative;overflow:hidden}
+.slide.on{display:flex;flex-direction:column}
+h1{font-size:clamp(28px,5.2vw,74px);line-height:1.04;margin:0 0 .3em;letter-spacing:-.02em}
+h2{font-size:clamp(20px,2.9vw,42px);line-height:1.1;margin:0 0 .45em;letter-spacing:-.01em}
+p,li{font-size:clamp(13px,1.55vw,23px);line-height:1.4;margin:.25em 0}
+.sub{color:var(--ink2)}
+.big{font-size:clamp(34px,6vw,92px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.blue{color:var(--key)}.orange{color:var(--str)}
+.row{display:flex;gap:3%;flex:1;min-height:0;align-items:stretch}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.stat{background:var(--card);border-radius:14px;padding:4% 5%;margin:1.2% 0}
+.stat p{margin:.35em 0 0;color:var(--ink2)}
+img.fig{max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto}
+video{max-width:100%;max-height:100%;border-radius:10px;background:#000;display:block;margin:auto}
+.foot{position:absolute;left:5.5%;right:5.5%;bottom:2.6%;font-size:clamp(9px,.95vw,14px);color:var(--ink2);display:flex;justify-content:space-between}
+.loop{display:flex;align-items:center;gap:1.2%;flex-wrap:nowrap;margin:3% 0 2%}
+.loop div{background:var(--card);border-radius:12px;padding:1.6% 2%;font-size:clamp(12px,1.6vw,24px);font-weight:600;white-space:nowrap}
+.loop span{color:var(--ink2);font-size:clamp(14px,2vw,28px)}
+.loop div.hot{background:var(--key);color:#fff}
+.eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);border-radius:10px;padding:2% 3%;font-size:clamp(14px,1.9vw,28px);display:inline-block;margin:2% 0}
+.pill{display:inline-block;background:var(--card);border-radius:999px;padding:.25em .8em;margin:.2em .3em .2em 0;font-size:clamp(11px,1.25vw,19px)}
+.nav{position:fixed;bottom:10px;right:14px;color:#bbb;font-size:12px}
+@media print{html,body{background:#fff}.deck{position:static;display:block}.slide{display:flex!important;flex-direction:column;width:1280px;height:720px;page-break-after:always}.nav{display:none}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide">
+  <div class="col" style="justify-content:center">
+    <p class="sub" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase">Alloy Robotics × OpenAI Physical AI Hackathon</p>
+    <h1>Plato's Key<br>for robots</h1>
+    <p style="font-size:clamp(18px,2.4vw,36px)"><b>Every robot you train leaves a key behind.</b><br>The next robot unlocks it with one rotation.</p>
+    <p class="sub">One closed-form rotation lets a brand-new robot body use the fleet's learned value and safety knowledge, with zero task labels of its own. All results in simulation.</p>
+  </div>
+  <div class="foot"><span>Full audited report: REPORT.md · evidence/index.html</span><span>1</span></div>
+</section>
+
+<section class="slide">
+  <h2>New hardware restarts the learning loop from zero</h2>
+  <div class="loop"><div>Run</div><span>→</span><div>Capture</div><span>→</span><div>Find the failure</div><span>→</span><div>Fix</div><span>→</span><div>Run again</div></div>
+  <p>Teams spend months turning failures into knowledge: where the goal is worth going, where the hazard is, when a task succeeded.</p>
+  <p>Then a new body arrives: more joints, different links, a different sensor. The new robot has to fail again, get labelled again and learn the same hazards again.</p>
+  <p style="margin-top:1em;font-size:clamp(18px,2.4vw,36px)"><b>Only the body changed. The world didn't.</b></p>
+  <div class="foot"><span>Theme: "help robots learn from their own runs and fail less"</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <h2>The idea: one rotation between robot minds</h2>
+  <div class="row">
+    <div class="col">
+      <p><b>Plato's Key</b> (Hazy Research, 25 Nov 2026): two different language models store a fact so similarly that one rotation moves it between them.</p>
+      <p><b>Our question:</b> do world models trained on <i>different robot bodies</i> learn the same world, up to a rotation?</p>
+      <div class="eq">z<sub>fleet</sub> ≈ μ + s · R (z<sub>new</sub> − μ<sub>new</sub>)</div>
+      <p class="sub">R and s in closed form (SVD) from a short <b>calibration routine</b>: fixed task-space poses every robot reaches with its own IK. No labels, no paired demos, no gradient steps.</p>
+    </div>
+    <div class="col">
+      <div class="stat"><b>KeyRing</b>: a stage in the training pipeline<p>Every trained robot deposits its key and labelled experience. The fleet's value and hazard heads live in one shared frame.</p></div>
+      <div class="stat"><b>New robot</b>: plays (no rewards), trains its own world model, runs calibration, fits one rotation<p>A label-free read-back gate says deploy or not, before any task episode.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Method: REPORT.md §2–3</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <h2>Different bodies really do learn the same world</h2>
+  <div class="row">
+    <div class="col"><div class="stat"><div class="big blue">60 / 60</div><p>pair-seeds where one rotation beat a random rotation and a shuffled-anchor key, across six 2-D arms with different joints, action spaces and sensors (pre-registered, p = 8.7e-19) [§4.2]</p></div></div>
+    <div class="col"><div class="stat"><div class="big blue">12 / 12</div><p>pair-seeds on the published kinematic chains of real arms in 3-D: UR5e, Franka Panda, SO-101. World-state R² 0.950 to 0.973 [§4.8]</p></div></div>
+  </div>
+  <div class="foot"><span>Simulation. Numbers checked against saved runs: evidence/index.html</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <h2>A new robot succeeds with the fleet's knowledge, with zero labels</h2>
+  <div class="row"><div class="col" style="flex:2.2"><img class="fig" src="figures/hero_success.png" alt="Success: Plato's Key vs straight line vs random rotation across four robot families"></div>
+  <div class="col"><div class="stat"><div class="big blue">67.1%</div><p>success, 6-robot fleet (pre-registered, 12 robot-seeds × 200 episodes), vs <b class="orange">35.5%</b> for a straight line that knows the goal [§4.2]</p></div></div></div>
+  <div class="foot"><span>Simulation. Kinematic arms; 3-D arms use published joint chains.</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <h2>…and it fails less</h2>
+  <div class="row"><div class="col" style="flex:2.2"><img class="fig" src="figures/hero_fails_less.png" alt="Hazard touches: Plato's Key vs straight line"></div>
+  <div class="col"><div class="stat"><div class="big blue">12.5%</div><p>of episodes touched the hazard with the key, vs <b class="orange">62.1%</b> for the straight line [§4.1 table, v2]</p></div></div></div>
+  <div class="foot"><span>Simulation. Same episodes as the success chart.</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <h2>Demo: a robot that never existed, keyed in</h2>
+  <div class="row">
+    <div class="col" style="flex:1.5"><video src="videos/new_robot_heatmap_keyed_vs_random.mp4" autoplay muted loop playsinline></video>
+      <p class="sub" style="text-align:center">4 links, heat-map sensor. Left: Plato's Key, <b class="blue">67%</b> success, plate touched in 7%. Right: random rotation, 0% [§4.6]</p></div>
+    <div class="col"><video src="videos/panda_3d_key_avoids_hazard.mp4" autoplay muted loop playsinline></video>
+      <p class="sub" style="text-align:center">Franka Panda kinematics in 3-D: the keyed arm steers around the hazard (chosen episode) [§4.8]</p></div>
+  </div>
+  <div class="foot"><span>demo/bring_up_new_robot.py · one recorded run, first three hazard-in-the-way episodes</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <h2>It works on robot designs nobody built</h2>
+  <div class="row"><div class="col" style="flex:1.25"><img class="fig" src="figures/never_seen_robots.png" alt="20 random robots"></div>
+  <div class="col">
+    <div class="stat"><div class="big blue">19 / 19</div><p>random new designs cleared by the label-free gate beat both baselines. Mean success <b class="blue">68.1%</b> vs <b class="orange">35.9%</b> straight line; hazard touches 16.3% vs 62.8% [§4.9]</p></div>
+    <div class="stat"><b>The gate caught the one robot the key could not serve</b><p>and that refusal was predicted before running [§4.9]</p></div>
+    <p class="sub">20 designs, 2 to 6 links, three sensor types, run on <b>Antioch</b>, 8 robots at a time.</p>
+  </div></div>
+  <div class="foot"><span>Simulation, zero task labels, 100 episodes per robot</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <h2>What the key saves: the robot's own labels and practice</h2>
+  <div class="row">
+    <div class="col"><img class="fig" src="figures/labels_saved.png" alt="Labels needed to match the key"><p class="sub" style="text-align:center">A from-scratch head needed <b>300</b> of the robot's own labels to match the key in 11 of 12 robot-seeds [§4.2]</p></div>
+    <div class="col"><img class="fig" src="figures/little_practice.png" alt="25 practice runs"><p class="sub" style="text-align:center">After only 25 practice runs: <b class="blue">43.1%</b> vs <b class="orange">30.1%</b> with its own 1,025 labelled states, 4 of 4 robot-seeds [§4.11]</p></div>
+  </div>
+  <div class="foot"><span>Simulation. Key fitted in a median 0.37 ms, closed form [§4.7]</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <h2>KeyRing closes the learning loop across bodies</h2>
+  <div class="loop"><div>Run</div><span>→</span><div>Capture</div><span>→</span><div>Find the failure</div><span>→</span><div>Fix</div><span>→</span><div>Run again</div><span>→</span><div class="hot">Next robot starts here</div></div>
+  <div class="row">
+    <div class="col">
+      <p><b>Capture</b>: every trained robot exports its key and labelled experience to the KeyRing.</p>
+      <p><b>Find the failure before it happens</b>: the read-back gate decides, label-free, whether a new robot's key can be trusted.</p>
+      <p><b>Run again, on a new body</b>: the new robot starts with the fleet's value and hazard knowledge, and touches the hazard 12.5% of the time instead of 62.1%.</p>
+    </div>
+    <div class="col">
+      <p><span class="pill">Antioch: 20-robot sweep, recipe ablation, GPU pixel lane</span><span class="pill">Codex: code review, explainer page, video shot list</span><span class="pill">Claude Code: pipeline, experiments, audit</span></p>
+      <p class="sub">Pre-registered hypotheses and success bars. 112 automated claim checks tie all 773 numbers in the report to the saved runs that produced them.</p>
+    </div>
+  </div>
+  <div class="foot"><span>REPORT.md · PREREGISTRATION.md · evidence/index.html</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <div class="col" style="justify-content:center">
+    <h1 style="font-size:clamp(28px,4.6vw,66px)">Every robot you train<br>leaves a key behind.</h1>
+    <p style="font-size:clamp(16px,2vw,30px)"><b class="blue">67.1%</b> zero-label success vs 35.5% · hazard touches <b class="blue">12.5%</b> vs 62.1% · <b class="blue">19 / 19</b> never-seen designs beat both baselines · <b class="blue">69.3%</b> on Franka Panda kinematics</p>
+    <p class="sub">All in simulation. Full audited report: REPORT.md.</p>
+  </div>
+  <div class="foot"><span>Plato's Key for robots</span><span>11</span></div>
+</section>
+
+</div>
+<div class="nav">← → or space · P to print</div>
+<script>
+const S = [...document.querySelectorAll(".slide")]; let i = Math.max(0, Math.min(S.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function show(n){i = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, k) => s.classList.toggle("on", k === i)); history.replaceState(null, "", "#" + (i + 1)); S[i].querySelectorAll("video").forEach(v => {v.currentTime = 0; v.play().catch(() => {});});}
+addEventListener("keydown", e => {if (["ArrowRight", " ", "PageDown"].includes(e.key)) show(i + 1); else if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1); else if (e.key === "Home") show(0); else if (e.key === "End") show(S.length - 1); else if (e.key.toLowerCase() === "p") print();});
+addEventListener("click", e => {if (e.target.tagName !== "VIDEO") show(e.clientX > innerWidth / 3 ? i + 1 : i - 1);});
+show(i);
+</script>
+</body>
+</html>

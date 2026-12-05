@@ -2719,11 +2719,1019 @@
   },
   {
     "slide": 9,
-    "key": "v2.H2_control",
-    "value": null,
+    "key": "v2.H2_control.n_deploy_target_seeds",
+    "value": 12,
     "source_file": "analysis/v2/summary.json",
-    "source_field": "H2_control",
-    "status": "pending",
+    "source_field": "H2_control.n_deploy_target_seeds",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_mlp.mean",
+    "value": 0.9054166666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_mlp.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_mlp.lo95",
+    "value": 0.89375,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_mlp.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_mlp.hi95",
+    "value": 0.9166666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_mlp.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_mlp.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_mlp.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_keyring_mlp",
+    "value": 0.042083333333333334,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_keyring_mlp",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_procrustes.mean",
+    "value": 0.67125,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_procrustes.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_procrustes.lo95",
+    "value": 0.6533333333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_procrustes.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_procrustes.hi95",
+    "value": 0.6891666666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_procrustes.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_procrustes.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_procrustes.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_keyring_procrustes",
+    "value": 0.12541666666666668,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_keyring_procrustes",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_random_rot.mean",
+    "value": 0.0125,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_random_rot.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_random_rot.lo95",
+    "value": 0.008333333333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_random_rot.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_random_rot.hi95",
+    "value": 0.017083333333333332,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_random_rot.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_random_rot.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_random_rot.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_keyring_random_rot",
+    "value": 0.26958333333333334,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_keyring_random_rot",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_ridge.mean",
+    "value": 0.6808333333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_ridge.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_ridge.lo95",
+    "value": 0.6633333333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_ridge.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_ridge.hi95",
+    "value": 0.6983333333333334,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_ridge.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_ridge.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_ridge.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_keyring_ridge",
+    "value": 0.11875,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_keyring_ridge",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_shuffled.mean",
+    "value": 0.01625,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_shuffled.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_shuffled.lo95",
+    "value": 0.01125,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_shuffled.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_shuffled.hi95",
+    "value": 0.021666666666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_shuffled.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_shuffled.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_shuffled.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_keyring_shuffled",
+    "value": 0.29791666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_keyring_shuffled",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_ungated_procrustes.mean",
+    "value": 0.67125,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_ungated_procrustes.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_ungated_procrustes.lo95",
+    "value": 0.6533333333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_ungated_procrustes.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_ungated_procrustes.hi95",
+    "value": 0.6891666666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_ungated_procrustes.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_keyring_ungated_procrustes.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_keyring_ungated_procrustes.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_keyring_ungated_procrustes",
+    "value": 0.12541666666666668,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_keyring_ungated_procrustes",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_100.mean",
+    "value": 0.4345833333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_100.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_100.lo95",
+    "value": 0.41541666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_100.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_100.hi95",
+    "value": 0.45416666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_100.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_100.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_100.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_own_labels_100",
+    "value": 0.31666666666666665,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_own_labels_100",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_1000.mean",
+    "value": 0.9195833333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_1000.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_1000.lo95",
+    "value": 0.90875,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_1000.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_1000.hi95",
+    "value": 0.93,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_1000.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_1000.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_1000.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_own_labels_1000",
+    "value": 0.027916666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_own_labels_1000",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_full.mean",
+    "value": 0.9391666666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_full.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_full.lo95",
+    "value": 0.9295833333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_full.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_full.hi95",
+    "value": 0.9483333333333334,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_full.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_own_labels_full.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_own_labels_full.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_own_labels_full",
+    "value": 0.016666666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_own_labels_full",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_straight_line_privileged.mean",
+    "value": 0.3545833333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_straight_line_privileged.mean",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_straight_line_privileged.lo95",
+    "value": 0.33582291666666664,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_straight_line_privileged.lo95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_straight_line_privileged.hi95",
+    "value": 0.37375,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_straight_line_privileged.hi95",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.ci_straight_line_privileged.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.ci_straight_line_privileged.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.hazard_straight_line_privileged",
+    "value": 0.62125,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.hazard_straight_line_privileged",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_random_rot.diff",
+    "value": 0.65875,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_random_rot.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_random_rot.lo99",
+    "value": 0.6366666666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_random_rot.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_random_rot.hi99",
+    "value": 0.68,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_random_rot.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_random_rot.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_random_rot.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_random_rot.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_random_rot.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_shuffled.diff",
+    "value": 0.655,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_shuffled.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_shuffled.lo99",
+    "value": 0.6329166666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_shuffled.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_shuffled.hi99",
+    "value": 0.6766666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_shuffled.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_shuffled.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_shuffled.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_shuffled.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_shuffled.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_straight_line_privileged.diff",
+    "value": 0.31666666666666665,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_straight_line_privileged.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_straight_line_privileged.lo99",
+    "value": 0.28749583333333334,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_straight_line_privileged.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_straight_line_privileged.hi99",
+    "value": 0.3458333333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_straight_line_privileged.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_straight_line_privileged.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_straight_line_privileged.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_straight_line_privileged.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_straight_line_privileged.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_100.diff",
+    "value": 0.23666666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_100.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_100.lo99",
+    "value": 0.20833333333333334,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_100.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_100.hi99",
+    "value": 0.26500416666666676,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_100.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_100.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_100.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_100.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_100.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_1000.diff",
+    "value": -0.24833333333333332,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_1000.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_1000.lo99",
+    "value": -0.2704166666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_1000.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_1000.hi99",
+    "value": -0.22666666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_1000.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_1000.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_1000.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_1000.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_1000.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_full.diff",
+    "value": -0.2679166666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_full.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_full.lo99",
+    "value": -0.29,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_full.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_full.hi99",
+    "value": -0.24666666666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_full.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_full.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_full.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_own_labels_full.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_own_labels_full.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ridge.diff",
+    "value": -0.009583333333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ridge.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ridge.lo99",
+    "value": -0.029166666666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ridge.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ridge.hi99",
+    "value": 0.010833333333333334,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ridge.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ridge.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ridge.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ridge.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ridge.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_mlp.diff",
+    "value": -0.23416666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_mlp.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_mlp.lo99",
+    "value": -0.25625,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_mlp.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_mlp.hi99",
+    "value": -0.21208333333333335,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_mlp.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_mlp.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_mlp.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_mlp.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_mlp.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ungated_procrustes.diff",
+    "value": 0.0,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ungated_procrustes.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ungated_procrustes.lo99",
+    "value": 0.0,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ungated_procrustes.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ungated_procrustes.hi99",
+    "value": 0.0,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ungated_procrustes.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ungated_procrustes.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ungated_procrustes.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.diff_vs_keyring_ungated_procrustes.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.diff_vs_keyring_ungated_procrustes.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.retention_vs_own_full",
+    "value": 0.714729370008873,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.retention_vs_own_full",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.n_strata",
+    "value": 12,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.n_strata",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.diff",
+    "value": 0.65875,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.lo99",
+    "value": 0.6366666666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.hi99",
+    "value": 0.68,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_random_rot.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.diff",
+    "value": 0.655,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.lo99",
+    "value": 0.6329166666666667,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.hi99",
+    "value": 0.6766666666666666,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_keyring_shuffled.resamples",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.diff",
+    "value": 0.31666666666666665,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.diff",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.lo99",
+    "value": 0.28749583333333334,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.lo99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.hi99",
+    "value": 0.3458333333333333,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.hi99",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.n",
+    "value": 2400,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.n",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 9,
+    "key": "v2.H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.resamples",
+    "value": 10000,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H2_control.sensitivity_excluding_fallback_rings.diff_vs_straight_line_privileged.resamples",
+    "status": "final",
     "provenance": "analysed experiment"
   },
   {
@@ -3952,38 +4960,362 @@
   },
   {
     "slide": 11,
-    "key": "v2.H4_gate",
-    "value": null,
+    "key": "v2.H4_gate.True",
+    "value": 0.67125,
     "source_file": "analysis/v2/summary.json",
-    "source_field": "H4_gate",
-    "status": "pending",
+    "source_field": "H4_gate.True",
+    "status": "final",
     "provenance": "analysed experiment"
   },
   {
     "slide": 11,
-    "key": "v2.H4_gate_per_target",
-    "value": null,
+    "key": "v2.H4_gate_per_target.0.seed",
+    "value": 3,
     "source_file": "analysis/v2/summary.json",
-    "source_field": "H4_gate_per_target",
-    "status": "pending",
+    "source_field": "H4_gate_per_target.0.seed",
+    "status": "final",
     "provenance": "analysed experiment"
   },
   {
-    "slide": 9,
-    "key": "v2.H2_control.ci_keyring_procrustes.mean",
-    "value": null,
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.0.target",
+    "value": "A2",
     "source_file": "analysis/v2/summary.json",
-    "source_field": "H2_control.ci_keyring_procrustes.mean",
-    "status": "pending",
+    "source_field": "H4_gate_per_target.0.target",
+    "status": "final",
     "provenance": "analysed experiment"
   },
   {
-    "slide": 9,
-    "key": "v2.H2_control.ci_keyring_procrustes.n",
-    "value": null,
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.0.success",
+    "value": 0.85,
     "source_file": "analysis/v2/summary.json",
-    "source_field": "H2_control.ci_keyring_procrustes.n",
-    "status": "pending",
+    "source_field": "H4_gate_per_target.0.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.1.seed",
+    "value": 3,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.1.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.1.target",
+    "value": "B3",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.1.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.1.success",
+    "value": 0.515,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.1.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.2.seed",
+    "value": 3,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.2.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.2.target",
+    "value": "C4",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.2.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.2.success",
+    "value": 0.7,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.2.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.3.seed",
+    "value": 3,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.3.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.3.target",
+    "value": "D5",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.3.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.3.success",
+    "value": 0.865,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.3.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.4.seed",
+    "value": 3,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.4.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.4.target",
+    "value": "E3",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.4.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.4.success",
+    "value": 0.61,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.4.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.5.seed",
+    "value": 3,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.5.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.5.target",
+    "value": "F6",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.5.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.5.success",
+    "value": 0.53,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.5.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.6.seed",
+    "value": 4,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.6.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.6.target",
+    "value": "A2",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.6.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.6.success",
+    "value": 0.91,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.6.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.7.seed",
+    "value": 4,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.7.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.7.target",
+    "value": "B3",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.7.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.7.success",
+    "value": 0.49,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.7.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.8.seed",
+    "value": 4,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.8.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.8.target",
+    "value": "C4",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.8.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.8.success",
+    "value": 0.625,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.8.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.9.seed",
+    "value": 4,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.9.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.9.target",
+    "value": "D5",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.9.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.9.success",
+    "value": 0.855,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.9.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.10.seed",
+    "value": 4,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.10.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.10.target",
+    "value": "E3",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.10.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.10.success",
+    "value": 0.605,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.10.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.11.seed",
+    "value": 4,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.11.seed",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.11.target",
+    "value": "F6",
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.11.target",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 11,
+    "key": "v2.H4_gate_per_target.11.success",
+    "value": 0.5,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "H4_gate_per_target.11.success",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 12,
+    "key": "v2.ring_size_spearman_metric_targets_metric_sources.rho",
+    "value": 0.218974370659436,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "ring_size_spearman_metric_targets_metric_sources.rho",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 12,
+    "key": "v2.ring_size_spearman_metric_targets_metric_sources.p",
+    "value": 0.10492308911120996,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "ring_size_spearman_metric_targets_metric_sources.p",
+    "status": "final",
+    "provenance": "analysed experiment"
+  },
+  {
+    "slide": 12,
+    "key": "v2.ring_size_spearman_metric_targets_metric_sources.n",
+    "value": 56,
+    "source_file": "analysis/v2/summary.json",
+    "source_field": "ring_size_spearman_metric_targets_metric_sources.n",
+    "status": "final",
     "provenance": "analysed experiment"
   },
   {
@@ -4158,10 +5490,28 @@
     "provenance": "project specification"
   },
   {
+    "slide": 8,
+    "key": "v2.fig4_swap_matrix.image",
+    "value": "figures/v2/fig4_swap_matrix.png",
+    "source_file": "figures/v2/fig4_swap_matrix.png",
+    "source_field": "embedded figure, including axes and annotations",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
     "slide": 9,
     "key": "v1.fig1_control.image",
     "value": "figures/v1/fig1_control.png",
     "source_file": "figures/v1/fig1_control.png",
+    "source_field": "embedded figure, including axes and annotations",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 9,
+    "key": "v2.fig1_control.image",
+    "value": "figures/v2/fig1_control.png",
+    "source_file": "figures/v2/fig1_control.png",
     "source_field": "embedded figure, including axes and annotations",
     "status": "final",
     "provenance": "project specification"
@@ -4176,10 +5526,28 @@
     "provenance": "project specification"
   },
   {
+    "slide": 10,
+    "key": "v2.fig2_label_curve.image",
+    "value": "figures/v2/fig2_label_curve.png",
+    "source_file": "figures/v2/fig2_label_curve.png",
+    "source_field": "embedded figure, including axes and annotations",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
     "slide": 12,
     "key": "v1.fig3_anchors.image",
     "value": "figures/v1/fig3_anchors.png",
     "source_file": "figures/v1/fig3_anchors.png",
+    "source_field": "embedded figure, including axes and annotations",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 12,
+    "key": "v2.fig3_anchors.image",
+    "value": "figures/v2/fig3_anchors.png",
+    "source_file": "figures/v2/fig3_anchors.png",
     "source_field": "embedded figure, including axes and annotations",
     "status": "final",
     "provenance": "project specification"
@@ -6985,6 +8353,87 @@
   },
   {
     "slide": 15,
+    "key": "scope.0.1",
+    "value": "1",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.0.2",
+    "value": "3",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.0.3",
+    "value": "5",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.0.4",
+    "value": "101",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.0.5",
+    "value": "101",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.0.6",
+    "value": "2",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.0.7",
+    "value": "4",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.0.8",
+    "value": "32",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.0.9",
+    "value": "32",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 1",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
     "key": "scope.2.0",
     "value": "6",
     "source_file": "README.md",
@@ -7014,6 +8463,15 @@
     "slide": 15,
     "key": "scope.3.1",
     "value": "2",
+    "source_file": "README.md",
+    "source_field": "Honest scope / bullet 4",
+    "status": "final",
+    "provenance": "project specification"
+  },
+  {
+    "slide": 15,
+    "key": "scope.3.2",
+    "value": "1",
     "source_file": "README.md",
     "source_field": "Honest scope / bullet 4",
     "status": "final",
