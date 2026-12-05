@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-05T16:54:14.425420+11:00",
+  "phase": "post-freeze GPU rerun",
+  "seeds": [
+    21,
+    22,
+    23
+  ],
+  "source": "A2",
+  "target": "F6",
+  "gate_threshold": 0.1,
+  "world_model_steps": 3000,
+  "head_steps": 1500,
+  "updates": 64,
+  "env_steps": 131072,
+  "eval_episodes": 128,
+  "variants": [
+    "scratch",
+    "keyed",
+    "random",
+    "own"
+  ],
+  "learning_rate": 0.0003,
+  "primary_metric": "final safe success; keyed greater than scratch on at least two of three seeds",
+  "failed_gate": "report rejection; do not replace seed or bypass gate",
+  "execution": "Antioch RTX PRO 6000; all neural networks on CUDA, NumPy kinematics and data generation on remote CPU",
+  "local_compute": "orchestration, source editing and result verification only",
+  "missing_cache": "regenerate A2 and F6 with same seeds; do not pool as original donor continuation",
+  "protocol_source_commit": "cac66a40763f3fd668c83a9c2cf96521f78de523",
+  "outputs": "per-evaluation episodes, curves, gates, models and policy/optimizer exports"
+}

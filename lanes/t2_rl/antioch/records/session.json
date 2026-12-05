@@ -1,0 +1,13 @@
+{
+  "session_id": "ses-0YGKN1QDA4BCR26ZWP5XNTFVJY",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "cuda": "13.0",
+  "torch": "2.11.0+cu130",
+  "smoke": "passed on remote GPU",
+  "local_training": false,
+  "remote_root": "/workspace/project/t2_f6_gpu",
+  "state": "release accepted",
+  "released_at": "2026-12-05T17:04:13+11:00",
+  "artifacts_downloaded": true,
+  "archive_sha256": "086d3d188bb6d6008c8d1c840bfb5bc08fcf67d10e1ba48582beabd6ab97e0b0"
+}

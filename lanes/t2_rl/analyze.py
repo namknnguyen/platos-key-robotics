@@ -14,11 +14,11 @@ NAMES = {"scratch": "Scratch PPO", "keyed": "Keyed shaping", "random": "Random-k
          "own": "Target-label shaping"}
 
 
-def summarize(paths, rejected=(), pending=()):
+def summarize(paths, rejected=(), pending=(), phase="confirmatory", figure_dir=None):
     curves = []
     for path in paths:
         config = json.loads((path / "config.json").read_text())["config"]
-        if config["phase"] != "confirmatory" or set(config["variants"]) != set(NAMES):
+        if config["phase"] != phase or set(config["variants"]) != set(NAMES):
             raise ValueError(f"Incomplete design in {path}")
         gate = pd.read_csv(LANE / "runs" / config["prepare_run"] / "csv" / "gate.csv")
         if not (gate.accepted.all() and gate.seed.eq(config["seed"]).all()
@@ -44,8 +44,8 @@ def summarize(paths, rejected=(), pending=()):
             or all_rows.duplicated(["seed", "env_steps", "variant"]).any()
             or not all_rows.groupby(["seed", "variant"]).env_steps.max().eq(131072).all()):
         raise ValueError("Expected three matched 131072-step runs on one robot")
-    folder = LANE / "figures"
-    folder.mkdir(exist_ok=True)
+    folder = Path(figure_dir) if figure_dir is not None else LANE / "figures"
+    folder.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(2, 3, figsize=(11, 6.5), sharex=True, sharey="row")
     for column, seed in enumerate((21, 22, 23)):
         axes[0, column].set_title(f"Seed {seed}")
@@ -62,7 +62,8 @@ def summarize(paths, rejected=(), pending=()):
     axes[0, 0].set_ylabel("Safe success (%)")
     axes[1, 0].set_ylabel("Hazard contact (%)")
     target = all_rows.target.iloc[0]
-    fig.suptitle(f"{target} simulated reach task · 128 held-out episodes per checkpoint")
+    run_label = " · Antioch CUDA rerun" if phase == "gpu_rerun" else ""
+    fig.suptitle(f"{target} simulated reach task{run_label} · 128 held-out episodes per checkpoint")
     first = next(i for i, seed in enumerate((21, 22, 23)) if seed not in missing)
     fig.legend(*axes[0, first].get_legend_handles_labels(), loc="lower center", ncol=4)
     fig.tight_layout(rect=(0, 0.07, 1, 0.96))

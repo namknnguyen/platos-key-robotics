@@ -1,0 +1,15 @@
+# Use the identity from your own installed Antioch project. Keep antioch.yaml local.
+schema_version: 6
+id: replace-with-your-project-id
+name: t2-f6
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    resources:
+      gpu: rtx-pro-6000
+    sync:
+      - source: bundle
+        target: /workspace/project/t2_f6_gpu
+        exclude: ['lanes/t2_rl/runs/**', 'lanes/t2_rl/.cache/**', '**/__pycache__/**']

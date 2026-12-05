@@ -1,21 +1,25 @@
-"""Collect the preregistered three-robot comparisons and censored speed ratios."""
+"""Verify the CPU and Antioch PPO evidence, including observed threshold crossings."""
 import argparse
 import json
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
 from analyze import LANE, summarize
 
 
-def fleet(through, snapshot=False):
+def fleet(through, snapshot=False, output_root=LANE):
     protocol = json.loads((LANE / "protocol.json").read_text())
     targets = protocol["targets"][:protocol["targets"].index(through) + 1]
     cases, evaluations = {}, {}
     for path in sorted((LANE / "runs").glob("*/config.json")):
         config = json.loads(path.read_text())["config"]
-        if config["phase"] != "confirmatory":
+        if config["phase"] not in ("confirmatory", "gpu_rerun"):
             continue
-        case = config["target"], config["seed"]
+        if config["phase"] == "gpu_rerun" and (
+                config["target"] != "F6" or config["compute"] != "antioch" or config["device"] != "cuda"):
+            raise ValueError(f"Unexpected GPU run: {path}")
+        case = config["phase"], config["target"], config["seed"]
         if config["stage"] == "prepare":
             if case in cases:
                 raise ValueError(f"Duplicate preparation: {case}")
@@ -27,13 +31,16 @@ def fleet(through, snapshot=False):
     rows, final_counts = [], []
     for target in targets:
         paths, rejected, pending = [], [], []
+        phase = "gpu_rerun" if target == "F6" and not snapshot else "confirmatory"
         for seed in protocol["seeds"]:
-            case = target, seed
+            case = phase, target, seed
+            if case not in cases:
+                raise ValueError(f"Missing preparation: {case}")
             prep = cases[case]
             gate_file = prep / "csv" / "gate.csv"
             row = dict(target=target, seed=seed, prepare_run=prep.name, accepted=None,
                        readback=np.nan, status="fit incomplete", evaluation_run=None, scratch_steps80=np.nan,
-                       keyed_steps80=np.nan, step_ratio=np.nan, keyed_minus_scratch_pp=np.nan)
+                       keyed_steps80=np.nan, step_ratio=np.nan, keyed_minus_scratch_pp=np.nan, phase=phase)
             rows.append(row)
             if snapshot and not gate_file.exists():
                 pending.append(seed)
@@ -60,7 +67,7 @@ def fleet(through, snapshot=False):
             paths.append(path)
         if not paths:
             continue
-        curves = summarize(paths, rejected, pending)
+        curves = summarize(paths, rejected, pending, phase=phase, figure_dir=output_root / "figures")
         for row in [r for r in rows if r["target"] == target and r["status"] == "complete"]:
             seed_curves = curves[curves.seed == row["seed"]]
             final = seed_curves[seed_curves.env_steps == 131072].set_index("variant")
@@ -68,15 +75,15 @@ def fleet(through, snapshot=False):
                 final_counts.append(dict(target=target, seed=row["seed"], variant=variant,
                     run=row["evaluation_run"], episodes=128,
                     safe_reaches=round(128 * final.loc[variant, "success"]),
-                    plate_contacts=round(128 * final.loc[variant, "hazard_rate"])))
+                    plate_contacts=round(128 * final.loc[variant, "hazard_rate"]), phase=phase))
             row["keyed_minus_scratch_pp"] = 100 * (final.loc["keyed", "success"] - final.loc["scratch", "success"])
             for variant in ("scratch", "keyed"):
                 crossing = seed_curves[(seed_curves.variant == variant) & (seed_curves.success >= 0.8)]
                 row[f"{variant}_steps80"] = crossing.env_steps.min()
             if row["keyed_steps80"] > 0 and row["scratch_steps80"] > 0:
                 row["step_ratio"] = row["scratch_steps80"] / row["keyed_steps80"]
-    folder = LANE / "analysis"
-    folder.mkdir(exist_ok=True)
+    folder = output_root / "analysis"
+    folder.mkdir(parents=True, exist_ok=True)
     paired = pd.DataFrame(rows)
     paired.to_csv(folder / "paired.csv", index=False)
     counts = pd.DataFrame(final_counts)
@@ -97,6 +104,10 @@ def fleet(through, snapshot=False):
                  for v in ("scratch", "keyed", "random", "own")]
         report.append(f"| [{target}](../figures/{target}_learning_curves.png) | "
                       f"{totals.at['scratch', 'episodes']} | " + " | ".join(cells) + " |")
+    if not snapshot and "F6" in targets:
+        report.extend(["", "D5 and B3 ran on CPU. F6 was a later Antioch CUDA run with regenerated "
+                       "A2 donors and the same seeds and budget. The original F6 CPU fits were stopped "
+                       "before calibration and contributed no PPO episodes."])
     gain = paired.keyed_minus_scratch_pp.dropna()
     ratios = paired.step_ratio.dropna()
     incomplete = paired[paired.status.str.contains("incomplete")]
@@ -126,6 +137,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", choices=["D5", "B3", "F6"], default="F6",
                         help="Verify all registered seeds through the last completed target")
-    parser.add_argument("--snapshot", action="store_true", help="Label incomplete runs at the handoff cutoff")
+    parser.add_argument("--snapshot", action="store_true", help="Use the original pre-Antioch cutoff runs")
+    parser.add_argument("--output-root", type=Path, default=LANE,
+                        help="Write analysis/ and figures/ here (default: the lane)")
     args = parser.parse_args()
-    fleet(args.through, args.snapshot)
+    fleet(args.through, args.snapshot, args.output_root)

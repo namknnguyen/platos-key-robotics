@@ -1,0 +1,43 @@
+{
+ "env": {
+  "run": "20261205-170030",
+  "timezone": "AEDT +1100",
+  "python": "3.12.3",
+  "host": "a9e5a9608970",
+  "git_commit": ""
+ },
+ "config": {
+  "lane": "t2_rl",
+  "stage": "ppo",
+  "seed": 22,
+  "phase": "gpu_rerun",
+  "target": "F6",
+  "compute": "antioch",
+  "device": "cuda",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "source_commit": "cac66a40763f3fd668c83a9c2cf96521f78de523",
+  "execution_note": "Post-freeze GPU rerun; regenerated A2 donor, original seed and budget",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.2.6",
+  "prepare_run": "20261205-165738",
+  "learning_rate": 0.0003,
+  "updates": 64,
+  "variants": [
+   "scratch",
+   "keyed",
+   "random",
+   "own"
+  ],
+  "envs": 32,
+  "horizon": 80,
+  "rollout": 64,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "epochs": 4,
+  "minibatch": 256,
+  "train_tasks": 1024,
+  "test_tasks": 128
+ }
+}

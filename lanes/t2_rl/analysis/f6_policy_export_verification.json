@@ -1,0 +1,86 @@
+[
+  {
+    "seed": 21,
+    "variant": "scratch",
+    "policy": "lanes/t2_rl/runs/20261205-170033/policy_scratch.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 21,
+    "variant": "keyed",
+    "policy": "lanes/t2_rl/runs/20261205-170033/policy_keyed.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 21,
+    "variant": "random",
+    "policy": "lanes/t2_rl/runs/20261205-170033/policy_random.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 21,
+    "variant": "own",
+    "policy": "lanes/t2_rl/runs/20261205-170033/policy_own.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 22,
+    "variant": "scratch",
+    "policy": "lanes/t2_rl/runs/20261205-170030/policy_scratch.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 22,
+    "variant": "keyed",
+    "policy": "lanes/t2_rl/runs/20261205-170030/policy_keyed.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 22,
+    "variant": "random",
+    "policy": "lanes/t2_rl/runs/20261205-170030/policy_random.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 22,
+    "variant": "own",
+    "policy": "lanes/t2_rl/runs/20261205-170030/policy_own.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 23,
+    "variant": "scratch",
+    "policy": "lanes/t2_rl/runs/20261205-170035/policy_scratch.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 23,
+    "variant": "keyed",
+    "policy": "lanes/t2_rl/runs/20261205-170035/policy_keyed.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 23,
+    "variant": "random",
+    "policy": "lanes/t2_rl/runs/20261205-170035/policy_random.pt",
+    "episodes": 128,
+    "matched": true
+  },
+  {
+    "seed": 23,
+    "variant": "own",
+    "policy": "lanes/t2_rl/runs/20261205-170035/policy_own.pt",
+    "episodes": 128,
+    "matched": true
+  }
+]

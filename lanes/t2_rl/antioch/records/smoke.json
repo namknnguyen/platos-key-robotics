@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "phase": "pilot smoke only",
+  "seed": 20,
+  "world_model_steps": 2,
+  "head_steps": 2,
+  "ppo_updates": 1,
+  "all_networks_cuda": true,
+  "checks": "finite outputs, CUDA tensors, PPO rollout/update/evaluation"
+}
