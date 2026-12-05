@@ -2,6 +2,7 @@
 
 | Time (AEDT) | Rung | State | Evidence |
 |---|---|---|---|
+| 15:45 freeze | Floor confirmation | The three A2 fits finished. Each D5 fit reached its 2,500-update checkpoint. The registered comparison is still running; the freeze snapshot contains no RL verdict. | [Seed 21 events](runs/20261205-145011/events.csv), [seed 22 events](runs/20261205-145004/events.csv), [seed 23 events](runs/20261205-145012/events.csv), [draft PR](https://github.com/namknnguyen/platos-key-robotics/pull/2) |
 | 14:57 | Floor confirmation | Settings committed at `531ade2`. All three fresh seeds are training their A2 source models. The laptop estimate extends past the 15:45 freeze. | [Seed 21](runs/20261205-145011/config.json), [seed 22](runs/20261205-145004/config.json), [seed 23](runs/20261205-145012/config.json) |
 | 14:43 | Floor pilot | Reopened by the lane owner. Seed 20 is running on a teammate's Windows laptop. | [A2 to D5 preparation](runs/20261205-144308/config.json), [scratch rate 0.0003](runs/20261205-144309/config.json), [scratch rate 0.001](runs/20261205-144310/config.json) |
 
