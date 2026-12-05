@@ -1,0 +1,28 @@
+RUN C:\Users\Arthur\alloyhacksyippie\platos-key-robotics\lanes\t1_3d\runs\20261205-133346
+seed 12 loaded UR5e (17s)
+seed 12 loaded Panda (32s)
+seed 12 loaded SO101 (68s)
+  UR5e   keyring_procrustes   success 0.64  hazard hit 0.34  (172s)
+  UR5e   keyring_random_rot   success 0.01  hazard hit 0.10  (253s)
+  UR5e   keyring_shuffled     success 0.01  hazard hit 0.08  (323s)
+  UR5e   own_labels_full      success 0.64  hazard hit 0.36  (335s)
+  UR5e   straight_line        success 0.47  hazard hit 0.54
+  Panda  keyring_procrustes   success 0.75  hazard hit 0.17  (438s)
+  Panda  keyring_random_rot   success 0.03  hazard hit 0.24  (512s)
+  Panda  keyring_shuffled     success 0.00  hazard hit 0.10  (584s)
+  Panda  own_labels_full      success 0.62  hazard hit 0.32  (600s)
+  Panda  straight_line        success 0.56  hazard hit 0.43
+  SO101  keyring_procrustes   success 0.47  hazard hit 0.35  (707s)
+  SO101  keyring_random_rot   success 0.00  hazard hit 0.19  (785s)
+  SO101  keyring_shuffled     success 0.00  hazard hit 0.11  (863s)
+  SO101  own_labels_full      success 0.76  hazard hit 0.08  (885s)
+  SO101  straight_line        success 0.51  hazard hit 0.43
+                   success               hazard_hit              
+target               Panda  SO101   UR5e      Panda  SO101   UR5e
+condition                                                        
+keyring_procrustes   0.750  0.465  0.635      0.165  0.350  0.345
+keyring_random_rot   0.025  0.000  0.005      0.240  0.190  0.105
+keyring_shuffled     0.000  0.000  0.015      0.100  0.110  0.080
+own_labels_full      0.625  0.755  0.635      0.315  0.080  0.365
+straight_line        0.565  0.505  0.465      0.430  0.435  0.535
+DONE C:\Users\Arthur\alloyhacksyippie\platos-key-robotics\lanes\t1_3d\runs\20261205-133346 887s
