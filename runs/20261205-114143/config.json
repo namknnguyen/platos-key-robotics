@@ -1,0 +1,53 @@
+{
+ "env": {
+  "run": "20261205-114143",
+  "timezone": "AEDT +1100",
+  "python": "3.11.9",
+  "host": "Nams-MacBook-Air-2.local",
+  "git_commit": "d56db6b"
+ },
+ "config": {
+  "seeds": [
+   1
+  ],
+  "stages": [
+   "swap",
+   "heads",
+   "control",
+   "anchors",
+   "ring",
+   "finetune"
+  ],
+  "split": 1,
+  "iso": 1.0,
+  "zdim": 32,
+  "zw": 8,
+  "steps": 3000,
+  "bal": 1,
+  "cw": 1,
+  "gate": 0.1,
+  "n_fit": 512,
+  "episodes": 200,
+  "targets": [
+   "A2",
+   "B3",
+   "C4",
+   "D5",
+   "E3",
+   "F6"
+  ],
+  "tag": "main_seed1",
+  "calib_fit_seed": 333,
+  "calib_test_seed": 444,
+  "calib_train_seed": 777,
+  "task_seed_base": 555,
+  "head_steps": 3000,
+  "mpc": {
+   "n_cand": 256,
+   "H": 3,
+   "lam": 10.0,
+   "margin": 0.08,
+   "T": 80
+  }
+ }
+}
