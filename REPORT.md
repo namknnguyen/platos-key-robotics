@@ -274,6 +274,38 @@ read-back gate (0.034–0.066) and joined the KeyRing. The recorded run (`demo/f
 The GIFs (`demo/final/episode_*.gif`) show the first three episodes with the plate in the way, keyed robot next to the
 random-rotation control; they were not selected by outcome.
 
+### 4.7 What the key saves: a head start worth 100 to 1,000 labels (exploratory)
+
+Design written before running (`PREREGISTRATION.md`, addendum E). Each robot of the v2 seed-3 fleet in turn is the
+new robot, keyed into a KeyRing built from the other five. On 10,000 held-out play states of the new robot we score
+its value and clearance heads: the keyed head with no labels and no training; heads trained from scratch on 100,
+1,000 or all 31,000 of the new robot's own labels; and the keyed head fine-tuned on the same labels. R² is recorded
+at 0, 25, 50, 100, 200, 500, 1,000 and 2,000 gradient steps. Medians over the 6 robots; descriptive, no test.
+Source: `analysis/race/race_summary.csv` (run `20261205-144958`, laptop, 4 threads).
+
+| Median of 6 robots | Keyed, zero-shot | Scratch, 100 labels | Scratch, 1,000 labels | Scratch, 31,000 labels | Keyed + fine-tune, 1,000 labels |
+|---|---|---|---|---|---|
+| Value R² (keyed zero-shot: no training; others: after 2,000 steps) | 0.96 | 0.90 | 0.98 | 0.98 | 0.98 |
+| Robots where scratch reaches the keyed zero-shot value R² | — | 0 of 6 | 6 of 6 | 6 of 6 | — |
+| Clearance R² (same) | 0.97 | 0.94 | 0.99 | 0.99 | 0.99 |
+| Robots where scratch reaches the keyed zero-shot clearance R² | — | 1 of 6 | 6 of 6 | 6 of 6 | — |
+
+- With 100 labels of its own, a value head trained from scratch did not reach the keyed zero-shot R² on any of the 6
+  robots within 2,000 steps. With 1,000 labels it did on all 6, by the 500-step checkpoint (median 0.56 s of training).
+  In this simulator the key is therefore worth between 100 and 1,000 of the new robot's own labels.
+- The saving is labels, not compute: a head trains in seconds here. In a real fleet, labels are what cost robot time,
+  human effort or crashes (§5).
+- When labels exist, the keyed head is a better starting point: with 1,000 labels, after 25 steps the fine-tuned keyed
+  head has value R² 0.97 against 0.61 for a scratch head (`figures/race/fig_race.png`). With 100 labels, fine-tuning
+  lowered the keyed head slightly (0.96 to 0.95 after 2,000 steps), as in §4.3.
+
+![Head-start race](figures/race/fig_race.png)
+
+**Cost of a key.** Fitting the rotation key took a median 0.37 ms per new robot (0.17 to 0.99 ms). Ridge took 2.9 to
+17.6 ms. The MLP adapter, trained by gradient descent, took 1.3 to 3.8 s, a median of about 5,500 times the rotation's
+time; it does give higher control success (§4.1, §4.2). Building the ring from five members (generalised Procrustes plus
+two pooled heads of 3,000 steps each) took 7 to 19 s. Source: `analysis/race/key_times.csv`.
+
 ## 5. What is simulated, mocked or limited
 
 - Everything runs in a simple simulator: 2-D planar arms, kinematic joint-velocity control, contact checked

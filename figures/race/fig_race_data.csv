@@ -1,0 +1,26 @@
+line,step,r2_median
+"Keyed head + fine-tune, 1,000 labels",0,0.957064226269722
+"Keyed head + fine-tune, 1,000 labels",25,0.9682796662673354
+"Keyed head + fine-tune, 1,000 labels",50,0.9704840695485472
+"Keyed head + fine-tune, 1,000 labels",100,0.973087158985436
+"Keyed head + fine-tune, 1,000 labels",200,0.9765693116933108
+"Keyed head + fine-tune, 1,000 labels",500,0.9802803359925748
+"Keyed head + fine-tune, 1,000 labels",1000,0.9821987431496382
+"Keyed head + fine-tune, 1,000 labels",2000,0.9827507957816124
+"From scratch, 1,000 labels",0,0.0024744272232054
+"From scratch, 1,000 labels",25,0.6106560379266739
+"From scratch, 1,000 labels",50,0.8785258084535599
+"From scratch, 1,000 labels",100,0.9233138859272004
+"From scratch, 1,000 labels",200,0.9423530958592892
+"From scratch, 1,000 labels",500,0.975660308264196
+"From scratch, 1,000 labels",1000,0.9822009094059468
+"From scratch, 1,000 labels",2000,0.9815585408359766
+"From scratch, 100 labels",0,-0.0279450416564941
+"From scratch, 100 labels",25,0.3089756071567535
+"From scratch, 100 labels",50,0.6973138153553009
+"From scratch, 100 labels",100,0.8531896620988846
+"From scratch, 100 labels",200,0.8644133880734444
+"From scratch, 100 labels",500,0.865997426211834
+"From scratch, 100 labels",1000,0.8850566670298576
+"From scratch, 100 labels",2000,0.9038271307945251
+Keyed zero-shot,0,0.957064226269722
