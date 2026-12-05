@@ -17,6 +17,9 @@ simulation.
 - **A new robot steers with the fleet's knowledge and no task labels (H2, supported).** Keyed robots succeeded in 67.1%
   of episodes (v2; v1: 61.8%), against 1.3% with a random rotation and 35.5% for a straight-line controller that knows
   the goal. On real arm kinematics the key beat every baseline on UR5e (62.0%) and Panda (69.2%) but not on SO-101.
+- **It works on robots that never existed (exploratory).** Of 20 randomly drawn arms outside the fleet, the gate deployed
+  19, and on all 19 the keyed robot beat both the random rotation and the straight line (mean success 68.1% vs 35.9%),
+  with zero task labels (§4.9).
 - **The key is worth 100 to 1,000 labels and is fitted in under a millisecond.** A value head trained from scratch needed
   between 100 and 1,000 of the robot's own labels to match the keyed head (§4.7, exploratory). Fitting the rotation took
   a median 0.37 ms.
@@ -357,6 +360,25 @@ negative result: the borrowed heads did worse than the straight-line controller.
 the others'; what fails is steering its body with heads learned on other bodies. A position read-back alone is not
 enough to decide when to trust borrowed skills.
 
+### 4.9 Twenty robots that never existed (exploratory)
+
+Design written before running (`PREREGISTRATION.md`, addendum D). `experiments/random_robot_sweep.py` drew 20 new arms at
+random (fixed seeds 7000 to 7019): 2 to 6 links with random lengths, base position, heading and joint gain, and a
+Cartesian, polar or heat-map sensor. None is in the fleet. Each trained its own v2 world model on reward-free play
+(3,000 steps), ran the calibration routine and fitted one closed-form key into the cached v2 seed-3 KeyRing, then was
+scored on 100 task episodes with zero task labels. All ran on one Antioch session (run `20261205-034851`, UTC).
+Descriptive, no test; no robot was dropped or re-drawn. Source: `analysis/sweep/sweep_summary.json`, `analysis/sweep/robots.csv`.
+
+- The gate deployed 19 of 20 robots. It refused robot 2, a 2-link arm that reached only 42% of the calibration poses
+  (read-back 0.142); this refusal was predicted before running from a local IK check. Its keyed success was 5%.
+- On all 19 deployed robots, keyed success was higher than both the random-rotation key and the straight-line controller.
+  Mean success: keyed 68.1%, straight line 35.9%, random rotation 2.6%. Plate hits: 16.3%, 62.8% and 27.7%.
+- Mean keyed success by sensor (deployed robots): Cartesian 80.4% (5 robots), heat-map 70.0% (5), polar 60.1% (9).
+- Per robot (median): world-model training 262 s, calibration 2.1 s, key fit 0.50 ms (at most 0.63 ms), on shared cloud
+  CPUs (3 threads per robot, 8 robots at a time).
+
+![Sweep of never-seen robots](figures/sweep/fig_sweep.png)
+
 ## 5. What is simulated, mocked or limited
 
 - Everything runs in a simple simulator: 2-D planar arms, kinematic joint-velocity control, contact checked
@@ -371,7 +393,7 @@ enough to decide when to trust borrowed skills.
   but they share models. The bootstrap resamples episodes within each robot-seed, not robots.
 - A third head (success detector) is trained and scored in the head tables (`success_auc`) but is not used by
   the planner and is not part of any hypothesis. It is not discussed here.
-- Sections 4.3 to 4.8 (except the 3-D lane's H1 and H2) are exploratory and descriptive. The fresh-seed ablation,
+- Sections 4.3 to 4.9 (except the 3-D lane's H1 and H2) are exploratory and descriptive. The fresh-seed ablation,
   the never-seen-robot sweep and the head-start race were added after the confirmatory results were known, to answer
   headline questions (cost, labels, unseen bodies); each was written down before it ran (`PREREGISTRATION.md`,
   addenda C to E), but none was part of the original plan.

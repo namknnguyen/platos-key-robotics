@@ -1,0 +1,2 @@
+robot,n_links,modality,spec,wm_train_s,calibration_s,key_fit_ms,ik_ok,readback,deploy,episodes,hard_share,keyed_success,keyed_hazard,keyed_hard_success,random_rot_success,random_rot_hazard,random_rot_hard_success,straight_success,straight_hazard,total_s
+10,6,cart,"{""links"": [0.092, 0.453, 0.262, 0.32, 0.298, 0.402], ""base"": [-0.302, 0.884], ""theta"": 5.291, ""gain"": 1.043, ""modality"": ""cart""}",272.9343020915985,3.256577253341675,0.5137920379638672,1.0,0.03658236010340127,True,100,0.63,0.84,0.08,0.8095238095238095,0.02,0.16,0.0,0.41,0.59,441.723593711853

@@ -65,10 +65,10 @@ def _(ev):
             ("pre-registered v|1| recipe", 1), ("(H|3|)", 3), ("v|2| fixed", 2)]
 
 
-@claim("lim-exploratory", "~Sections 4.3 to 4.8 (except", "Limits: which sections are exploratory")
+@claim("lim-exploratory", "~Sections 4.3 to 4.9 (except", "Limits: which sections are exploratory")
 def _(ev):
     pre = open(ev.path("code/PREREGISTRATION.md") if hasattr(ev, "path") else "../PREREGISTRATION.md").read()
-    return [("Sections |4.3| to", 4.3), ("to |4.8| (except", 4.8), ("the |3|-D lane's", 3), ("H|1| and", 1), ("and H|2|)", 2),
+    return [("Sections |4.3| to", 4.3), ("to |4.9| (except", 4.9), ("the |3|-D lane's", 3), ("H|1| and", 1), ("and H|2|)", 2),
             ("addenda C to E", Fact(all(f"## Addendum {x}" in pre for x in "CDE"), "addenda C, D, E present")),
             ("after the confirmatory results were known", Fact("Exploratory." in pre.split("## Addendum C")[1][:200], "addenda C-E are labelled exploratory"))]
 
@@ -78,3 +78,13 @@ def _(ev):
     a = ev.js("runs/20261205-033455/config.json", "config", "compute"); l3 = ev.js("lanes/t1_3d/runs/20261205-125926/config.json", "config", "machine")
     return [("|Three| machines", Fact(a == "antioch" and l3.startswith("Windows"), "laptop (macOS) + Antioch + Windows lane laptop")),
             ("the |3|-D lane's Windows", 3)]
+
+
+@claim("sum-sweep", "~It works on robots that never existed", "Summary: sweep", origin=["code/experiments/random_robot_sweep.py::def draw_robot(i):"])
+def _(ev):
+    SJ = "analysis/sweep/sweep_summary.json"
+    return [
+            ("Of |20| randomly", ev.js(SJ, "n_robots")), ("deployed |19|, and", ev.js(SJ, "n_deployed")),
+            ("on all |19| the keyed", ev.js(SJ, "n_deployed_keyed_beats_both")),
+            ("(mean success |68.1|% vs", pct(ev.js(SJ, "mean_success_deployed", "keyed"))), ("vs |35.9|%)", pct(ev.js(SJ, "mean_success_deployed", "straight"))),
+            ("(§4.|9|)", 9)]

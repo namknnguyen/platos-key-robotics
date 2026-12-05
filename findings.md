@@ -9,6 +9,23 @@
 - `experiments/pilot_keyed_mpc.py D5 A2,B3,F6` (split, no balance/cw): own heads 93%, keyring rotation 53%, ridge 71%, random rotation 2%, straight 34%. Printed to terminal only (not saved) — not cited as a result.
 
 ## Confirmatory (seeds 1, 2)
+- v1, runs `20261205-114143` / `20261205-114144`, `analysis/v1/summary.json`: H1 supported (60/60 vs each control, p 8.7e-19);
+  gate deployed 8 metric-sensor target-seeds, refused 4 heat-map ones; H2 supported (keyed rotation 61.8% vs random 1.4%,
+  shuffled 0.9%, straight 37.1%); H3 not supported (3/8); H4 61.8% deployed vs 7.9% refused. MLP adapter 84.8%.
+
+## Confirmatory, recipe v2 (seeds 3, 4; recipe chosen after the pilot)
+- v2, runs `20261205-121047` / `20261205-121050`, `analysis/v2/summary.json`: H1 supported, all 60 pair-seeds R² ≥ 0.9;
+  all 12 target-seeds deployed; H2 supported (67.1% vs 1.3% / 1.6% / 35.5%); H3 supported (11/12); H4 not testable.
+
+## Exploratory addenda (written before each run; see PREREGISTRATION.md C–E)
+- Ablation on fresh seeds 5–6 (Antioch, `20261205-033455`, UTC): rotation R² median plain 0.73, v1 0.79, v2 0.96;
+  share of pairs ≥ 0.9: 0%, 40%, 100% (`analysis/ablation/recipe_fresh_seeds.csv`).
+- Head-start race (`20261205-144958`): scratch value head with 100 labels never matched keyed zero-shot (0/6), with 1,000
+  labels it did on 6/6 by 500 steps; rotation key median 0.37 ms, MLP adapter 1.3–3.8 s (`analysis/race/`).
+- Sweep of 20 never-seen robots (Antioch, `20261205-034851`, UTC): gate deployed 19/20 (refused robot 2, predicted);
+  keyed beat random rotation and straight line on all 19; mean success 68.1% vs 35.9% vs 2.6% (`analysis/sweep/`).
+- Lane t1_3d (real 3-D arm kinematics, merged): H1 12/12; H2 passes on UR5e and Panda, fails on SO-101; post hoc gate check
+  deploys all three (`lanes/t1_3d/RESULTS.md`).
 
 ## Stretch: unpaired keys (exploratory, addendum B), run `20261205-125950`, v2 seed-3 models
 - `analysis/stretch/unpaired_summary.csv`: paired Procrustes R² median 0.968 (30/30 pairs ≥ 0.9); unpaired Wasserstein

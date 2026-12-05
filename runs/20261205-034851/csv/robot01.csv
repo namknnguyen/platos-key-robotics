@@ -1,0 +1,2 @@
+robot,n_links,modality,spec,wm_train_s,calibration_s,key_fit_ms,ik_ok,readback,deploy,episodes,hard_share,keyed_success,keyed_hazard,keyed_hard_success,random_rot_success,random_rot_hazard,random_rot_hard_success,straight_success,straight_hazard,total_s
+1,6,heat,"{""links"": [0.318, 0.398, 0.278, 0.4, 0.251, 0.168], ""base"": [-0.063, -0.903], ""theta"": 8.012, ""gain"": 1.002, ""modality"": ""heat""}",303.43776178359985,3.6127710342407227,0.4608631134033203,1.0,0.059469525011404845,True,100,0.64,0.64,0.22,0.53125,0.0,0.24,0.0,0.4,0.58,471.37922859191895

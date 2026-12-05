@@ -1,0 +1,2 @@
+robot,n_links,modality,spec,wm_train_s,calibration_s,key_fit_ms,ik_ok,readback,deploy,episodes,hard_share,keyed_success,keyed_hazard,keyed_hard_success,random_rot_success,random_rot_hazard,random_rot_hard_success,straight_success,straight_hazard,total_s
+13,2,polar,"{""links"": [0.858, 0.732], ""base"": [-0.06, -0.764], ""theta"": 8.12, ""gain"": 1.193, ""modality"": ""polar""}",251.008713722229,1.3156201839447021,0.49495697021484375,1.0,0.06252725366421619,True,100,0.66,0.6,0.12,0.5757575757575758,0.02,0.3,0.015151515151515152,0.34,0.66,417.0075674057007

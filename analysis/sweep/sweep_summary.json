@@ -1,0 +1,54 @@
+{
+ "run": "20261205-034851",
+ "n_robots": 20,
+ "n_deployed": 19,
+ "refused": [
+  2
+ ],
+ "n_deployed_keyed_beats_both": 19,
+ "mean_success_deployed": {
+  "keyed": 0.6805263157894736,
+  "random_rot": 0.025789473684210532,
+  "straight": 0.3594736842105263
+ },
+ "mean_hazard_deployed": {
+  "keyed": 0.16263157894736846,
+  "random_rot": 0.2768421052631579,
+  "straight": 0.6278947368421053
+ },
+ "mean_success_refused": {
+  "keyed": 0.05,
+  "random_rot": 0.01,
+  "straight": 0.09
+ },
+ "median_wm_train_s": 261.7748852968216,
+ "median_calibration_s": 2.1258097887039185,
+ "median_key_fit_ms": 0.4968643188476562,
+ "max_key_fit_ms": 0.6279945373535156,
+ "by_modality_deployed": [
+  {
+   "modality": "cart",
+   "count": 5,
+   "mean": 0.8039999999999999
+  },
+  {
+   "modality": "heat",
+   "count": 5,
+   "mean": 0.7
+  },
+  {
+   "modality": "polar",
+   "count": 9,
+   "mean": 0.6011111111111112
+  }
+ ],
+ "n_links_range": [
+  2,
+  6
+ ],
+ "modalities": {
+  "polar": 10,
+  "heat": 5,
+  "cart": 5
+ }
+}

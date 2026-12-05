@@ -1,0 +1,28 @@
+{
+ "env": {
+  "run": "20261205-034851",
+  "timezone": "UTC +0000",
+  "python": "3.12.3",
+  "host": "e762a5c52f43",
+  "git_commit": ""
+ },
+ "config": {
+  "stage": "random_robot_sweep",
+  "n_robots": 20,
+  "workers": 8,
+  "episodes": 100,
+  "ring": "keyring_v2_s3.bin",
+  "robot_seed_base": 7000,
+  "task_seed_base": 5000,
+  "wm_steps": 3000,
+  "mpc": {
+   "lam": 10.0,
+   "margin": 0.08
+  },
+  "compute": "antioch",
+  "code_commit": "12cb757",
+  "torch": "2.11.0+cu130",
+  "cpu_count": 24,
+  "threads_per_worker": 3
+ }
+}

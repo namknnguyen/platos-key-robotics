@@ -21,4 +21,5 @@ SKIPS = [
     ("~Replication on fresh seeds (pre-registered", "20261205", "run id"),
     ("~new robot, keyed into a KeyRing built from the other five", "20261205", "run id"),
     ("~On UR5e and Panda, heads borrowed from other arms", "20261205", "run id"),
+    ("~drew 20 new arms at", "20261205", "run id"),
 ]
