@@ -1,0 +1,27 @@
+{
+ "env": {
+  "run": "20261205-155654",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.12.16",
+  "host": "DESKTOP-TSOCRTQ",
+  "git_commit": "38fa672"
+ },
+ "config": {
+  "seed": 11,
+  "target": "Panda",
+  "arms": [
+   "UR5e",
+   "Panda",
+   "SO101"
+  ],
+  "episodes": 200,
+  "traj": "runs\\20261205-153427\\csv\\trajectory3_Panda_seed11_ep78.csv",
+  "ns": 64,
+  "nt": 48,
+  "fps": 15,
+  "lane": "t1_3d",
+  "purpose": "danger-landscape video",
+  "episode": 78,
+  "margin": 0.04
+ }
+}
