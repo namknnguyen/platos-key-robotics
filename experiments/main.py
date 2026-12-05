@@ -34,6 +34,7 @@ ap.add_argument("--steps", type=int, default=3000)
 ap.add_argument("--bal", type=int, default=1)
 ap.add_argument("--cw", type=int, default=1)
 ap.add_argument("--gate", type=float, default=0.10)
+ap.add_argument("--streams", type=int, default=0)
 ap.add_argument("--n_fit", type=int, default=512)
 ap.add_argument("--episodes", type=int, default=200)
 ap.add_argument("--targets", nargs="+", default=ZOO)
@@ -83,7 +84,7 @@ for seed in args.seeds:
     for nm in ZOO:
         t = time.time()
         R[nm] = build_robot(nm, seed, zdim=args.zdim, iso=args.iso, steps=args.steps, cache_dir=CACHE, split=bool(args.split), zw=args.zw,
-                            balanced=bool(args.bal), calib_white=bool(args.cw))
+                            balanced=bool(args.bal), calib_white=bool(args.cw), streams=args.streams)
         info = R[nm]["info"]
         for k in ["train_seconds", "rec_mse", "pred1_mse", "pred3_mse"]:
             log_event(RUN, f"wm_seed{seed}", f"{nm}_{k}", round(info[k], 5))

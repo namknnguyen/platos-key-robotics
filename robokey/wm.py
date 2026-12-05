@@ -26,10 +26,18 @@ class WorldModel(nn.Module):
          z = [z_w | z_b],  z_w = enc_w(task-space + exteroceptive channels),  z_b = enc_b(joint channels).
        z_w is the part that gets keyed across robots; z_b (the body) is never transferred."""
 
-    def __init__(self, obs_dim, act_dim, zdim=32, hid=256, split=None, zw=8):
+    def __init__(self, obs_dim, act_dim, zdim=32, hid=256, split=None, zw=8, streams=0):
         super().__init__()
         self.obs_dim, self.act_dim, self.zdim, self.split, self.zw = obs_dim, act_dim, zdim, split, (zw if split else zdim)
-        if split:
+        self.streams = streams  # >0: per-stream world encoders; first `streams` latent dims encode the EE stream only
+        if split and streams:
+            self.enc_ee = mlp(2, hid // 2, streams)
+            self.enc_ext = mlp(obs_dim - split - 2, hid, zw - streams)
+            self.dec_ee = mlp(streams, hid // 2, 2)
+            self.dec_ext = mlp(zw - streams, hid, obs_dim - split - 2)
+            self.enc_b = mlp(split, hid, zdim - zw)
+            self.dec_b = mlp(zdim - zw, hid, split)
+        elif split:
             self.enc_w = mlp(obs_dim - split, hid, zw)
             self.enc_b = mlp(split, hid, zdim - zw)
             self.dec_w = mlp(zw, hid, obs_dim - split)
@@ -43,12 +51,18 @@ class WorldModel(nn.Module):
 
     def encode(self, o):
         on = (o - self.o_mu) / self.o_sd
+        if self.split and self.streams:
+            sp = self.split
+            return torch.cat([self.enc_ee(on[..., sp:sp + 2]), self.enc_ext(on[..., sp + 2:]), self.enc_b(on[..., :sp])], -1)
         if self.split:
             # z = [z_w | z_b]
             return torch.cat([self.enc_w(on[..., self.split:]), self.enc_b(on[..., :self.split])], -1)
         return self.enc(on)
 
     def dec(self, z):  # -> normalised obs, in the original channel order
+        if self.split and self.streams:
+            k = self.streams
+            return torch.cat([self.dec_b(z[..., self.zw:]), self.dec_ee(z[..., :k]), self.dec_ext(z[..., k:self.zw])], -1)
         if self.split:
             return torch.cat([self.dec_b(z[..., self.zw:]), self.dec_w(z[..., :self.zw])], -1)
         return self.dec_(z)
@@ -73,7 +87,7 @@ def isotropy_loss(z):
     return ((C - I) ** 2).sum() / z.shape[1]
 
 
-def train_world_model(data, act_dim, zdim=32, iso=1.0, steps=4000, bs=512, K=3, lr=1e-3, seed=0, log=None, split=None, zw=8, groups=None, calib_obs=None):
+def train_world_model(data, act_dim, zdim=32, iso=1.0, steps=4000, bs=512, K=3, lr=1e-3, seed=0, log=None, split=None, zw=8, groups=None, calib_obs=None, streams=0):
     """data: dict(obs (N,T+1,D), act (N,T,n)). Returns trained model and a dict of final losses.
     groups: optional list of channel-index arrays (one per sensor group). If given, the reconstruction
     loss is the mean over groups of each group's MSE, so a 72-channel heat-map does not drown out a
@@ -85,7 +99,7 @@ def train_world_model(data, act_dim, zdim=32, iso=1.0, steps=4000, bs=512, K=3, 
     torch.manual_seed(seed); np.random.seed(seed)
     obs = torch.as_tensor(data["obs"]); act = torch.as_tensor(data["act"])
     N, T1, D = obs.shape; T = T1 - 1
-    m = WorldModel(D, act_dim, zdim, split=split, zw=zw)
+    m = WorldModel(D, act_dim, zdim, split=split, zw=zw, streams=streams)
     flat = obs.reshape(-1, D)
     m.o_mu.copy_(flat.mean(0)); m.o_sd.copy_(flat.std(0) + 1e-3)
     on = (obs - m.o_mu) / m.o_sd

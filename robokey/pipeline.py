@@ -13,12 +13,12 @@ torch.set_num_threads(4)
 CALIB_TRAIN_SEED = 777  # calibration states used for whitening during training (distinct from key-fit and test sets)
 
 
-def build_robot(name, seed, zdim=32, iso=1.0, n_traj=1000, T=40, steps=4000, cache_dir=None, log=None, split=False, zw=8, balanced=False, calib_white=False):
+def build_robot(name, seed, zdim=32, iso=1.0, n_traj=1000, T=40, steps=4000, cache_dir=None, log=None, split=False, zw=8, balanced=False, calib_white=False, streams=0):
     """Train (or load) robot `name`'s world model from reward-free play data."""
     path = None
     if cache_dir:
         os.makedirs(cache_dir, exist_ok=True)
-        path = os.path.join(cache_dir, f"{name}_s{seed}_z{zdim}_iso{iso}_n{n_traj}_st{steps}_split{int(split)}_zw{zw}_bal{int(balanced)}_cw{int(calib_white)}.pt")
+        path = os.path.join(cache_dir, f"{name}_s{seed}_z{zdim}_iso{iso}_n{n_traj}_st{steps}_split{int(split)}_zw{zw}_bal{int(balanced)}_cw{int(calib_white)}" + (f"_st{streams}" if streams else "") + ".pt")
     robot = make_robot(name)
     rng = np.random.default_rng(1000 * seed + zlib.crc32(name.encode()) % 997)
     data = play_data(robot, n_traj, T, rng)
@@ -33,7 +33,7 @@ def build_robot(name, seed, zdim=32, iso=1.0, n_traj=1000, T=40, steps=4000, cac
     else:
         model, info = train_world_model(data, robot.n, zdim=zdim, iso=iso, steps=steps, seed=seed, log=log,
                                          split=(2 * robot.n if split else None), zw=zw,
-                                         groups=(robot.groups if balanced else None), calib_obs=calib_obs)
+                                         groups=(robot.groups if balanced else None), calib_obs=calib_obs, streams=streams)
         if path:
             torch.save({"model": model, "info": info}, path)
     info = dict(info, **eval_world_model(model, test))

@@ -47,3 +47,17 @@ Reported descriptively (few targets; no formal test).
 
 ## Deviations decided before testing
 - None yet. Any later change is listed in ERRATA.md and labelled post hoc.
+
+---
+## Addendum A — recipe v2 (written 2026-12-05 12:10 AEDT, before any v2 confirmatory run)
+Post-hoc design change, motivated by the development-seed pilot (seed 0) and by the v1 log lines printed
+so far (ring membership for A2, B3, C4, D5 only; no v1 summary statistics were computed or inspected):
+- Pilot `runs/_pilot/swap_z32_iso1.0_st3000_split1_zw8_bal1_cw1.csv` showed heat-map robots encode the
+  end-effector nonlinearly (linear-probe R² 0.44–0.55, terminal check only).
+- Pilot `runs/_pilot/swap_z32_iso1.0_st3000_split1_zw8_bal1_cw1_streams2.csv` (per-stream encoders:
+  the 8-d world latent = 2-d end-effector stream + 6-d exteroceptive stream, each with its own encoder and decoder)
+  gave rotation world-state R² ≥ 0.92 for all 30 ordered pairs on seed 0.
+Recipe v2 = v1 + per-stream world encoders (`--streams 2`). Everything else (sets, seeds scheme, MPC,
+gate threshold 0.10, analysis) is unchanged. v2 is tested on fresh seeds 3 and 4 with the same hypotheses
+H1–H4 and α = 0.01. v1 (seeds 1, 2) stays the pre-registered primary test of the v1 recipe and is reported
+in full. Because v2 was chosen after seeing pilot data, v2 results are labelled "post-hoc recipe, fresh seeds".

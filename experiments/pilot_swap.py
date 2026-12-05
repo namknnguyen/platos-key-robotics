@@ -14,12 +14,14 @@ split = bool(int(sys.argv[4])) if len(sys.argv) > 4 else False
 zw = int(sys.argv[5]) if len(sys.argv) > 5 else 8
 bal = bool(int(sys.argv[6])) if len(sys.argv) > 6 else False
 cw = bool(int(sys.argv[7])) if len(sys.argv) > 7 else False
+str_ = int(sys.argv[8]) if len(sys.argv) > 8 else 0
+import torch; torch.set_num_threads(int(os.environ.get('NT', '4')))
 SEED = 0  # development seed
 cache = "runs/_cache_pilot"
 t0 = time.time()
 R = {}
 for nm in ZOO:
-    R[nm] = build_robot(nm, SEED, zdim=zdim, iso=iso, steps=steps, cache_dir=cache, split=split, zw=zw, balanced=bal, calib_white=cw)
+    R[nm] = build_robot(nm, SEED, zdim=zdim, iso=iso, steps=steps, cache_dir=cache, split=split, zw=zw, balanced=bal, calib_white=cw, streams=str_)
     print(nm, {k: round(v, 4) for k, v in R[nm]["info"].items()}, f"{time.time()-t0:.0f}s", flush=True)
 
 cal_fit = calibration_set(512, seed=111)
@@ -51,7 +53,7 @@ for r in ZOO:
     rows.append(dict(donor=r, recip=r, kind="self", acc=a, r2=r2(world_test, pred), err_goal=e[0], err_haz=e[1], err_ee=e[2], resid=0))
 df = pd.DataFrame(rows)
 os.makedirs("runs/_pilot", exist_ok=True)
-df.to_csv(f"runs/_pilot/swap_z{zdim}_iso{iso}_st{steps}_split{int(split)}_zw{zw}_bal{int(bal)}_cw{int(cw)}.csv", index=False)
+df.to_csv(f"runs/_pilot/swap_z{zdim}_iso{iso}_st{steps}_split{int(split)}_zw{zw}_bal{int(bal)}_cw{int(cw)}" + (f"_streams{str_}" if str_ else "") + ".csv", index=False)
 print(df.groupby("kind")[["acc", "r2", "err_goal", "err_haz", "err_ee", "resid"]].median().round(3))
 print(df[df.kind == "procrustes"].pivot(index="donor", columns="recip", values="acc").round(2))
 print(f"total {time.time()-t0:.0f}s")

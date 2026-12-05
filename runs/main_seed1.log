@@ -1,1 +1,14 @@
 RUN /Users/namnguyen/Library/Application Support/Claude/scratch-workspaces/986df9d5-f0eb-48f3-90f6-7ad061c896c7/2ccf9ae3-b0d2-4316-8b18-02570479893f/scratch-2026-12-04-831e4b/platos_key_robotics/runs/20261205-114143
+seed 1 built A2 in 120s  pred1 0.0018
+seed 1 built B3 in 192s  pred1 0.0096
+seed 1 built C4 in 261s  pred1 0.0408
+seed 1 built D5 in 182s  pred1 0.0016
+seed 1 built E3 in 192s  pred1 0.0986
+seed 1 built F6 in 175s  pred1 0.0066
+heads trained 1330s
+E1 swap done 1439s
+ring for A2: members ['B3', 'C4', 'D5', 'E3', 'F6']  target read-back 0.085 deploy=True
+ring for B3: members ['D5', 'F6']  target read-back 0.071 deploy=True
+ring for C4: members ['A2', 'B3', 'D5', 'F6']  target read-back 0.362 deploy=False
+ring for D5: members ['B3']  target read-back 0.058 deploy=True
+ring for E3: members ['A2', 'B3', 'D5', 'F6']  target read-back 0.196 deploy=False

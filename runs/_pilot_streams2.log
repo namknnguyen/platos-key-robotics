@@ -1,0 +1,22 @@
+A2 {'train_seconds': 294.9476, 'step': 2999, 'loss': 0.0947, 'rec': 0.0, 'pred': 0.002, 'cons': 0.0072, 'iso': 0.089, 'rec_mse': 0.0, 'pred1_mse': 0.0018, 'pred2_mse': 0.0018, 'pred3_mse': 0.0018} 297s
+B3 {'train_seconds': 217.9217, 'step': 2999, 'loss': 0.0645, 'rec': 0.0002, 'pred': 0.0104, 'cons': 0.0079, 'iso': 0.0498, 'rec_mse': 0.0002, 'pred1_mse': 0.0092, 'pred2_mse': 0.009, 'pred3_mse': 0.0094} 520s
+C4 {'train_seconds': 232.2851, 'step': 2999, 'loss': 0.1254, 'rec': 0.0189, 'pred': 0.0237, 'cons': 0.0039, 'iso': 0.0627, 'rec_mse': 0.0332, 'pred1_mse': 0.0428, 'pred2_mse': 0.0412, 'pred3_mse': 0.042} 757s
+D5 {'train_seconds': 198.8785, 'step': 2999, 'loss': 0.0666, 'rec': 0.0001, 'pred': 0.0023, 'cons': 0.0041, 'iso': 0.062, 'rec_mse': 0.0002, 'pred1_mse': 0.0015, 'pred2_mse': 0.0018, 'pred3_mse': 0.0023} 961s
+E3 {'train_seconds': 213.1121, 'step': 2999, 'loss': 0.1961, 'rec': 0.0432, 'pred': 0.0546, 'cons': 0.0042, 'iso': 0.0557, 'rec_mse': 0.0729, 'pred1_mse': 0.0954, 'pred2_mse': 0.0986, 'pred3_mse': 0.1014} 1178s
+F6 {'train_seconds': 199.4924, 'step': 2999, 'loss': 0.0727, 'rec': 0.0004, 'pred': 0.0105, 'cons': 0.0072, 'iso': 0.0578, 'rec_mse': 0.0007, 'pred1_mse': 0.0064, 'pred2_mse': 0.0069, 'pred3_mse': 0.0079} 1384s
+              acc     r2  err_goal  err_haz  err_ee  resid
+kind                                                      
+procrustes  0.572  0.955     0.068    0.083   0.024  0.623
+random_rot  0.000 -0.869     0.439    0.462   0.457  1.376
+ridge       0.639  0.965     0.064    0.075   0.021  0.497
+self        0.998  0.996     0.021    0.021   0.014  0.000
+shuffled    0.000 -0.646     0.405    0.458   0.405  1.321
+recip    A2    B3    C4    D5    E3    F6
+donor                                    
+A2      NaN  0.78  0.59  0.99  0.57  0.66
+B3     0.72   NaN  0.53  0.78  0.38  0.51
+C4     0.54  0.52   NaN  0.53  0.82  0.48
+D5     0.99  0.73  0.57   NaN  0.51  0.58
+E3     0.50  0.43  0.81  0.47   NaN  0.48
+F6     0.61  0.57  0.52  0.65  0.62   NaN
+total 1434s

@@ -1,68 +1,86 @@
-"""KeyRing: the pipeline stage.
+"""KeyRing: the pipeline stage ("every robot you train leaves a key behind").
 
-  ring = KeyRing(calib_n=512)
+  ring = KeyRing()
   ring.export(name, world_model, robot, labelled_states)   # after training any robot: deposit its knowledge
-  ring.build()                                              # GPA -> universal frame, pooled heads (value, clearance, success)
-  key, report = ring.fit_new(world_model, robot)            # new robot: run calibration routine, closed-form key
-  heads = ring.heads_for(key)                               # plug-in heads for the new robot's planner
+  ring.build()                                              # gated GPA -> universal frame, pooled heads
+  key, report = ring.fit_new(world_model, robot)            # new robot: run calibration routine, closed-form key + gate
+  heads = ring.heads_for(key, zw)                           # plug-in heads (value, hazard clearance) for its planner
 
-The ring stores, per exported robot, only its anchor latents on the standard calibration routine and
-its labelled world-latents. Nothing about the new robot's body is needed beyond running the same
-calibration routine (its own IK to the same task-space poses).
+Per member the ring stores only (a) its world-latent anchors on the standard calibration routine and
+(b) its labelled world-latents (the expensive experience). The new robot only has to run the same
+calibration routine with its own IK. Same logic as experiments/main.py (gate = calibration read-back).
 """
 from __future__ import annotations
 import time
 import numpy as np
-import torch
 
 from .env import calibration_set, anchor_obs
-from .key import gpa, procrustes, fit_key, key_residual
-from .pipeline import train_head
+from .key import gpa, procrustes, fit_key
+from .pipeline import train_head, head_np
 from .control import KeyedHeads
 
-CALIB_FIT_SEED = 333
-CALIB_CHECK_SEED = 444
+CALIB_FIT_SEED, CALIB_BIG_N, CALIB_CHECK_SEED = 333, 1024, 444
+
+
+def world_of(c):
+    return np.concatenate([c["goal"], c["haz"], c["ee"]], 1)
 
 
 class KeyRing:
-    def __init__(self, calib_n=512, head_steps=3000, seed=0):
-        self.calib = calibration_set(calib_n, seed=CALIB_FIT_SEED)
-        self.check = calibration_set(256, seed=CALIB_CHECK_SEED)
+    def __init__(self, n_fit=512, gate=0.10, head_steps=3000, seed=0):
+        self.big = calibration_set(CALIB_BIG_N, seed=CALIB_FIT_SEED)
+        self.check = calibration_set(1000, seed=CALIB_CHECK_SEED)
+        self.n_fit, self.gate, self.head_steps, self.seed = n_fit, gate, head_steps, seed
         self.members = {}
-        self.head_steps, self.seed = head_steps, seed
 
-    def _anchors(self, model, robot, calib, seed):
-        o, ok, _ = anchor_obs(robot, calib, np.random.default_rng(seed))
-        return model.encode_np(o)[:, :model.zw], ok
+    def _anchors(self, model, robot):
+        ob, okb, _ = anchor_obs(robot, self.big, np.random.default_rng(1))
+        oc, okc, _ = anchor_obs(robot, self.check, np.random.default_rng(2))
+        return model.encode_np(ob)[:, :model.zw], model.encode_np(oc)[:, :model.zw], float(min(okb.mean(), okc.mean()))
 
     def export(self, name, model, robot, states):
-        """states: dict(obs, v, clr, succ) — the robot's labelled experience (the expensive part)."""
-        A, ok = self._anchors(model, robot, self.calib, 1)
-        Zw = model.encode_np(states["obs"])[:, :model.zw]
-        self.members[name] = dict(A=A, Zw=Zw, v=states["v"], clr=states["clr"], succ=states["succ"])
+        """states: dict(obs, v, clr, succ) — the robot's labelled experience."""
+        Ab, Ac, ok = self._anchors(model, robot)
+        self.members[name] = dict(Ab=Ab, Ac=Ac, Zw=model.encode_np(states["obs"])[:, :model.zw],
+                                  v=states["v"], clr=states["clr"], succ=states["succ"], ik_ok=ok)
 
-    def build(self):
+    def _ring(self, names):
+        keys, M = gpa([self.members[n]["Ab"][:self.n_fit] for n in names])
+        Zcal = np.concatenate([keys[i](self.members[n]["Ab"]) for i, n in enumerate(names)])
+        probe = train_head(Zcal, np.tile(world_of(self.big), (len(names), 1)), steps=2000, seed=self.seed)
+        return keys, M, probe
+
+    def readback(self, key, Ac, probe):
+        pred = head_np(probe, key(Ac))
+        err = np.linalg.norm((pred - world_of(self.check)).reshape(-1, 3, 2), axis=2)
+        return float(np.median(err, axis=0).max())
+
+    def build(self, log=print):
         names = list(self.members)
-        self.keys_in, self.M = gpa([self.members[n]["A"] for n in names])
-        Z = np.concatenate([self.keys_in[i](self.members[n]["Zw"]) for i, n in enumerate(names)])
-        cat = lambda k: np.concatenate([self.members[n][k] for n in names])
+        self.loo = {}
+        for n in names:
+            rest = [x for x in names if x != n]
+            _, M_r, probe_r = self._ring(rest)
+            self.loo[n] = self.readback(procrustes(self.members[n]["Ab"][:self.n_fit], M_r), self.members[n]["Ac"], probe_r)
+        self.accepted = [n for n in names if self.loo[n] <= self.gate] or names
+        log(f"[keyring] leave-one-out read-back: " + ", ".join(f"{n}={self.loo[n]:.3f}" for n in names)
+            + f"  -> members {self.accepted}")
+        self.keys, self.M, self.probe = self._ring(self.accepted)
+        Z = np.concatenate([self.keys[i](self.members[n]["Zw"]) for i, n in enumerate(self.accepted)])
+        cat = lambda k: np.concatenate([self.members[n][k] for n in self.accepted])
         self.v = train_head(Z, cat("v"), steps=self.head_steps, seed=self.seed)
         self.c = train_head(Z, cat("clr"), steps=self.head_steps, seed=self.seed)
-        self.s = train_head(Z, cat("succ"), steps=self.head_steps, seed=self.seed)
-        # consensus on the check set (for the new robot's held-out key residual)
-        self.check_A = {n: None for n in names}
         return self
 
-    def fit_new(self, model, robot, method="procrustes", n=None):
+    def fit_new(self, model, robot, method="procrustes", rng=None):
         t0 = time.time()
-        A, ok = self._anchors(model, robot, self.calib, 1)
-        n = n or len(A)
-        key = fit_key(method, A[:n], self.M[:n])
-        # transferability score: leave-anchors-out residual (fit on half, test on the other half)
-        half = len(A) // 2
-        k2 = fit_key(method, A[:half], self.M[:half]) if method != "mlp" else None
-        resid = key_residual(k2, A[half:], self.M[half:]) if k2 is not None else float("nan")
-        return key, dict(method=method, n_anchors=n, ik_ok=float(ok.mean()), heldout_residual=resid, fit_seconds=time.time() - t0)
+        Ab, Ac, ok = self._anchors(model, robot)
+        t1 = time.time()
+        key = fit_key(method, Ab[:self.n_fit], self.M, rng or np.random.default_rng(0))
+        t2 = time.time()
+        rb = self.readback(key, Ac, self.probe)
+        return key, dict(method=method, n_anchors=self.n_fit, ik_ok=ok, readback=rb, deploy=rb <= self.gate,
+                         calibration_seconds=t1 - t0, key_fit_ms=1000 * (t2 - t1))
 
     def heads_for(self, key, zw):
         return KeyedHeads(self.v, self.c, key, zw)
