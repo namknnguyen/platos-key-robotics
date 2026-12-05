@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .DS_Store
 demo/out/
+showcase/film/music.wav
+showcase/film/platos_key_film.mp4

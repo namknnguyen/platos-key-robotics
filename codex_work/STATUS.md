@@ -45,3 +45,7 @@ Rebuilt the offline deck from the updated v2 summary and figures. Verified the d
 ## 15:50 AEDT · export checkpoint
 
 Evidence keys: 0 added, 15 removed, 0 changed. 17 slides, 0 pending figures and 1 pending lane entries. Final PDF and PNG export deferred: the CPU sample at 15:50:25 showed 0.21% idle with active Python processes. Recheck at the scheduled 16:30 checkpoint.
+
+## 16:30 AEDT · final scheduled rebuild
+
+0 evidence keys added, 0 removed, 0 changed. 17 slides, 0 pending figure panels. Pending lane evidence: t2_rl. Open codex_work/slides/deck.html for the offline presentation. PDF and PNG export remains pending: the host was 0.40% idle at 16:30:29 AEDT with Python jobs active. This was the last scheduled export check.

@@ -1,4 +1,6 @@
-"""Draft 3-minute submission video: deck slides + demo clips + synthetic narration (macOS `say`).
+"""SUPERSEDED for the video: the submission film is FINAL/platos_key_film.mp4 (showcase/film/make_film.py, no voice).
+Still used to render the slide PNGs in showcase/video/slides/ for deck.pptx.
+Draft 3-minute submission video: deck slides + demo clips + synthetic narration (macOS `say`).
 Every spoken number is copied from REPORT.md (see showcase/SUBMISSION.md for the script).
 usage: python3 showcase/make_video.py   ->  showcase/video/platos_key_3min.mp4, showcase/video/slides/*.png"""
 import os, re, subprocess, json, html, shutil

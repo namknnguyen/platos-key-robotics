@@ -51,7 +51,7 @@ where every number is checked against saved run files by `evidence/` (112 checks
 | What | File |
 |---|---|
 | Submission kit: rubric mapping, form answers, 3-minute video script, live run-of-show | `showcase/SUBMISSION.md` |
-| 3-minute video draft (synthetic narration) | `showcase/video/platos_key_3min.mp4` |
+| 3-minute film (no voice-over, original music) | `FINAL/platos_key_film.mp4` |
 | Interactive plots + videos | `showcase/live.html` |
 | Pitch script | `showcase/PITCH.md` |
 | Slide deck (arrow keys) | `showcase/deck.html`; for Google Slides import: `showcase/deck.pptx` |

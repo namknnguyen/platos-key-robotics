@@ -1,8 +1,8 @@
 # Pitch: Plato's Key for robots
 
 Two formats, both scored by the brief's rubric (each /10, equal weight):
-- **3-minute video** (decides the top 10: Fun, Problem worth solving, Degree of difficulty). Script and narrated draft:
-  `showcase/SUBMISSION.md` and `showcase/video/platos_key_3min.mp4`.
+- **3-minute video** (decides the top 10: Fun, Problem worth solving, Degree of difficulty). The film (no voice-over: kinetic
+  text, animations, real simulation clips, original music) and its scene list: `FINAL/platos_key_film.mp4`, `FINAL/README.md`.
 - **Live finals** (3 min + 2 min Q&A; adds Live demo, "strongly preferred over a deck"). Script below.
 
 Every number is copied from `REPORT.md` (section in brackets) and checked against saved runs by `evidence/`.

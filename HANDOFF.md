@@ -72,3 +72,9 @@ back; Antioch session released). Summary, limits, provenance filled. `evidence/b
 permission check; open it locally or the user can publish it). ERRATA 8–9 added.
 Open: independent audit of REPORT.md (running) → fix findings, log in AUDIT.md; t2_rl draft PR #2 and t3_budget/t4 branches
 not yet proposed for merge; repo stays private until the user says otherwise.
+
+## MAIN update, 16:40 AEDT: final judging set
+- `FINAL/` is the submission index: the 3-minute film `FINAL/platos_key_film.mp4` (no voice-over, original synthesized
+  music, rebuilt by `showcase/film/make_film.py`), thumbnail, YouTube description and the form answers.
+- The narrated (text-to-speech) draft was removed at the user's request.
+- t2_rl (branch `t2_rl`) and t5_body (local, running) are not in REPORT.md or the film; `FINAL/README.md` says where they are.

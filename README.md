@@ -45,7 +45,7 @@ knowledge through that rotation, with zero task labels?**
 
 ## Results
 
-**Start here: [`showcase/`](showcase/)**: submission kit and rubric mapping ([`SUBMISSION.md`](showcase/SUBMISSION.md)), 3-minute video draft ([`video/platos_key_3min.mp4`](showcase/video/platos_key_3min.mp4)), headline sheet ([`HEADLINES.md`](showcase/HEADLINES.md)), interactive plots and
+**Judges, start here: [`FINAL/`](FINAL/)**: the 3-minute film ([`FINAL/platos_key_film.mp4`](FINAL/platos_key_film.mp4), no voice-over, original music) and the index of everything to submit. Then [`showcase/`](showcase/): submission kit and rubric mapping ([`SUBMISSION.md`](showcase/SUBMISSION.md)), headline sheet ([`HEADLINES.md`](showcase/HEADLINES.md)), interactive plots and
 videos ([`live.html`](showcase/live.html), open in a browser), pitch ([`PITCH.md`](showcase/PITCH.md)) and slide deck
 ([`deck.html`](showcase/deck.html)).
 

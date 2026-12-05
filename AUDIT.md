@@ -73,3 +73,9 @@ Showcase (`showcase/`): positive-only by the user's request; every number is cop
   `showcase/SUBMISSION.md` (rubric mapping, form answers, video script, live run-of-show), a narrated 3-minute video draft
   (`showcase/make_video.py`, every spoken number from REPORT.md), `deck.pptx`, and re-aimed the deck and pitch. The Panda
   clip prints seed 11 only (64%); narration over it says "over two seeds ... 69.3%" so the two are not confused.
+- 16:40: the user asked for a pitch film with no AI voice or text-to-speech. Replaced the narrated draft with
+  `FINAL/platos_key_film.mp4` (`showcase/film/make_film.py`: kinetic text, animated arms from `robokey/env.py` and
+  `analysis/sweep/robots.csv`, real latents from `showcase/film/latents.py`, simulation clips; original music from
+  `showcase/film/make_music.py`). The narrated mp4 was removed from the repo. `check_numbers.py` now also checks the
+  film's on-screen text: no number outside REPORT.md except the build count 773. The latent animation is labelled as an
+  illustration and shows no number. The Panda clip is labelled "seed 11"; the 69.3% beside it is labelled "2 seeds".

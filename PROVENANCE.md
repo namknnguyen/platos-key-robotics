@@ -22,3 +22,4 @@ Every number in `REPORT.md` is checked by `evidence/claims_*.py` against the fil
 | External facts | — | accessed 2026-12-05 | `sources/SOURCES.md` | — | quoted, not recomputed |
 
 Pipeline problems and their effect on results: `ERRATA.md`. Audits: `AUDIT.md`.
+| Pitch film (no voice) | `showcase/film/make_film.py`, `make_music.py`, `latents.py` | 2026-12-05 | `FINAL/platos_key_film.mp4`; latents from cached v2 seed-3 models (`runs/_cache_main/`) | — | on-screen numbers checked by `showcase/check_numbers.py` |

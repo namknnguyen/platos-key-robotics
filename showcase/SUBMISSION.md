@@ -10,8 +10,8 @@ each criterion /10, equal weight. All numbers below are copied from `REPORT.md` 
   routine, lets a brand-new robot body reuse its fleet's learned value and safety knowledge with zero task labels.
 - **Repo link:** the GitHub repo (currently private: make it public or share it before submitting; see "Before going
   public" below).
-- **3-minute video:** unlisted YouTube. Draft with narration: `showcase/video/platos_key_3min.mp4` (re-record the voice
-  if you prefer; the script is below).
+- **3-minute video:** unlisted YouTube: `FINAL/platos_key_film.mp4` (2:45, no voice-over; kinetic text, animated arms,
+  real latent data and simulation clips, original synthesized music). Thumbnail and description: `FINAL/README.md`.
 - **Slides (backup):** must be a live Google Slides / Canva / Pitch / Figma link. Import `showcase/video/slides/` PNGs
   (one per slide) or `showcase/deck.pptx` into Google Slides.
 - **AI tools:** listed in `README.md` (Claude Code, Codex).
@@ -33,29 +33,14 @@ ran there. Our simulator is our own kinematic arm world, run on Antioch compute 
 **Best Use of Alloy:** not used yet. Option if time allows: sign up and upload the sweep's per-robot run tables
 (`runs/20261205-034851/csv/`) to compare runs in Alloy.
 
-## 3-minute video script (video round: Fun, Problem, Difficulty)
+## 3-minute video (video round: Fun, Problem, Difficulty)
 
-Narration ~400 words. The draft video `showcase/video/platos_key_3min.mp4` follows this script with a synthetic voice.
-
-1. **(0:00) Problem.** "Every robot has different joints, sensors and physics. So everything a robot learns, where the
-   goal is worth going and where the hazards are, is locked inside its own body. When new hardware arrives, the new robot
-   learns it all again, through its own failures. What breaks at robot 100? Everything robot 1 already knew."
-2. **(0:25) Outside-field insight.** "Ten days ago, language-model researchers showed Plato's Key: two different AI
-   models store a fact so similarly that one rotation moves it from one model into the other. We asked: is that true for
-   robot world models? Do different bodies learn the same world, up to a rotation?"
-3. **(0:50) Live bring-up.** "Here's a robot that never existed: four links, a heat-map sensor. It plays randomly, with no
-   rewards and no labels, and trains its own world model. It runs a calibration routine. One rotation, computed in about
-   a millisecond, keys it into the fleet. A label-free gate says deploy. Left, with the key: it steers around the hot
-   plate and succeeds in 67% of episodes. Right, the same robot with a random rotation: 0%."
-4. **(1:30) It's real.** "Across six arms with different joints and sensors, one rotation beat both controls in 60 of 60
-   pre-registered tests. With zero task labels, keyed robots succeed in 67.1% of episodes, against 35.5% for a
-   straight-line controller that knows the goal, and touch the hazard in 12.5% of episodes instead of 62.1%."
-5. **(2:00) Robots that never existed.** "On Antioch we generated twenty random robot designs. The gate cleared 19, and
-   all 19 beat both baselines. On real arm kinematics, a Franka Panda reached 69.3% with the fleet's knowledge, better
-   than with its own fully labelled model. The key is worth about 300 of the robot's own labels."
-6. **(2:30) Built today.** "We built all of this today: the pipeline, pre-registered experiments on fresh seeds, four
-   research lanes, and 112 automated checks that tie every number to the run that produced it."
-7. **(2:50) Close.** "Every robot you train leaves a key behind. Plato's Key for robots."
+`FINAL/platos_key_film.mp4` tells the story in on-screen text, with no voice: the problem (every robot's knowledge is
+locked inside its body), the outside-field insight (Plato's Key from language-model interpretability, shown with real
+latents of two fleet robots), the live-demo robot (67% vs 0%), the fleet results (67.1% vs 35.5%, hazard 12.5% vs
+62.1%, 60/60), 20 never-seen robots on Antioch (all 19 cleared by the gate beat both baselines), Franka Panda in 3-D
+(69.3% vs its own labelled 61.5%), labels and practice saved, and what was built today. Scene-by-scene list with
+sources: `FINAL/README.md`. The earlier narrated draft used a synthetic voice and was removed.
 
 ## Live pitch run-of-show (3 min + 2 min Q&A)
 
