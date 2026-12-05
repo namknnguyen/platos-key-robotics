@@ -34,6 +34,7 @@ ap.add_argument("--modality", default="polar", choices=["cart", "polar", "heat"]
 ap.add_argument("--library", default="A2,B3,C4,D5,E3,F6")
 ap.add_argument("--library_seed", type=int, default=3)
 ap.add_argument("--streams", type=int, default=2)
+ap.add_argument("--cache", default="runs/_cache_main")
 ap.add_argument("--steps", type=int, default=3000)
 ap.add_argument("--episodes", type=int, default=100)
 ap.add_argument("--gif_episodes", type=int, default=3)
@@ -47,12 +48,20 @@ T0 = time.time()
 
 # 1. library -> keyring
 say("== 1. Loading the library fleet and exporting each robot's key into the ring")
-ring = KeyRing()
-for nm in args.library.split(","):
-    R = build_robot(nm, args.library_seed, zdim=32, iso=1.0, steps=3000, cache_dir=os.path.join(ROOT, "runs", "_cache_main"),
-                    split=True, zw=8, balanced=True, calib_white=True, streams=args.streams)
-    ring.export(nm, R["model"], R["robot"], flat_states(R["data"]))
-ring.build(log=say)
+import torch
+ring_path = os.path.join(ROOT, args.cache, f"keyring_{args.library.replace(',', '')}_s{args.library_seed}_streams{args.streams}.pt")
+if os.path.exists(ring_path):
+    ring = torch.load(ring_path, weights_only=False)
+    say(f"[keyring] loaded cached ring {os.path.basename(ring_path)}; members {ring.accepted}; leave-one-out read-back "
+        + ", ".join(f"{n}={v:.3f}" for n, v in ring.loo.items()))
+else:
+    ring = KeyRing()
+    for nm in args.library.split(","):
+        R = build_robot(nm, args.library_seed, zdim=32, iso=1.0, steps=3000, cache_dir=os.path.join(ROOT, args.cache),
+                        split=True, zw=8, balanced=True, calib_white=True, streams=args.streams)
+        ring.export(nm, R["model"], R["robot"], flat_states(R["data"]))
+    ring.build(log=say)
+    torch.save(ring, ring_path)
 say(f"   ring ready in {time.time()-T0:.0f}s")
 
 # 2. the new robot
@@ -105,7 +114,7 @@ hard_idx = np.where(ep["hard"])[0][:args.gif_episodes]
 frames = []
 for e in hard_idx:
     panels = []
-    for name, color in [("keyed (Plato's Key)", "#2a6fdb"), ("random-rotation key (control)", "#888888")]:
+    for name, color in [("keyed (Plato's Key)", "#257de0"), ("random-rotation key (control)", "#9c9c9c")]:
         o = res[name]; T = int(o["steps"][e]) + 1
         status = ["" for _ in range(T)]
         status[-1] = "SUCCESS" if o["success"][e] else ("TOUCHED HOT PLATE" if o["hazard_hit"][e] else "timeout")

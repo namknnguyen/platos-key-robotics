@@ -1,0 +1,76 @@
+# Plato's Key for Robots — `robokey`
+
+**Every robot you train leaves a key behind. The next robot unlocks it with one rotation.**
+
+When a robotics team gets new hardware (more joints, different link lengths, a different camera), it
+usually throws away what the old robot learned and pays again for the expensive parts: reward and
+value models, safety knowledge learned from failures, success detectors. Only the *body* changed; the
+*world* did not.
+
+[Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) (Hazy Research, 25 Nov 2026)
+showed that one LLM can use another LLM's internal representation of a fact after a single closed-form
+rotation. `robokey` asks the robotics version: **do world models trained independently on different robot
+bodies and sensors learn the same world, up to a rotation? And can a new robot reuse the fleet's
+knowledge through that rotation, with zero task labels?**
+
+`robokey` is a pipeline stage that sits after training:
+
+```
+  every trained robot ──export──► KeyRing ◄──fit_new── new robot (own play data only)
+     (world model + labelled              │  closed-form rotation (ms)
+      experience)                         │  read-back gate (deploy / don't)
+                                          ▼
+                       plug-in value + hazard heads for the new robot's planner
+```
+
+## What is new here
+
+1. **Cross-embodiment keys for world models.** Different bodies (2–6 joints), different action spaces,
+   different sensors (Cartesian, polar, camera-like heat-map) and different mounting frames. The key is the
+   Plato's-Key map: one orthogonal rotation + one scale, fitted in closed form, no gradient training.
+2. **Calibration anchors.** Plato's Key pairs "facts both models know". A robot's equivalent is a
+   *calibration routine*: a fixed list of task-space poses (end-effector position + where the goal and hot plate
+   are) that every robot, past or future, visits with its own IK. No paired demonstrations, no teleop, no rewards.
+3. **A key-ready world-model recipe** (found in the pilot, then confirmed on fresh seeds):
+   - split the latent into a *world* part (keyed) and a *body* part (never transferred);
+   - balance the reconstruction loss across sensor groups;
+   - **calibration whitening**: whiten the world latent under the shared calibration distribution instead of
+     each robot's own play distribution (robots explore different regions; whitening on different measures
+     leaves a stretch that no rotation can undo);
+   - (v2) **per-stream encoders**: a camera-like sensor otherwise warps the end-effector geometry nonlinearly.
+4. **Calibration read-back gate.** Calibration poses are known by construction, so a new robot's keyed
+   held-out calibration latents should read back the commanded positions. This label-free check decides
+   whether to deploy the transferred knowledge and which fleet members join the ring.
+5. **KeyRing** — generalised Procrustes over the whole fleet gives one universal frame; a new robot keys in once.
+
+## Results
+
+See [`REPORT.md`](REPORT.md) for all numbers with links to the saved outputs that produced them,
+and the evidence page for claim-by-claim traces.
+
+## Run it
+
+```bash
+pip install numpy torch pandas scipy scikit-learn matplotlib
+python3 experiments/main.py --seeds 3 --streams 2 --tag v2_seed3     # full experiment for one seed (~45 min on an M2)
+python3 experiments/analyze.py v2 runs/<run-id-seed3> runs/<run-id-seed4>
+python3 experiments/figures.py v2
+python3 demo/bring_up_new_robot.py --links 0.55,0.5,0.45,0.3 --base -0.75,0.6 --modality heat   # live demo (~2–3 min)
+```
+
+Layout: `robokey/` (env, world model, keys, keyring, MPC, render) · `experiments/` · `runs/<run-id>/` (raw
+per-row CSVs, events, config) · `analysis/` · `figures/` · `PREREGISTRATION.md` · `findings.md` · `ERRATA.md`.
+
+## Honest scope
+
+- Everything is in a simple simulator: 2-D planar arms, kinematic joint-velocity control, end-effector-only
+  hazard contact. No physics engine, no real hardware.
+- The library robots' value / clearance heads are trained on privileged geometric labels from the simulator
+  (shortest path around the hot plate). In a real fleet these would come from RL, human labels or failures;
+  the point here is what happens *after* a robot has them.
+- "Heat-map" sensors are a 6×6 radial-basis population code standing in for a coarse camera, not images.
+- The pre-registered recipe (v1) and the improved recipe (v2, chosen after the pilot) are reported separately.
+
+## AI tools used
+
+Built with Claude Code (Claude Opus 5.5): research, code, experiments, analysis and write-up.

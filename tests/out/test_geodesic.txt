@@ -1,0 +1,2 @@
+max |closed-form - brute force| over 60 random cases: 3.86e-06  (polygon approx error expected ~1e-4)
+PASS
