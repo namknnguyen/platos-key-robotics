@@ -1,0 +1,36 @@
+{
+ "env": {
+  "run": "20261205-170203",
+  "timezone": "AEDT +1100",
+  "python": "3.11.17",
+  "host": "Arwahs-MacDaYo.local",
+  "git_commit": ""
+ },
+ "config": {
+  "lane": "t2_rl",
+  "stage": "ppo",
+  "seed": 20,
+  "phase": "pilot",
+  "target": "F6",
+  "compute": "laptop",
+  "machine": "arm64",
+  "python": "3.11.17",
+  "torch": "2.15.0",
+  "numpy": "2.2.6",
+  "prepare_run": null,
+  "learning_rate": 0.0003,
+  "updates": 0,
+  "variants": [
+   "scratch"
+  ],
+  "envs": 32,
+  "horizon": 80,
+  "rollout": 64,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "epochs": 4,
+  "minibatch": 256,
+  "train_tasks": 1024,
+  "test_tasks": 128
+ }
+}

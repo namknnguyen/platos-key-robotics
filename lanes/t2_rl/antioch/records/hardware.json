@@ -1,0 +1,9 @@
+{
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_memory_bytes": 101973819392,
+  "device": "cuda",
+  "simulated": true,
+  "local_training": false
+}

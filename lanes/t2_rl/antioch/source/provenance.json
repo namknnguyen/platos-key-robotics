@@ -1,0 +1,31 @@
+{
+  "source_commit": "cac66a40763f3fd668c83a9c2cf96521f78de523",
+  "source_files": {
+    "robokey/env.py": "4b4a9a076c9edef235c37b0e2980bf53cf1e1dcac531214554b3f16f102d983a",
+    "robokey/wm.py": "4811ce0d285ee3fad7e74ac36ca813fc607bab5fdf42c8122cd0f5dc8a08079f",
+    "robokey/pipeline.py": "72480f57330def7aa6e099a6aa7e5ff57da788abd0208dc575ab5599f9102df8",
+    "robokey/key.py": "fb0c1041d90906797b3d653eacdbfefa3faa493b999024e29d7c7572cc64418b",
+    "robokey/runlog.py": "ea627ec4c4493211861ec7f23f83acc652baa10c41ac16192e1def56d2279ed5",
+    "lanes/t2_rl/prepare.py": "130171bd398776d690070bcd8ba553cefbb8dc9a4967c9c8abccdafa727f58a4",
+    "lanes/t2_rl/ppo.py": "192e693d9d7c7721b004f620dcd56c05335b8f195466d9a4d1ce2fbea66ee817",
+    "lanes/t2_rl/analyze.py": "fc959f97505e3f7ce31057c2858816f0d34fe191808d4f47815f1a60898ca826",
+    "lanes/t2_rl/protocol.json": "f8d1086aef50c905406f7769913c89d07daccbf693b0c841a021bed095e0ca04",
+    "lanes/t2_rl/PREREG.md": "e9b3cec49e9dc46547f765dd3f036ee7c65a9e05e3244eea87460e626a111f86"
+  },
+  "adapted_files": {
+    "robokey/env.py": "4b4a9a076c9edef235c37b0e2980bf53cf1e1dcac531214554b3f16f102d983a",
+    "robokey/wm.py": "0d90a0c4e24a8cd1c733484d7b1e88c880bdd86115bf7cb7a962476fbf34ea68",
+    "robokey/pipeline.py": "f949573d2177e3b4efeadeeba6f83b30d06246a826508a71be49133ea9640ae0",
+    "robokey/key.py": "fb0c1041d90906797b3d653eacdbfefa3faa493b999024e29d7c7572cc64418b",
+    "robokey/runlog.py": "ea627ec4c4493211861ec7f23f83acc652baa10c41ac16192e1def56d2279ed5",
+    "lanes/t2_rl/prepare.py": "596c9aef546acdbf0e506cf20f570521c34eb4fc3d1c635ddd97194d7aaea53d",
+    "lanes/t2_rl/ppo.py": "cd6636bd46bc289e575541ce2f11c10831940eda9d0bb085de24df9215392a23",
+    "lanes/t2_rl/analyze.py": "fc959f97505e3f7ce31057c2858816f0d34fe191808d4f47815f1a60898ca826",
+    "lanes/t2_rl/protocol.json": "f8d1086aef50c905406f7769913c89d07daccbf693b0c841a021bed095e0ca04",
+    "lanes/t2_rl/PREREG.md": "e9b3cec49e9dc46547f765dd3f036ee7c65a9e05e3244eea87460e626a111f86"
+  },
+  "scope": "Simulated planar F6; seeds 21,22,23; all neural-network training on CUDA; NumPy simulation on remote CPU; no local training",
+  "change_note": "Post-freeze GPU rerun of frozen settings; source and target models regenerated because original cache is absent. Never pool with original CPU results silently.",
+  "gpu_runner_sha256": "9969f367440e20ab907c04eaac6cc1c25ce16a618e043e25d899fe882e96c6a6",
+  "gpu_report_sha256": "f966490652ac7e9a830582003b9c568cf8cd6976d65f97531dc5caa35be506f0"
+}

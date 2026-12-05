@@ -1,0 +1,25 @@
+{"torch": "2.11.0+cu130", "cuda": "13.0", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "gpu_memory_bytes": 101973819392, "device": "cuda", "simulated": true, "local_training": false}
+Preparing A2 -> F6 in /workspace/project/t2_f6_gpu/lanes/t2_rl/runs/20261205-165739
+/workspace/project/t2_f6_gpu/robokey/wm.py:144: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  hist.append(dict(step=it, loss=float(loss), rec=float(rec), pred=float(pred / K), cons=float(cons / K), iso=float(il)))
+A2 step 0 after 2s
+A2 step 500 after 14s
+A2 step 1000 after 25s
+A2 step 1500 after 37s
+A2 step 2000 after 50s
+A2 step 2500 after 64s
+A2 step 2999 after 77s
+F6 step 0 after 4s
+F6 step 500 after 18s
+F6 step 1000 after 31s
+F6 step 1500 after 44s
+F6 step 2000 after 58s
+F6 step 2500 after 72s
+F6 step 2999 after 85s
+Gate 0.0616, accepted=True, run=20261205-165739
+scratch {'seed': 23, 'target': 'F6', 'variant': 'scratch', 'env_steps': 131072, 'success': np.float64(0.0078125), 'hazard_rate': np.float64(0.0546875), 'seconds': 25.285307686000124}
+keyed {'seed': 23, 'target': 'F6', 'variant': 'keyed', 'env_steps': 131072, 'success': np.float64(0.0), 'hazard_rate': np.float64(0.2109375), 'seconds': 31.950328890000037}
+random {'seed': 23, 'target': 'F6', 'variant': 'random', 'env_steps': 131072, 'success': np.float64(0.0), 'hazard_rate': np.float64(0.171875), 'seconds': 32.58481433499992}
+own {'seed': 23, 'target': 'F6', 'variant': 'own', 'env_steps': 131072, 'success': np.float64(0.0), 'hazard_rate': np.float64(0.2109375), 'seconds': 29.45350122900004}
+SEED COMPLETE {"seed": 23, "target": "F6", "prepare_run": "20261205-165739", "accepted": true, "device": {"torch": "2.11.0+cu130", "cuda": "13.0", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "gpu_memory_bytes": 101973819392, "device": "cuda", "simulated": true, "local_training": false}, "ppo_run": "20261205-170035"}

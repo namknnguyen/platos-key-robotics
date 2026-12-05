@@ -1,0 +1,35 @@
+{
+  "scope": "Simulated planar F6, post-freeze GPU rerun; independently regenerated A2 donors",
+  "verified": true,
+  "seeds": [
+    21,
+    22,
+    23
+  ],
+  "gate_rejected_seeds": [],
+  "completed_pairs": 3,
+  "keyed_beats_scratch_seeds": 2,
+  "meets_original_two_of_three_criterion": true,
+  "totals": {
+    "scratch": {
+      "safe_reaches": 2,
+      "plate_contacts": 20,
+      "episodes": 384
+    },
+    "keyed": {
+      "safe_reaches": 7,
+      "plate_contacts": 76,
+      "episodes": 384
+    },
+    "random": {
+      "safe_reaches": 5,
+      "plate_contacts": 58,
+      "episodes": 384
+    },
+    "own": {
+      "safe_reaches": 10,
+      "plate_contacts": 72,
+      "episodes": 384
+    }
+  }
+}
