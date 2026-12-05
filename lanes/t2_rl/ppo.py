@@ -159,16 +159,20 @@ def update(policy, optimizer, rollout):
             optimizer.step()
 
 
-def train(run, seed, target, variant, updates, lr, train_bank, test_bank, bundle):
+def train(run, seed, target, variant, updates, lr, train_bank, test_bank, bundle, initialize=None):
     robot = make_robot(target)
     torch.manual_seed(seed)
     policy = Policy(robot)
     optimizer = torch.optim.Adam(policy.parameters(), lr=lr)
     batch = Batch(robot, train_bank, seed + 5000)
     obs = batch.obs()
-    phi = potential(obs, variant, bundle)
+    reward_variant = variant if initialize is None else "scratch"
+    phi = potential(obs, reward_variant, bundle)
     rows, episodes = [], []
     started = perf_counter()
+    if initialize is not None:
+        initialize(policy)
+        log_event(run, variant, "critic_initialization_seconds", perf_counter() - started)
     for it in range(updates + 1):
         if it % 8 == 0 or it == updates:
             success, hit = evaluate(policy, robot, test_bank, seed + 6000)
@@ -179,7 +183,7 @@ def train(run, seed, target, variant, updates, lr, train_bank, test_bank, bundle
                                               success=success, hazard_hit=hit)))
             save_table(run, f"curve_{variant}", pd.DataFrame(rows))
         if it < updates:
-            obs, phi, rollout = collect(policy, batch, obs, phi, variant, bundle)
+            obs, phi, rollout = collect(policy, batch, obs, phi, reward_variant, bundle)
             update(policy, optimizer, rollout)
     save_table(run, f"episodes_{variant}", pd.concat(episodes, ignore_index=True))
     log_event(run, variant, "completed_steps", updates * ENVS * ROLLOUT)

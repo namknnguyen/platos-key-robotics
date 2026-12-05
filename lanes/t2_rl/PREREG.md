@@ -19,3 +19,9 @@ Use one source robot, A2. Train both world models independently on each seed usi
 ## Higher rungs
 
 After banking D5, use B3 and F6 with source A2 and the same seeds and protocol. For each paired run, find the first evaluation at ≥80% safe success. Report the scratch/keyed step ratio and its median and range only for pairs where both crossings are observed above zero. Report crossing counts and censored pairs separately. Fixed-budget performance remains available when speed-up cannot be estimated. Critic initialization is a separate stretch experiment and requires its own dated settings before it starts.
+
+## Stretch addendum, 5 December 2026, after the D5 floor
+
+Test an exploratory critic warm start on the three already-observed D5 seeds. Distill the negative frozen keyed cost into the usual critic on 8,192 reward-free observations from the target model's original play data, with 500 Adam steps, batch size 256 and learning rate 0.001. The actor initialization, PPO optimizer, plain task reward, settings, budgets and held-out episodes are identical to scratch. Retrain a paired scratch baseline in the same process, scratch first for odd seeds and second for even seeds. Run the three pairs sequentially.
+
+Report final safe success, hazard rates and elapsed wall seconds for each variant. Time the online comparison including distillation and regenerating existing play observations. The initial model/key preparation is listed separately and assumed already available. Report time saved to 80% safe success only for matched observed crossings, otherwise report censoring. All stretch runs use CPU and record zero GPU minutes. These post-freeze results reuse D5 seeds where the shaping outcomes were already known.

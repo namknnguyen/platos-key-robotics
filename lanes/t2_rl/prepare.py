@@ -22,7 +22,7 @@ RECIPE = dict(split=True, zw=8, balanced=True, calib_white=True, streams=2,
               n_traj=1000, T=40, steps=3000)
 
 
-def start(stage, seed, target, **settings):
+def start(stage, seed, target, phase=None, **settings):
     cache = LANE / ".cache"
     cache.mkdir(exist_ok=True)
     # Core run IDs have second resolution. Serialize allocation across seed workers.
@@ -30,7 +30,7 @@ def start(stage, seed, target, **settings):
         while (LANE / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S")).exists():
             sleep(0.1)
         return Path(new_run(LANE / "runs", dict(lane="t2_rl", stage=stage, seed=seed,
-                phase="pilot" if seed == 20 else "confirmatory", target=target,
+                phase=phase or ("pilot" if seed == 20 else "confirmatory"), target=target,
                 compute="laptop", machine=platform.machine(), python=platform.python_version(),
                 torch=torch.__version__, numpy=np.__version__, **settings)))
 
