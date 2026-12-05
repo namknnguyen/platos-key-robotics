@@ -41,3 +41,7 @@ Rebuilt the offline deck from the updated v2 summary and figures. Verified the d
 ## 15:30 AEDT · 15:30 checkpoint
 
 10 added, 0 removed, 0 changed evidence keys (values, statuses and source fields checked). Affected groups: scope. Team-lane slide changed. 17 slides, 0 figure panels pending and 1 lane entries pending. PDF and PNG export is scheduled from 15:50, subject to CPU availability.
+
+## 15:50 AEDT · export checkpoint
+
+Evidence keys: 0 added, 15 removed, 0 changed. 17 slides, 0 pending figures and 1 pending lane entries. Final PDF and PNG export deferred: the CPU sample at 15:50:25 showed 0.21% idle with active Python processes. Recheck at the scheduled 16:30 checkpoint.
