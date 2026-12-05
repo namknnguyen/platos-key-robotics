@@ -56,7 +56,7 @@ def _(ev):
             ("against |1.3|% (random", pct(ci("keyring_random_rot", "mean"))), ("|1.6|% (shuffled", pct(ci("keyring_shuffled", "mean"))),
             ("|35.5|% (privileged", pct(ci("straight_line_privileged", "mean"))),
             ("differences |+63.7|", pct(dl("keyring_random_rot"))), ("|+63.3| and", pct(dl("keyring_shuffled"))), ("and |+28.7| points", pct(dl("straight_line_privileged"))),
-            ("success |60|–70% on C4", pct(h2.min())), ("60–|70|% on C4", pct(h2.max())),
+            ("success |61|–70% on C4", pct(h2.min())), ("61–|70|% on C4", pct(h2.max())),
             ("(v1: |3|–11%)", pct(h1.min())), ("(v1: 3–|11|%)", pct(h1.max())),
             ("on 100 labels by |23.7| points", pct(summ(ev, T, "H2_control", "diff_vs_own_labels_100", "diff"))),
             ("(lower 99% bound |+20.8|)", pct(dl("own_labels_100"))),

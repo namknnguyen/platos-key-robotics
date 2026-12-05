@@ -56,6 +56,10 @@ python3 experiments/main.py --seeds 3 --streams 2 --tag v2_seed3     # full expe
 python3 experiments/analyze.py v2 runs/<run-id-seed3> runs/<run-id-seed4>
 python3 experiments/figures.py v2
 python3 demo/bring_up_new_robot.py --links 0.55,0.5,0.45,0.3 --base -0.75,0.6 --modality heat   # live demo (first run also builds the KeyRing cache)
+python3 experiments/headstart_race.py runs/_cache_main/<keyring>.pt   # head-start race on the cached v2 ring (§4.7)
+python3 experiments/random_robot_sweep.py launch <ring.pt> 20 8 100   # 20 never-seen robots (§4.9; we ran it on Antioch)
+python3 experiments/analyze_extra.py race|sweep|ablation runs/<run-id>
+cd evidence && python3 build.py ../REPORT.md --html                   # re-check every number in REPORT.md, write evidence/index.html
 ```
 
 Layout: `robokey/` (env, world model, keys, keyring, MPC, render) · `experiments/` · `runs/<run-id>/` (raw

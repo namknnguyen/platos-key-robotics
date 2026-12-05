@@ -153,3 +153,10 @@ class A:
 class Fact:
     """a non-numeric statement checked by code: ok must be True; shown explains what was checked."""
     def __init__(self, ok, shown): self.ok, self.shown = bool(ok), shown
+
+
+def hu(x, d=1):
+    """Format x with d decimals, rounding exact .5 ties away from zero (the report's one rounding rule)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    q = Decimal(1).scaleb(-d)
+    return str(Decimal(repr(round(float(x), 9))).quantize(q, rounding=ROUND_HALF_UP))

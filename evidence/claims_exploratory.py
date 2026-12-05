@@ -23,7 +23,7 @@ def _(ev):
 @claim("ex-gate", "~Gating matters when some robots", "Gate ablation v1", origin=MAIN)
 def _(ev):
     g, gh = control_row(ev, "v1", "keyring_procrustes"); u, uh = control_row(ev, "v1", "keyring_ungated_procrustes")
-    return [("from |61.8|% to", pct(g)), ("to |24.0|%", pct(u)), ("from |14.4|% to", pct(gh)), ("to |50.7|% on", pct(uh))]
+    return [("from |61.8|% to", pct(g)), ("to |24.0|%", pct(u)), ("from |14.4|% to", pct(gh)), ("to |50.8|% on", pct(uh))]
 
 
 def ft_row(n, i):
@@ -46,9 +46,11 @@ for i, n in enumerate([30, 100, 300, 1000]):
 def _(ev):
     c = lambda t, m, n: ev.cell(f"analysis/{t}/finetune_median_deploy.csv", {"head": "v", "method": m, "n_labels_target": n}, "r2")
     ahead = all(min(c(t, "keyed_zeroshot", 30), c(t, "keyed_finetune", 30)) > c(t, "scratch", 30) + 0.25 for t in ["v1", "v2"])
-    catch = all(c(t, "scratch", 300) > c(t, "keyed_zeroshot", 300) and abs(c(t, "scratch", 300) - c(t, "keyed_finetune", 300)) < 0.01 for t in ["v1", "v2"])
+    c1 = c("v1", "scratch", 100) >= c("v1", "keyed_zeroshot", 100)
+    c2 = c("v2", "scratch", 100) < c("v2", "keyed_zeroshot", 100) and c("v2", "scratch", 300) >= c("v2", "keyed_zeroshot", 300)
     return [("With |30| labels", 30), ("far ahead of training from scratch", Fact(ahead, "keyed (both) > scratch + 0.25 at 30 labels, v1 and v2")),
-            ("by |300| labels", 300), ("catches up", Fact(catch, "at 300 labels scratch > keyed zero-shot and within 0.01 of keyed + fine-tune, v1 and v2")),
+            ("catches up by |100| labels in v1", Fact(c1, f"v1 at 100 labels: scratch {c('v1', 'scratch', 100):.3f} >= keyed {c('v1', 'keyed_zeroshot', 100):.3f}")),
+            ("by |300| in v2", Fact(c2, f"v2: scratch {c('v2', 'scratch', 100):.3f} < keyed at 100; {c('v2', 'scratch', 300):.3f} >= {c('v2', 'keyed_zeroshot', 300):.3f} at 300")),
             ("on |30| labels slightly", 30), ("(|0.92| against", c("v2", "keyed_finetune", 30)), ("against |0.96| with no labels", c("v2", "keyed_zeroshot", 30))]
 
 

@@ -28,7 +28,10 @@
    14:35, 14:50 and 14:58 AEDT, but git records the commits at 14:34:35 (`d20fe97`), 14:48:38 (`12cb757`) and
    14:49:50 (`2f329b6`). The git times are the true ones (the header times were typed ahead). Each commit still precedes
    its run: ablation `20261205-033455` (03:34:55 UTC = 14:34:55 AEDT), sweep `20261205-034851` (14:48:51 AEDT), race
-   `20261205-144958` (14:49:58 AEDT). The addendum text is left unchanged.
+   `20261205-144958` (14:49:58 AEDT). The addendum text is left unchanged. The same applies to the 3-D lane's target-rung
+   entry (header "13:35"; commit `64a3547` at 13:33:35, runs launched 13:33:43). The main pre-registration commit
+   `4a51e9d` (11:42:11) landed 28 s after the v1 runs launched (11:41:43), as the pre-registration itself records; the
+   analysis and test code were fixed at 12:10, before any v1 output was read.
 9. **2026-12-05 15:05, Antioch runs: commit recorded in a different field.** The Antioch copy of the code is synced
    without `.git`, so `env.git_commit` is empty in the ablation and sweep run configs. The commit is recorded instead in
    `config.code_commit`, passed at launch (`d20fe97` for the ablation, `12cb757` for the sweep). No result changes.

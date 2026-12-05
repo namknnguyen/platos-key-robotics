@@ -1,5 +1,5 @@
 """Section 4.8, lane t1_3d (real 3-D arm kinematics). Values from the lane's saved analysis files."""
-from lib import claim, A, Fact, pct
+from lib import claim, A, Fact, pct, hu
 
 L = "lanes/t1_3d"
 FV, H2, G3 = L + "/analysis/floor_verdict.json", L + "/analysis/target_h2.csv", L + "/runs/20261205-143012/csv/gate3_exploratory.csv"
@@ -49,8 +49,8 @@ def h2row(lab, t, i):
     @claim(f"t13-row{i}", "~" + lab + " | ", f"t1_3d control row {t}", origin=ORIG_C)
     def _(ev):
         C = lambda c: ev.cell(H2, {"target": t}, c)
-        out = [(f"{pct(C(c)):.1f}%", pct(C(c))) for c in ["key", "straight_line", "keyring_random_rot", "keyring_shuffled", "own_labels_full"]]
-        sg = lambda x: ("+" if x >= 0 else "−") + f"{abs(pct(x)):.1f}"
+        out = [(hu(pct(C(c))) + "%", pct(C(c))) for c in ["key", "straight_line", "keyring_random_rot", "keyring_shuffled", "own_labels_full"]]
+        sg = lambda x: ("+" if x >= 0 else "−") + hu(abs(pct(x)))
         out += [(sg(C("key_minus_straight")), pct(C("key_minus_straight"))), (sg(C("ci_lo")), pct(C("ci_lo"))), (sg(C("ci_hi")), pct(C("ci_hi")))]
         return out
 for i, (lab, t) in enumerate([("UR5e", "UR5e"), ("Franka Panda", "Panda"), ("SO-101", "SO101")]):
@@ -62,7 +62,11 @@ def _(ev):
     d = ev.csv(H2).set_index("target"); g = ev.csv(G3)
     return [("about as well as the arm's own labelled heads", Fact(all(abs(d.loc[t, "key"] - d.loc[t, "own_labels_full"]) < 0.08 for t in ["UR5e", "Panda"]),
                                                                     "UR5e −2.8, Panda +7.7 points vs own heads")),
-            ("did worse than the straight-line controller", Fact(d.loc["SO101", "key"] < d.loc["SO101", "straight_line"], "SO-101 key < straight line")),
+            ("it fell |4.3| points below", -pct(d.loc["SO101", "key_minus_straight"])),
+            ("(|95|% CI", 95), ("CI |−9.0| to", pct(d.loc["SO101", "ci_lo"])), ("to |+0.8|), so", pct(d.loc["SO101", "ci_hi"])),
+            ("so H2 fails for it", Fact(not bool(d.loc["SO101", "H2_holds"]), "H2_holds False for SO101")),
+            ("Our untested guess", Fact(True, "no experiment separates heads vs body; stated as a guess")),
+            ("pre-registered five-arm stretch", Fact("Not run (time)" in open("../lanes/t1_3d/RESULTS.md").read(), "lanes/t1_3d/RESULTS.md: stretch 'Not run (time)'")),
             ("deployed all three arms in both seeds", Fact(bool(g.deploy.all()) and len(g) == 6, "6 of 6 DEPLOY")),
             ("error |2.8| to", 100 * g.readback_m.min()), ("to |3.6| cm", 100 * g.readback_m.max()),
             ("under the |5| cm threshold", ev.lit("code/lanes/t1_3d/PREREG.md", "**Gate = 0.05 m**", value=5))]

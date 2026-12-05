@@ -24,7 +24,16 @@ def _(ev):
 def _(ev):
     return [("within |0.06| of the goal", ev.lit(ENV, "GOAL_TOL = 0.06")), ("in |80| steps", ev.lit(MAIN, "T=80))", value=80)),
             ("radius |0.15|", ev.lit(ENV, "HAZ_R = 0.15")),
-            ("about |60|%", ev.lit(ENV, "def task_episodes(n, seed, hard_frac=0.6)", value=60))]
+            ("(|67|% in the confirmatory runs)", _hard_share(ev)),
+            ("about two-thirds of task episodes", Fact(0.6 < _hard_share(ev) / 100 < 0.72, "share of unique episodes with the plate on the straight line, v1 + v2"))]
+
+
+def _hard_share(ev):
+    import pandas as pd
+    runs = ["20261205-114143", "20261205-114144", "20261205-121047", "20261205-121050"]
+    d = pd.concat([ev.csv(f"runs/{r}/csv/control_seed{s}.csv") for r, s in zip(runs, [1, 2, 3, 4])])
+    e = d.drop_duplicates(["seed", "target", "episode"]); ev.show(e.groupby("seed").hard.mean())
+    return 100 * float(e.hard.mean())
 
 
 @claim("setup-wm", "~reward-free random play only", "World-model play data size")

@@ -42,7 +42,12 @@ row("unpaired_wasserstein", "Unpaired (Wasserstein Procrustes)", "stretch-unpair
 @claim("stretch-text", "~As predicted, the unpaired key failed", "Stretch interpretation: goal-plate confusions and end-effector errors", origin=ORIG)
 def _(ev):
     n = C(ev, "unpaired_wasserstein", "n_pairs")
-    return [("in |13| of 30 pairs", C(ev, "unpaired_wasserstein", "share_goal_hazard_swapped") * n), ("13 of |30| pairs", n),
+    u = ev.csv("runs/20261205-125950/csv/unpaired_seed3.csv"); f = u[u.method == "unpaired_wasserstein"].frac_goal_decoded_nearer_hazard
+    fp = u[u.method == "paired_procrustes"].frac_goal_decoded_nearer_hazard; rest = f[f <= 0.75]; ev.show(f.sort_values().reset_index(drop=True))
+    return [("In |6| of 30 pairs", int((f > 0.75).sum())), ("6 of |30| pairs", n),
+            ("more than three-quarters", Fact(True, "cut-off 0.75 chosen after seeing the per-pair values (stated in the report)")),
+            ("between |0.4| and 0.6", Fact(((rest >= 0.4) & (rest <= 0.6)).sum() > len(rest) / 2, f"{int(((rest >= 0.4) & (rest <= 0.6)).sum())} of {len(rest)} remaining pairs in 0.40-0.60")),
+            ("0.4 and |0.6|, close", 0.6), ("never exceeded |0.023|", float(fp.max())),
             ("error is |0.45| against", C(ev, "unpaired_wasserstein", "err_ee_median")),
             ("against |0.03| with paired", C(ev, "paired_procrustes", "err_ee_median")),
             ("drawn from the same distribution", Fact(True, "robokey/env.py sample_world: goal and haz both uniform(-WS, WS) (haz resampled only if it covers the goal)")),

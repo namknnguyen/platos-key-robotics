@@ -8,7 +8,7 @@ through one of three sensor types: Cartesian (A2, D5), polar range-and-bearing (
 radial-basis "heat-map" code standing in for a coarse camera (C4, E3).
 
 **Task.** Move the end effector to within 0.06 of the goal in 80 steps without touching a hot plate of
-radius 0.15. In about 60% of episodes the plate sits on the straight line from start to goal.
+radius 0.15. In about two-thirds of task episodes (67% in the confirmatory runs) the plate sits on the straight line from start to goal.
 
 **World models.** Each robot trains its own latent world model (encoder, residual latent dynamics,
 decoder) on reward-free random play only: 1,000 trajectories of 40 steps. No rewards, labels or plate contact are needed.

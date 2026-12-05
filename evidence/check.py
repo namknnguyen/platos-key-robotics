@@ -55,6 +55,9 @@ def check(tok, val):
         else:
             tol = tol_override if tol_override is not None else unit + 1e-9 * max(1, abs(x))
             good = abs(v - x) <= tol
+            # exact .5 ties (within float noise): one rule, round half away from zero (audit 2026-12-05, finding 10)
+            if good and tol_override is None and unit > 0 and abs(abs(v - x) - unit) <= 1e-6 * unit:
+                good = abs(x) > abs(v)
             if not good and cmp == "~": good = abs(v - x) <= max(tol, 0.1 * abs(x))
         ok &= good
         shown.append(_fmt(v))

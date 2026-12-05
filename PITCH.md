@@ -17,12 +17,14 @@ mounting — learn the same world, up to a rotation?"
 4. It reaches the goal around the hot plate with zero task labels; the same robot with a random rotation hits the plate.
 
 **2:05 Numbers (35 s).** Say "in simulation" once, up front.
-- "Six robots, different joints and sensors: one rotation lets each read another's world in all 60 tests (30 robot pairs × 2 seeds)." [§4.1, §4.2]
+- "Six robots, different joints and sensors: one rotation beat both controls in all 60 tests (30 robot pairs × 2 seeds), and with
+  our v2 recipe every pair could read the other's world." [§4.1, §4.2]
 - "Zero task labels: 67.1% success, against 1.3% with a random rotation and 35.5% for a straight line that knows the goal." [§4.2]
-- "The key is worth 100 to 1,000 of the robot's own labels, and it is fitted in 0.37 milliseconds." [§4.7]
-- "Real arm geometry: on UR5e and Franka Panda it beats every baseline (62.0%, 69.2%). On SO-101 it doesn't, and our gate
+- "The key is worth about 100 to 300 of the robot's own labels, and it is fitted in about a millisecond." [Summary, §4.2, §4.7]
+- "Real arm geometry: on UR5e and Franka Panda it beats every baseline (62.0%, 69.3%). On SO-101 it doesn't, and our gate
   didn't catch that. We report it." [§4.8]
-- "The gate works where robots really are incompatible: deployed 61.8% vs refused 7.9%." [§4.1]
+- "In v1 the gate refused exactly the robots where the key failed: 61.8% vs 7.9%. Honest caveat: those were also the
+  hardest robots for their own heads." [§4.1]
 - "Twenty random robots that never existed: the gate deployed 19, and every one of those 19 beat both baselines,
   68.1% vs 35.9% for the straight line, with zero labels. The one it refused, we predicted before running." [§4.9]
 

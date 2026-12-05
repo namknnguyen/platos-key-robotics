@@ -70,7 +70,10 @@ def _(ev):
             ("With |1,000| labels it did on all 6", 1000), ("on all |6|", S_(ev, "v", "scratch", 1000, "matched")),
             ("by the |500|-step checkpoint", S_(ev, "v", "scratch", 1000, "steps_to_match_median")),
             ("(median |0.56| s", S_(ev, "v", "scratch", 1000, "seconds_to_match_median")),
-            ("worth between |100| and", 100), ("and |1,000| of the", 1000)]
+            ("key between |100| and", 100), ("and |1,000| of the", 1000),
+            ("at |300| labels in", 300),
+            ("in |11| of 12 v2", int((ev.csv("analysis/v2/label_equivalent.csv").label_equivalent == 300).sum())),
+            ("11 of |12| v2", len(ev.csv("analysis/v2/label_equivalent.csv")))]
 
 
 @claim("race-b2", "~The saving is labels, not compute", "A head trains in seconds", origin=ORIG)

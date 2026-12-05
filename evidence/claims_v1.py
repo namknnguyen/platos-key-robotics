@@ -1,5 +1,5 @@
 """Section 4.1: pre-registered recipe v1, seeds 1 and 2 (analysis/v1/)."""
-from lib import claim, A, Fact, pct
+from lib import claim, A, Fact, pct, hu
 from res_helpers import MAIN, SWAP, GATE, HEADS, summ, control_row
 
 T = "v1"
@@ -78,7 +78,7 @@ def table_row(label, cond, i, tags=("v1",)):
         if "100 labels" in label: out.append(("|100| labels", 100))
         for t in tags:
             sc, hz = control_row(ev, t, cond)
-            out += [(f"{100 * sc:.1f}%", pct(sc)), (f"{100 * hz:.1f}%", pct(hz))]
+            out += [(hu(100 * sc) + "%", pct(sc)), (hu(100 * hz) + "%", pct(hz))]
         return out
 for i, (lab, c) in enumerate(ROWS):
     table_row(lab, c, i, tags=("v1", "v2"))
@@ -106,3 +106,18 @@ def _(ev):
     return [("same |512| calibration", ev.js("runs/20261205-114143/config.json", "config", "n_fit")),
             ("(|84.8|% vs", pct(control_row(ev, T, "keyring_mlp", True)[0])), ("vs |61.8|% success)", pct(control_row(ev, T, "keyring_procrustes", True)[0])),
             ("heat-map robots (|87.6|%)", pct(control_row(ev, T, "keyring_mlp", False)[0]))]
+
+
+@claim("v1-h4-confound", "~This is confounded with sensor type", "H4 v1 confound: refused = heat-map robots; own heads also weaker there", origin=MAIN)
+def _(ev):
+    g = ev.csv("analysis/v1/gate_targets.csv"); r = g[~g.accepted]
+    heat = set(r.robot) <= {"C4", "E3"}
+    o_ref, _ = control_row(ev, T, "own_labels_1000", False); o_dep, _ = control_row(ev, T, "own_labels_1000", True)
+    return [("all |4| refused", len(r)), ("are heat-map robots", Fact(heat, f"refused robots {sorted(set(r.robot))} = heat-map sensors (C4, E3)")),
+            ("(|1,000| labels:", 1000), ("labels: |41.5|% against", pct(o_ref)), ("against |94.8|% on deployed", pct(o_dep))]
+
+
+@claim("v1-onemember", "~rings had a single member (B3)", "v1 seed 1: one-member rings", origin=GATE)
+def _(ev):
+    g = ev.csv("analysis/v1/gate_targets.csv"); s1 = g[g.seed == 1].set_index("robot")
+    return [("had a single member (B3)", Fact(s1.loc["D5", "members"] == "B3" and s1.loc["F6", "members"] == "B3", "seed 1: D5 members B3; F6 members B3"))]
