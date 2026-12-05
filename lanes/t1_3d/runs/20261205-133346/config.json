@@ -1,0 +1,50 @@
+{
+ "env": {
+  "run": "20261205-133346",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.12.16",
+  "host": "DESKTOP-TSOCRTQ",
+  "git_commit": "64a3547"
+ },
+ "config": {
+  "seeds": [
+   12
+  ],
+  "arms": [
+   "UR5e",
+   "Panda",
+   "SO101"
+  ],
+  "episodes": 200,
+  "n_fit": 512,
+  "steps": 3000,
+  "threads": 6,
+  "tag": "target",
+  "compute": "laptop",
+  "lane": "t1_3d",
+  "rung": "target",
+  "mpc": {
+   "n_cand": 256,
+   "H": 3,
+   "lam": 10.0,
+   "margin": 0.04,
+   "T": 80
+  },
+  "calib_fit_seed": 333,
+  "task_seed_base": 555,
+  "recipe": {
+   "zdim": 32,
+   "iso": 1.0,
+   "n_traj": 1000,
+   "T": 40,
+   "split": true,
+   "zw": 12,
+   "balanced": true,
+   "calib_white": true,
+   "streams": 3
+  },
+  "machine": "Windows-11-10.0.26300-SP0",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.2.6"
+ }
+}

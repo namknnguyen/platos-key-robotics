@@ -1,0 +1,5 @@
+run,time,stage,key,value
+20261205-133346,2026-12-05T13:36:19,control_seed12,UR5e_ring_members,Panda+SO101
+20261205-133346,2026-12-05T13:40:36,control_seed12,Panda_ring_members,UR5e+SO101
+20261205-133346,2026-12-05T13:44:59,control_seed12,SO101_ring_members,UR5e+Panda
+20261205-133346,2026-12-05T13:48:33,end,total_seconds,886.9

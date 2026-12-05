@@ -10,6 +10,10 @@ before these runs started). "Exploratory" = pilot seed 10.
 | 2 | Through the key, the recipient locates goal / hazard / end-effector to within a few cm (H1b, no threshold) | mean error 3.3 / 3.4 / 2.5 cm vs controls 22–25 cm, self 1.8–2.0 cm | same | `analysis/floor_summary.csv`, `analysis/floor_verdict.json` | **yes** (reported, no bar) |
 | 3 | The kinematic chains match the published geometry | UR5e and Panda zero-pose FK error 0.0 mm; Jacobian error < 2e-10 | — | `check_env3d.py` output | check, not an experiment |
 | 4 | Pilot shows the same pattern | key R² 0.953–0.973, controls −0.69 to −1.04 | 20261205-124341 (s10) | `runs/20261205-124341/csv/swap3d_seed10.csv` | no (exploratory) |
+| 5 | Zero-shot control through the key beats random-rotation, shuffled and straight-line baselines on ≥ 2 of 3 target arms (H2) | **H2 passes, 2 / 3**: UR5e 62.0% and Panda 69.2% success vs straight line 49.8% / 54.2%, controls ≤ 1.8% | 20261205-133343 (s11), 20261205-133346 (s12) | `analysis/target_h2.csv`, `analysis/target_control_verdict.json` | **yes** |
+| 6 | **Negative:** on SO-101 the key does NOT beat the straight-line baseline | 45.8% vs 50.0% (paired diff −4.2 pts, 95% CI −9.0 to +0.8); own-label heads 67.5% | same | `analysis/target_h2.csv` | **yes** |
+| 7 | With the hazard in the way, the key roughly doubles straight-line success on UR5e and Panda | 43.7% vs 19.7% (+24 pts, CI +17 to +30); 57.5% vs 28.1% (+29 pts, CI +21 to +38); SO-101 28.5% vs 25.7% (CI −4 to +10) | same | `analysis/target_h2.csv` (`*_hard` columns) | **yes** (H2b, reported, no bar) |
+| 8 | Key vs the arm's own labelled heads | UR5e 62.0 vs 64.8%, Panda 69.2 vs 61.5%, SO-101 45.8 vs 67.5% | same | `analysis/target_h2.csv` | **yes** (H2c, reported, no bar) |
 
 ## Figure
 `figures/floor_swap3d.png`: for each donor → recipient pair, the recipient's world-state R² through the key
@@ -113,11 +117,54 @@ python lanes/t1_3d/check_env3d.py
 python lanes/t1_3d/swap3d.py --seeds 11 --tag floor
 python lanes/t1_3d/swap3d.py --seeds 12 --tag floor
 python lanes/t1_3d/analyze3d.py lanes/t1_3d/runs/20261205-125926 lanes/t1_3d/runs/20261205-125929 --tag floor
+python lanes/t1_3d/control3d.py --seeds 11 --tag target        # reuses the cached floor world models
+python lanes/t1_3d/control3d.py --seeds 12 --tag target
+python lanes/t1_3d/analyze_control3d.py lanes/t1_3d/runs/20261205-133343 lanes/t1_3d/runs/20261205-133346 --tag target
 ```
 
 Laptop CPU (12-core Windows, torch 2.15 CPU): ~20 min per seed with two seeds in parallel (world models ~6.5 min
 per arm). Model weights are cached in `runs/_cache/` (git-ignored).
 
-## Target / stretch
+## Target — zero-shot control: H2 PASSES on 2 of 3 arms (confirmatory); SO-101 is a negative result
 
-Not run yet. They need their own PREREG entry before confirmatory seeds.
+Setup (pre-registered in `PREREG.md`, target-rung entry, commit `64a3547` at 13:33 AEDT, before these runs): each
+target arm plans with random-shooting MPC in its own world model, scoring moves with value + clearance heads that
+were trained **only on the other two arms' play data** (GPA ring frame) and reached through one Procrustes key
+fitted on 512 calibration anchors. The target never sees a task label. 200 episodes per arm per seed; 57–62% of
+episodes (by arm) have the hazard on the straight line. Code: `control3d.py` (runs), `analyze_control3d.py` (verdict + chart).
+Sources: `runs/20261205-133343/csv/control3d_seed11.csv`, `runs/20261205-133346/csv/control3d_seed12.csv`.
+
+Success rate, seeds 11 + 12 pooled (400 episodes per arm):
+
+| Target arm | Key (zero-shot) | Straight line | Random rotation | Shuffled | Own labels (reference) | H2 holds |
+|---|---|---|---|---|---|---|
+| UR5e  | **62.0%** | 49.8% | 0.5% | 1.8% | 64.8% | yes |
+| Panda | **69.2%** | 54.2% | 1.2% | 0.0% | 61.5% | yes |
+| SO101 | 45.8% | **50.0%** | 0.2% | 0.2% | 67.5% | **no** |
+
+Per seed the pattern is the same (UR5e key 60.5 / 63.5%, Panda 63.5 / 75.0%, SO-101 45.0 / 46.5% vs straight line
+49.5 / 50.5%). Paired bootstrap 95% CIs of key − straight line (`analysis/target_h2.csv`): UR5e +12.2 pts
+[+7.5, +17.0], Panda +15.0 [+9.2, +21.0], SO-101 −4.2 [−9.0, +0.8].
+
+**Hard episodes only** (hazard on the straight line): key 43.7 / 57.5 / 28.5% vs straight line 19.7 / 28.1 / 25.7%
+vs own labels 45.0 / 44.3 / 57.8% (UR5e / Panda / SO-101). Chart: `figures/target_control3d.png` (bars = all
+episodes with 95% Wilson intervals; diamonds = hard episodes).
+
+Honest reading:
+- On UR5e and Panda, heads borrowed from other arms through one rotation steer about as well as heads trained on the
+  arm's own labelled data (UR5e −2.8 pts, Panda +7.7 pts), with zero labels on the target.
+- **SO-101 fails H2**: borrowed heads are 4 points *below* the straight-line baseline and 22 points below its own
+  heads. Its failures are timeouts on easy episodes (24% vs 16% with own heads) and hazard hits on hard ones
+  (49% vs 27%) (`analysis/target_control_summary.csv`). We have not tested why. Candidate causes, not separated
+  by this data: SO-101 is the most different arm (5 DoF, scaled ×2, 3-D RBF sensor, the weak sensor in 2-D), and
+  the pairs into SO-101 had the lowest key R² in the floor (0.950–0.967). Flagging cases like this before acting
+  is what the stretch rung's read-back gate is for.
+- Every controller hits the hazard often (hard episodes: key 36–56%, own heads 27–55%, straight line 67–80%). The
+  MPC itself is simple (horizon 3, 256 random candidates); the claim is about transfer relative to own labels and
+  baselines, not about a good obstacle-avoiding controller.
+- Control pilot (seed 10, exploratory, run `20261205-132259`, `figures/pilot_control3d.png`): key 65 / 58 / 56% vs
+  straight line 55 / 53 / 48%; SO-101 looked better in the pilot than in the confirmatory seeds.
+
+## Stretch
+
+Not run yet. Needs its own PREREG entry before confirmatory seeds.
