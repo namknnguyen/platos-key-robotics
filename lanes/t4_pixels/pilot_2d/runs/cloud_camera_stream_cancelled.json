@@ -1,0 +1,43 @@
+{
+  "scenario_run_id": "f1fbbc211eed44ed805dc53c5722f456",
+  "scenario": "t4_camera_check",
+  "sdk_version": "0.5.748",
+  "source_bundle_id": "src-f34ce7d670e4ceef65bca4dadca3e3d3820d91da0ca3eddb32a5068d18b85da7",
+  "service_image_digests": {
+    "sim": "api.preview.antioch.com/antioch-images-builds@sha256:eede90baa29bd065fea0f84e667e344338a79e1c8932461b753e8e727d0752b0"
+  },
+  "phase": "completed",
+  "outcome": "cancelled",
+  "results": {
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "CUDA available for later training"
+      }
+    ]
+  },
+  "error": "scenario run cancelled by user",
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 39743,
+      "sha256": "63f54ab5d9d1330fc5ea97d5b9f82151b2f38cc99a370ea665c8d577372ef9ee",
+      "content_md5": "a3u9RUq+8xnOtdqKXTJkOQ==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "f1fbbc211eed44ed805dc53c5722f456.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4703,
+      "sha256": "f2edb7a647c990d73cb0535211a0324446ec76c623247aa4b5692363553e8d03",
+      "content_md5": "+8Z+AQ9uC5gzue+VlNK4Dw==",
+      "description": null
+    }
+  },
+  "queued_at": 1796437836087540,
+  "started_at": 1796437852756595,
+  "completed_at": 1796438075540374,
+  "interpretation": "Cancelled by this agent after streaming startup stopped making visible progress. No camera artifacts; CUDA check passed. Preserved as an unsuccessful infrastructure attempt."
+}

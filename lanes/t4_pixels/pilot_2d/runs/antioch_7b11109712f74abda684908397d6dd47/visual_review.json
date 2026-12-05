@@ -1,0 +1,14 @@
+{
+  "scenario_run_id": "7b11109712f74abda684908397d6dd47",
+  "reviewer": "Codex",
+  "review_date_aedt": "2026-12-05",
+  "accepted_for_camera_checkpoint": true,
+  "trained_transfer_result": false,
+  "observations": [
+    "All nine views inspected in the labelled contact sheet.",
+    "Green goal, red hazard and blue kinematic arm are visible in each view.",
+    "The prior-pose marker and arm ghosts seen in the previous capture are no longer apparent.",
+    "The nine saved rows contain zero marker outlier pixels under the added pilot check."
+  ],
+  "limits": "Three synthetic shared states with seed 40 only. This is a camera plumbing check, not a training dataset, learned perception validation, physics articulation test or transfer result."
+}

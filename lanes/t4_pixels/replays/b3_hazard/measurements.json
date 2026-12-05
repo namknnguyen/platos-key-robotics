@@ -1,0 +1,13 @@
+{
+  "source_run": "6373f8a9bfc14510a333d0f94f63b9ba",
+  "predictions_sha256": "0a0018f106fb88b661b5ae065e1e4810d4ac09fa3b25f28f29e81fcca15362f3",
+  "robot": "B3",
+  "episode": 0,
+  "synthetic": true,
+  "source_frames": 17,
+  "missed_frames": 12,
+  "crossing_step": 5,
+  "source_truth_max_abs_error": 0.0,
+  "crossing_true_clearance": -0.015611300244927406,
+  "crossing_borrowed_clearance": 0.06194967031478882
+}

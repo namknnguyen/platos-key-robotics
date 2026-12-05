@@ -1,0 +1,60 @@
+{
+  "scenario_run_id": "b5524f4679f94e538fc188d70f689f51",
+  "outcome": "passed",
+  "results": {
+    "robot": "B3",
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "Reconstructed clearance and goal labels match saved episode"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "Hazard crossing while estimate is positive"
+      }
+    ],
+    "episode": 0,
+    "synthetic": true,
+    "source_run": "6373f8a9bfc14510a333d0f94f63b9ba",
+    "crossing_step": 5,
+    "missed_frames": 12,
+    "source_frames": 17,
+    "predictions_sha256": "0a0018f106fb88b661b5ae065e1e4810d4ac09fa3b25f28f29e81fcca15362f3",
+    "crossing_true_clearance": -0.015611300244927406,
+    "source_truth_max_abs_error": 0,
+    "crossing_borrowed_clearance": 0.06194967031478882
+  },
+  "phase": "completed",
+  "artifacts": {
+    "output": {
+      "sha256": "4822785be0607f22e9783d496ccb650467f6e1a3416cb76ef13625096342405c",
+      "size_bytes": 22595
+    },
+    "steps.csv": {
+      "sha256": "f54b168430718bf19df15e93f46eb1ab6c7c143e98e780f4b82f631c6cdb0e34",
+      "size_bytes": 2027
+    },
+    "telemetry": {
+      "sha256": "fb8c51fc3f9951d59405501f46ec3cf8e7a0ab2d6a9fbd780db0d6e0798925bc",
+      "size_bytes": 4704
+    },
+    "crossing.png": {
+      "sha256": "393ba509f49ab23197f3c483ba8d48bc2c495142e7e600517cf754d32608663f",
+      "size_bytes": 41693
+    },
+    "b3-replay.usda": {
+      "sha256": "79c3d82fc4407dbf807d60f281e191b953bccb42084d91b3f631cf486def73df",
+      "size_bytes": 8431
+    },
+    "measurements.json": {
+      "sha256": "7a0b9bdbbf389817551e196a84188bd4587fb98d22ea4db5c9bf36f70dc0952b",
+      "size_bytes": 411
+    },
+    "hazard-crossing.gif": {
+      "sha256": "cdba17f114a8c980baa9f37b9ecfd90fee40035d0691b9137a93399fdd7cbe0e",
+      "size_bytes": 424075
+    }
+  }
+}

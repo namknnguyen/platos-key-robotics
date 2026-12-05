@@ -1,0 +1,30 @@
+{
+ "env": {
+  "run": "20261205-134019",
+  "timezone": "AEDT +1100",
+  "python": "3.12.15",
+  "host": "Arwahs-MacDaYo.local",
+  "git_commit": "891396e"
+ },
+ "config": {
+  "lane": "t4_pixels",
+  "phase": "pilot_camera_plumbing",
+  "seed": 40,
+  "seeds": [
+   40
+  ],
+  "synthetic": true,
+  "training": false,
+  "compute": "laptop",
+  "backend": "numpy",
+  "machine": "Arwahs-MacDaYo.local",
+  "python": "3.12.15 (main, Oct 14 2026, 00:55:37) [Clang 23.1.3 ]",
+  "numpy": "2.2.6",
+  "torch": "not imported for local camera check",
+  "marker_centroid_tolerance_px": 2.0,
+  "ik_tolerance": 0.002,
+  "marker_outlier_contrast": 8,
+  "marker_outlier_edge_margin_px": 1.5,
+  "purpose": "Verify image/geometry correspondence, not learned transfer"
+ }
+}

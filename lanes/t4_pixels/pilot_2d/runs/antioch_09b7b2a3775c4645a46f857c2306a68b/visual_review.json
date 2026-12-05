@@ -1,0 +1,52 @@
+{
+  "post_hoc_pilot_review": true,
+  "reason": "Visible previous-pose ghosting prompted a sensitive outlier-pixel check. Original centroid checks alone were insufficient.",
+  "accepted_for_dataset": false,
+  "rows": [
+    {
+      "robot": "A2",
+      "state_index": 0,
+      "marker_outlier_pixels": 0
+    },
+    {
+      "robot": "A2",
+      "state_index": 1,
+      "marker_outlier_pixels": 0
+    },
+    {
+      "robot": "A2",
+      "state_index": 2,
+      "marker_outlier_pixels": 2
+    },
+    {
+      "robot": "B3",
+      "state_index": 0,
+      "marker_outlier_pixels": 0
+    },
+    {
+      "robot": "B3",
+      "state_index": 1,
+      "marker_outlier_pixels": 0
+    },
+    {
+      "robot": "B3",
+      "state_index": 2,
+      "marker_outlier_pixels": 1
+    },
+    {
+      "robot": "C4",
+      "state_index": 0,
+      "marker_outlier_pixels": 0
+    },
+    {
+      "robot": "C4",
+      "state_index": 1,
+      "marker_outlier_pixels": 0
+    },
+    {
+      "robot": "C4",
+      "state_index": 2,
+      "marker_outlier_pixels": 2
+    }
+  ]
+}

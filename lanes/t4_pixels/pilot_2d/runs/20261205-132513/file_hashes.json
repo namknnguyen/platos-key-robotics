@@ -1,0 +1,10 @@
+{
+ "C4_observations.npz": "f92125ed9538876be6ed6a381c4aec91d735082c82adb49565daf21a86cf3f5b",
+ "config.json": "3f1d3b2aa4bcc9a4df1dda49f843ecaf3030db3345f49193fd2eee82c067a101",
+ "measurements.json": "bdcf2e776ac673c426e0a2e553e9b2ed14dfdd32f47b637cd4af30180a39b6b5",
+ "camera_strip.png": "3632ade2a70e043c9abe8f4393c4084bf1d534c156cedd58ad53d73c60ef280c",
+ "events.csv": "910c8f192b0a4372bafb815c079e20e47fcb7edf75b7438af2ef57f423e99946",
+ "A2_observations.npz": "6f64ee8bf96b3bc53f12755a84066f0d16db85f43ecc7ba07efca6648a3b894c",
+ "B3_observations.npz": "e01186cf902529e852cdf28d570b463064bcd29170f2340938d75ecb5a6ed968",
+ "camera_rows.csv": "5fa219168bd6a1d60f109f86a41ecfcbd8567284fb21b00c9bc67adfd5f70cd6"
+}

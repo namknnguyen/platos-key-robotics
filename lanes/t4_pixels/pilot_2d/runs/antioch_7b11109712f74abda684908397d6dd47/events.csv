@@ -1,0 +1,8 @@
+run,time,stage,key,value
+20261205-024931,2026-12-05T02:49:31,camera,started,isaac
+20261205-024931,2026-12-05T02:49:37,checks,all_ik_valid,True
+20261205-024931,2026-12-05T02:49:37,checks,all_goal_visible,True
+20261205-024931,2026-12-05T02:49:37,checks,all_hazard_visible,True
+20261205-024931,2026-12-05T02:49:37,checks,all_centroids_match,True
+20261205-024931,2026-12-05T02:49:37,checks,all_markers_localized,True
+20261205-024931,2026-12-05T02:49:37,checks,all_frames_fresh,True

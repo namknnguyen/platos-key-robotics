@@ -1,0 +1,8 @@
+{
+  "checked_date_aedt": "2026-12-05",
+  "sessions": [
+    {"session_id": "ses-77D014PSK8QHCME4WT0FW30VEK", "state": "stopped", "released": true},
+    {"session_id": "ses-0SSKWB5X98Z0XSB42NTC4C2QN6", "state": "stopped", "released": true}
+  ],
+  "evidence_retrieved_before_release": true
+}
