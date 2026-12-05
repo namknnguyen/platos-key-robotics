@@ -1,15 +1,36 @@
-# RESULTS — lane t2_rl
+# T2 RL results
 
-Every claim below links to the saved file (CSV / JSON / log) that produced it, and names the run id.
-Mark each claim **confirmatory** (pre-registered, fresh seeds) or **exploratory**.
+**Confirmatory, simulated D5 arm.** With the same 131,072 training steps, keyed shaping produced more safe reaches than scratch on all three fresh seeds. This met the preregistered two-of-three criterion. Across the final evaluations, the absolute gain was 12 safe reaches in 384 trials (+3.125 percentage points). The keyed policies also hit the plate 70 more times. The comparison finished after the 15:45 AEDT results freeze. [Preregistration](PREREG.md)
 
-| # | Claim | Number(s) | Run id | File | Confirmatory? |
-|---|---|---|---|---|---|
-| 1 | | | | | |
+## Final held-out evaluation
 
-## Figure
-`figures/…png` — what it shows, which file it was drawn from, the script that drew it.
+Each cell gives **safe reaches / plate contacts** out of 128 episodes. An episode can end in either outcome or time out. The remaining episodes timed out.
 
-## Negative / null results and caveats
+| Seed and run | Scratch | Keyed | Random key | Target-labelled head |
+|---|---:|---:|---:|---:|
+| [21 · 20261205-154809](runs/20261205-154809/csv/) | 2 / 18 | 4 / 27 | 2 / 17 | 8 / 22 |
+| [22 · 20261205-154741](runs/20261205-154741/csv/) | 0 / 3 | 4 / 28 | 1 / 14 | 1 / 12 |
+| [23 · 20261205-154808](runs/20261205-154808/csv/) | 0 / 3 | 6 / 39 | 0 / 25 | 7 / 24 |
+| **Total out of 384** | **2 / 24** | **14 / 94** | **3 / 56** | **16 / 58** |
 
-## Code written before 5 Dec (if any) — disclose here
+The fixed-budget safe-success rates were 0.52% for scratch, 3.65% for keyed shaping, 0.78% for random-key shaping and 4.17% for the target-labelled head. The keyed policies hit the plate in 24.48% of trials, compared with 6.25% for scratch. Each linked directory contains `episodes_<variant>.csv` and `curve_<variant>.csv`. Use the rows at `env_steps == 131072` for the table. [Training and evaluation code](ppo.py)
+
+All three A2-to-D5 keys passed the 0.10 read-back gate. Worst median position errors were 0.0269, 0.0295 and 0.0308 for seeds 21, 22 and 23. These checks use known calibration poses. The PPO policy gets a noisy observation and the shaped reward during practice. [Seed 21 gate](runs/20261205-145011/csv/gate.csv) · [Seed 22 gate](runs/20261205-145004/csv/gate.csv) · [Seed 23 gate](runs/20261205-145012/csv/gate.csv) · [Fit and read-back code](prepare.py)
+
+## Learning curves
+
+![Held-out success and plate-contact rates across the four variants, shown separately for each D5 seed](figures/D5_learning_curves.png)
+
+The top row shows safe success and the bottom row shows contact. Each point evaluates the same 128 seed-specific tasks. The verifier recomputes both rates from episode records before drawing the figure. [Analysis code](analyze.py)
+
+From the repository root, reproduce the comparisons with `python lanes/t2_rl/run.py --seed 21` and repeat for 22 and 23. Rebuild the figure from the saved evaluations with:
+
+```sh
+python lanes/t2_rl/analyze.py lanes/t2_rl/runs/20261205-154809 lanes/t2_rl/runs/20261205-154741 lanes/t2_rl/runs/20261205-154808
+```
+
+## Scope
+
+The experiment measured early performance on one kinematic arm with contact evaluated at the end effector. Source knowledge came from a simulator-labelled safe-path cost head. Success stayed low. Every variant stayed below 80% safe success at every checkpoint, so time to 80% and compute savings are unmeasured. The three seeds are the independent training replicates. The pooled episode counts describe their outcomes.
+
+The PPO runner, transfer preparation and analysis were written for T2 on 5 December 2026. They reuse the repository's ArmWorld, world-model training, key, head and run-logging code. The two seed-20 scratch runs were exploratory and selected the learning rate.
