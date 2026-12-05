@@ -1,0 +1,3 @@
+run,seed,target,budget,method,transitions,target_labels,key_readback,key_gate,value_r2,success,hazard_hit
+20261205-133932,31,F6,250,keyed,10000,0,0.06812355444533005,True,0.9454574584960938,0.525,0.23
+20261205-133932,31,F6,250,own_labels,10000,10250,0.06812355444533005,True,0.9799694418907166,0.86,0.07

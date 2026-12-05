@@ -1,0 +1,47 @@
+{
+ "env": {
+  "run": "20261205-132740",
+  "timezone": "AEDT +1100",
+  "python": "3.12.14",
+  "host": "3c807451562a",
+  "git_commit": "228cc81"
+ },
+ "config": {
+  "lane": "t3_budget",
+  "mode": "pilot",
+  "donors": [
+   "A2",
+   "B3"
+  ],
+  "targets": [
+   "D5",
+   "F6"
+  ],
+  "seeds": [
+   30
+  ],
+  "budgets": [
+   25,
+   50
+  ],
+  "donor_budget": 50,
+  "wm_steps": 40,
+  "head_steps": 40,
+  "episodes": 8,
+  "candidates": 32,
+  "recipe": {
+   "split": true,
+   "zw": 8,
+   "balanced": true,
+   "calib_white": true,
+   "streams": 2
+  },
+  "torch": "2.6.0+cpu",
+  "compute": "local CPU",
+  "threads": 1,
+  "horizon": 3,
+  "max_steps": 80,
+  "penalty": 10,
+  "margin": 0.08
+ }
+}
