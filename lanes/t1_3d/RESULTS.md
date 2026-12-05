@@ -184,6 +184,42 @@ The episode is **chosen**: the one with the clearest detour among the 39 of 200 
 key succeeds and the straight line fails. The video states this and the overall rates (seed 11: key 64% vs straight
 line 52%). Stick-figure rendering of the kinematic chain; no dynamics or contact.
 
+## Pitch videos (illustration, not evidence; all Panda, seed 11, confirmatory setup re-run exactly)
+
+Each script re-runs the target-rung setup of `control3d.py` with identical seeds and settings and checks every
+episode against the confirmatory CSV (`runs/20261205-133343`) before rendering: 0 of 200 episodes differ in every
+condition it re-runs.
+
+- **"A new robot arrives"** — `figures/arrive_Panda_seed11_ep78.mp4` (+ `_f40.png`, `_f128.png`), `arrive3d.py`.
+  Episode 78 three ways in 3-D (orbiting camera, floor shadows): straight line touches the hazard, the borrowed heads
+  through a **random rotation** wander and run out of time, the same heads through **the key** go around and reach
+  the goal. Rollouts and replay check: `runs/20261205-153427` (key, random rotation and straight line: 0 differing);
+  the final render reuses that run's joint angles (`runs/20261205-154127`, `--render_only`). The episode is
+  **chosen** (clearest detour among the 39 where the hazard is in the way, the key succeeds and both others fail);
+  each panel prints its overall seed-11 rate: straight 52%, random rotation 0%, key 64% (127 / 200).
+- **"No cherry-picking"** — `figures/grid_Panda_seed11_random12.mp4` (+ `_final.png`), `gridvid3d.py`,
+  `runs/20261205-155258`. 12 hard episodes drawn with `default_rng(0)` from the 114 hard episodes of seed 11
+  **before any rollout** (episodes 2, 5, 10, 28, 43, 47, 80, 101, 121, 147, 155, 177). Key reaches the goal in
+  7 / 12, straight line in 4 / 12. *Exploratory, post hoc split of seed 11 by the hard flag:* hard episodes key 48%
+  (55 / 114) vs straight 28% (32 / 114); easy episodes 84% (72 / 86) for both. The key's whole gain is on hard
+  episodes.
+- **"What the new robot feels" (cost landscape)** — `figures/landscape_Panda_seed11_ep78.mp4` (+ `_final.png`),
+  `fieldvid3d.py`, `runs/20261205-155654`. On a slice through episode 78 (start-goal line and the point where the
+  key's path passes the hazard; hazard centre 0.9 cm off the slice), the Panda's hand is put at 3,072 grid points
+  (IK 100%), its own observation is encoded and scored the way the planner scores it (value + safety penalty below
+  4 cm clearance, penalty rescaled and capped for display). Agreement with the real landscape from geometry
+  (Pearson r of displayed heights): **key 0.77, random rotation −0.30**. One slice of one episode.
+  *Caveat found while making it:* drawing the wall only where the clearance head says "inside the ball" (clearance
+  < 0) gives no wall at all through the key (r = 0.45, `runs/20261205-154823`, earlier variant of the script): the
+  borrowed clearance head never predicts negative clearance on this slice. It does flag "within 4 cm" in roughly the
+  right place, which is what the planner uses.
+- **Not recommended: raw latent maps** — `mapvid3d.py`, `runs/20261205-153038`, stills
+  `figures/keymap_UR5e_SO101_to_Panda_seed11_{before,after}.png` (the mp4 is kept local). Plotting the 12-number
+  world latents of UR5e / SO-101 / Panda on 1,000 held-out poses: the key roughly halves the full-latent mismatch
+  (UR5e 1.38 → 0.61, SO-101 1.50 → 0.66; random rotation 1.35, 1.47; 0 = identical). So the key aligns the
+  world-relevant directions (read-back R² 0.95–0.97, floor) but not every latent direction, and the clouds look like
+  one blob in 3-D. Honest, but not a useful picture.
+
 ## Stretch (reduced) — the read-back gate does NOT predict SO-101's failure (EXPLORATORY, post hoc)
 
 The pre-registered 5-arm stretch (`stretch3d.py`, PREREG stretch entry) has not run. This reduced check (`gate3d.py`,

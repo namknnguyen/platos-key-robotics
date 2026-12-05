@@ -1,0 +1,38 @@
+{
+ "env": {
+  "run": "20261205-154127",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.12.16",
+  "host": "DESKTOP-TSOCRTQ",
+  "git_commit": "38fa672"
+ },
+ "config": {
+  "seed": 11,
+  "target": "Panda",
+  "arms": [
+   "UR5e",
+   "Panda",
+   "SO101"
+  ],
+  "episodes": 200,
+  "n_fit": 512,
+  "steps": 3000,
+  "threads": 6,
+  "episode": -1,
+  "render_only": "lanes\\t1_3d\\runs\\20261205-153427\\csv\\trajectory3_Panda_seed11_ep78.csv",
+  "fps": 12,
+  "lane": "t1_3d",
+  "purpose": "new-robot demo video (replay of confirmatory episodes, 3 conditions)",
+  "mpc": {
+   "n_cand": 256,
+   "H": 3,
+   "lam": 10.0,
+   "margin": 0.04,
+   "T": 80
+  },
+  "calib_fit_seed": 333,
+  "task_seed_base": 555,
+  "machine": "Windows-11-10.0.26300-SP0",
+  "torch": "2.15.0+cpu"
+ }
+}
