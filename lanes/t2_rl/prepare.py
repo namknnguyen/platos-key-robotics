@@ -1,5 +1,6 @@
 """Prepare a single-source transfer using the repo's v2 recipe and held-out gate."""
 import argparse
+import json
 import platform
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ from filelock import FileLock
 
 LANE = Path(__file__).resolve().parent
 sys.path.insert(0, str(LANE.parents[1]))
-from robokey.env import calibration_set
+from robokey.env import calibration_set, make_robot
 from robokey.key import fit_key
 from robokey.pipeline import anchors, build_robot, flat_states, head_np, train_head
 from robokey.runlog import log_event, new_run, save_table
@@ -50,12 +51,30 @@ def fit(name, seed, run):
     return built, head
 
 
+def library_for(seed, run):
+    # Each target on this seed uses exactly the same A2 model and labelled head.
+    cache = LANE / ".cache"
+    model_file = cache / "world" / f"A2_s{seed}_z32_iso1.0_n1000_st3000_split1_zw8_bal1_cw1_st2.pt"
+    if model_file.is_file():
+        for bundle_path in sorted(cache.glob("*.pt")):
+            config_path = LANE / "runs" / bundle_path.stem / "config.json"
+            cfg = json.loads(config_path.read_text())["config"]
+            if (cfg["stage"] == "prepare" and cfg["seed"] == seed and cfg["target"] == "D5"
+                    and cfg["source"] == "A2" and cfg["recipe"] == RECIPE
+                    and cfg["head_steps"] == 1500):
+                model = torch.load(model_file, weights_only=False)["model"]
+                bundle = torch.load(bundle_path, weights_only=False)
+                log_event(run, "A2", "reused_source_from", bundle_path.stem)
+                return dict(robot=make_robot("A2"), model=model), bundle["transferred"]
+    return fit("A2", seed, run)
+
+
 def prepare(seed, target):
     source = "A2"
     run = start("prepare", seed, target, source=source, recipe=RECIPE,
                 head_steps=1500, fit_seed=333, test_seed=444, gate_threshold=0.10)
     print(f"Preparing {source} -> {target} in {run}", flush=True)
-    library, transferred = fit(source, seed, run)
+    library, transferred = library_for(seed, run)
     recipient, own = fit(target, seed, run)
     cal = calibration_set(1024, 333)
     heldout = calibration_set(1000, 444)
