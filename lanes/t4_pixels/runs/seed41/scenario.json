@@ -1,0 +1,80 @@
+{
+  "params": {
+    "seed": 41
+  },
+  "scenario_run_id": "53c25e0ee33545bfa09a4cbfd9a158f8",
+  "sdk_version": "0.5.748",
+  "source_bundle_id": "src-f3b707884c0ecf6da882a93b6940a58eb04ef20e288bb9a6b6aa638308dbce4b",
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "seed": 41,
+    "n_fit": 512,
+    "pairs": 6,
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "complete numerical comparisons"
+      }
+    ],
+    "useful": 1,
+    "n_check": 1000,
+    "pair_wins": 6,
+    "synthetic": true,
+    "agreements": 2,
+    "gate_passes": 0
+  },
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 1215,
+      "sha256": "6b807feeb91cc861498231ff82c70bc352b8b126550ace2b0eb59505502e652d",
+      "content_md5": "egMHt9Id7fsuwaGkJqgcKg==",
+      "description": null
+    },
+    "A2_s41.pt": {
+      "filename": "A2_s41.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2060709,
+      "sha256": "7f069df31e6a4f58bdc833a53e0d3c1f1154979e9524ed0767939f641e006764",
+      "content_md5": "TmY6onZ/L2ls6KkxWnZnwA==",
+      "description": "Synthetic confirmatory seed 41 A2 weights"
+    },
+    "B3_s41.pt": {
+      "filename": "B3_s41.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2063269,
+      "sha256": "b4998dda08b725ce4da59f7cd0b456e316c48485be9f84ebc0d3736867d92b81",
+      "content_md5": "RrnyTEVu48NYoOZlGI0anw==",
+      "description": "Synthetic confirmatory seed 41 B3 weights"
+    },
+    "C4_s41.pt": {
+      "filename": "C4_s41.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2065829,
+      "sha256": "ea09b62e1a13c7831fa59d6cab68d09717b63aaebb5718e0961ada77f15e69f8",
+      "content_md5": "sfn+p0OeaA8y1HJDe8Nc1g==",
+      "description": "Synthetic confirmatory seed 41 C4 weights"
+    },
+    "telemetry": {
+      "filename": "53c25e0ee33545bfa09a4cbfd9a158f8.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4709,
+      "sha256": "eb66cee9c3e9af95772153b3c98df0f3410914e86c0f9d67183d88f7b39dbd2f",
+      "content_md5": "3CM7PnWb5bNyiLGfag6btQ==",
+      "description": null
+    },
+    "transfer_evidence.zip": {
+      "filename": "transfer_evidence.zip",
+      "content_type": "application/zip",
+      "size_bytes": 953100,
+      "sha256": "c5ace896bfce9e7bab314c2fb35685f0fad9683217b008c941375b859145d60d",
+      "content_md5": "XxLBB7spvkhA0v+qhd8XGQ==",
+      "description": "Synthetic confirmatory seed 41, all targets and controls"
+    }
+  },
+  "started_at": 1796442472367170,
+  "completed_at": 1796442983507618
+}

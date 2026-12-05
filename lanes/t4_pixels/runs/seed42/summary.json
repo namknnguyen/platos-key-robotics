@@ -1,0 +1,11 @@
+{
+ "seed": 42,
+ "synthetic": true,
+ "pair_wins": 6,
+ "pairs": 6,
+ "n_fit": 512,
+ "n_check": 1000,
+ "gate_passes": 0,
+ "useful": 1,
+ "agreements": 2
+}
