@@ -37,7 +37,11 @@ def start(stage, seed, target, **settings):
 
 def fit(name, seed, run):
     start_time = perf_counter()
-    built = build_robot(name, seed, cache_dir=LANE / ".cache" / "world", **RECIPE)
+    def record(progress):
+        log_event(run, name, "world_model_step", progress["step"])
+        print(f"{name} step {progress['step']} after {perf_counter() - start_time:.0f}s", flush=True)
+
+    built = build_robot(name, seed, cache_dir=LANE / ".cache" / "world", log=record, **RECIPE)
     states = flat_states(built["data"])
     model = built["model"]
     z = model.encode_np(states["obs"])[:, :model.zw]
