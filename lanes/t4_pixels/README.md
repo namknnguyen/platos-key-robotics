@@ -13,4 +13,12 @@ uv run antioch scenario collect t4_confirm
 uv run antioch scenario run t4_confirm --set seed=41,42 --no-stream --timeout 30m
 ```
 
-For each run save its JSON record and download the named `transfer_evidence.zip` artifact. The archive includes the registered text, raw NumPy predictions, seed-level config, scores, training summaries and per-episode CSVs. The three model checkpoint artifacts are separate. Use `python verify.py RECORD_JSON ARCHIVE_ZIP OUTPUT_DIR --core PATH_TO_ROBOKEY` in an environment with NumPy. This recomputes the scores and checks the code, archive and checkpoint fingerprints against the run record. The package uses pre-existing repository code for the world-model structure, kinematics, calibration, play, Procrustes keys, probes, task heads and logging. The pixel model and camera were developed in the synthetic seed-40 pilot.
+For each run save its JSON record and download the named `transfer_evidence.zip` artifact. The archive includes the registered text, raw NumPy predictions, seed-level config, scores, training summaries and per-episode CSVs. Download the three model checkpoint artifacts into the same directory. In an environment with NumPy, run the verifier for each seed with its record and files.
+
+```sh
+python verify.py RECORD_JSON ARCHIVE_ZIP runs/seed41 --core PATH_TO_ROBOKEY --weights CHECKPOINT_DIR
+```
+
+Use `runs/seed42` for the second seed. The verifier checks the downloaded files against the run record and recomputes the reported scores. With both verified runs in place, `python report.py` regenerates the tables and `python figure.py` regenerates the PNG (requires Matplotlib).
+
+The package uses pre-existing repository code for the world-model structure, kinematics, calibration, play, Procrustes keys, probes, task heads and logging. The pixel model and camera were developed in the synthetic seed-40 pilot.

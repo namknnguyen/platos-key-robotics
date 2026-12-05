@@ -1,0 +1,4 @@
+run,target,members,fallback,deploy,transfer_useful,agree
+20261205-034755,A2,B3+C4,True,False,False,True
+20261205-034755,B3,A2+C4,True,False,False,True
+20261205-034755,C4,A2+B3,True,False,True,False

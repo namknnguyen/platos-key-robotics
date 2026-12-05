@@ -1,0 +1,120 @@
+{
+ "env": {
+  "run": "20261205-034755",
+  "timezone": "UTC +0000",
+  "python": "3.12.3",
+  "host": "97d5b738146e",
+  "git_commit": ""
+ },
+ "config": {
+  "lane": "t4_pixels",
+  "phase": "confirmatory",
+  "synthetic": true,
+  "seeds": [
+   41
+  ],
+  "compute": "antioch",
+  "machine": "97d5b738146e",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "source_sha256": {
+   "env.py": "4b4a9a076c9edef235c37b0e2980bf53cf1e1dcac531214554b3f16f102d983a",
+   "pipeline.py": "72480f57330def7aa6e099a6aa7e5ff57da788abd0208dc575ab5599f9102df8",
+   "key.py": "fb0c1041d90906797b3d653eacdbfefa3faa493b999024e29d7c7572cc64418b",
+   "wm.py": "4811ce0d285ee3fad7e74ac36ca813fc607bab5fdf42c8122cd0f5dc8a08079f",
+   "keyring.py": "47a1516c5365de06606a674692c23ce575461e4c4a85884cafcbcb74279bf1c1",
+   "runlog.py": "ea627ec4c4493211861ec7f23f83acc652baa10c41ac16192e1def56d2279ed5",
+   "camera.py": "b8821db7bd1fffb2f2e94f30d4401201d6712ae924b0920e09897c35c159353f",
+   "pixel_wm.py": "cbff1710b55050e144d9f62054b25198fa48bd514225a739468f8b772f109377",
+   "training.py": "ef7c7ad9921132641ab6a30e6161cbe7b96e4badbed78c750f0a9334f697451b",
+   "confirm.py": "db9347fc98cb79cc320f35554d334bf06902c31be8af358cc9453e33a7455574",
+   "PREREG.md": "7ded3995904c2c9576a196847ea8db9ac60501426f099fdbec42cbf434d4e9ce"
+  },
+  "training_recipe": {
+   "lane": "t4_pixels",
+   "phase": "confirmatory",
+   "synthetic": true,
+   "compute": "antioch",
+   "backend": "numpy",
+   "steps": 500,
+   "batch_size": 64,
+   "rollout": 3,
+   "learning_rate": 0.001,
+   "train_episodes": 192,
+   "test_episodes": 32,
+   "episode_steps": 16,
+   "calibration_pool": 2048,
+   "calibration_count": 384,
+   "calibration_seed": 777,
+   "play_batch": 16,
+   "world_latent": 8,
+   "ee_latent": 2,
+   "total_latent": 32,
+   "hidden": 128,
+   "normalization": "training play; per-proprio feature, pooled per RGB channel",
+   "probe": "ridge alpha=1 on standardized six image features, one initial frame per episode"
+  },
+  "prereg_commit": "ff78beba98b5c2aa039d80453c51bce6d7ed7ef1",
+  "cameras": {
+   "A2": {
+    "name": "A2",
+    "center": [
+     0.0,
+     0.0
+    ],
+    "yaw": 0.0,
+    "width": 2.6,
+    "size": 32,
+    "projection": "orthographic",
+    "world_plane": "XY",
+    "pixel_order": "RGB",
+    "pixel_origin": "top_left",
+    "marker_order": "arm, hazard, goal; markers above arm"
+   },
+   "B3": {
+    "name": "B3",
+    "center": [
+     0.06,
+     -0.04
+    ],
+    "yaw": 0.55,
+    "width": 2.8,
+    "size": 32,
+    "projection": "orthographic",
+    "world_plane": "XY",
+    "pixel_order": "RGB",
+    "pixel_origin": "top_left",
+    "marker_order": "arm, hazard, goal; markers above arm"
+   },
+   "C4": {
+    "name": "C4",
+    "center": [
+     -0.04,
+     0.05
+    ],
+    "yaw": -0.65,
+    "width": 2.7,
+    "size": 32,
+    "projection": "orthographic",
+    "world_plane": "XY",
+    "pixel_order": "RGB",
+    "pixel_origin": "top_left",
+    "marker_order": "arm, hazard, goal; markers above arm"
+   }
+  },
+  "scenario_run_id": "53c25e0ee33545bfa09a4cbfd9a158f8",
+  "gate": 0.1,
+  "fit_seed": 333,
+  "fit_pool": 1024,
+  "fit_count": 512,
+  "check_seed": 444,
+  "check_count": 1000,
+  "readback_probe_steps": 2000,
+  "play_head_steps": 3000,
+  "episodes": 64,
+  "frames_per_episode": 17,
+  "membership_fallback": "use both candidates when neither qualifies, per core"
+ }
+}
