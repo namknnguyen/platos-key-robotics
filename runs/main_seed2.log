@@ -12,3 +12,5 @@ ring for B3: members ['A2', 'F6']  target read-back 0.072 deploy=True
 ring for C4: members ['A2', 'B3', 'D5', 'F6']  target read-back 0.243 deploy=False
 ring for D5: members ['A2', 'F6']  target read-back 0.036 deploy=True
 ring for E3: members ['A2', 'B3', 'D5', 'F6']  target read-back 0.214 deploy=False
+ring for F6: members ['A2', 'D5']  target read-back 0.052 deploy=True
+keyrings built 1742s

@@ -61,3 +61,4 @@ Recipe v2 = v1 + per-stream world encoders (`--streams 2`). Everything else (set
 gate threshold 0.10, analysis) is unchanged. v2 is tested on fresh seeds 3 and 4 with the same hypotheses
 H1–H4 and α = 0.01. v1 (seeds 1, 2) stays the pre-registered primary test of the v1 recipe and is reported
 in full. Because v2 was chosen after seeing pilot data, v2 results are labelled "post-hoc recipe, fresh seeds".
+v2 runs launched 12:10 AEDT at commit 954e680: `runs/20261205-121047` (seed 3), `runs/20261205-121050` (seed 4).
