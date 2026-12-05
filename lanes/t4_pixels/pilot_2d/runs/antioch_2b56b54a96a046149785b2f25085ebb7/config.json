@@ -1,0 +1,98 @@
+{
+ "env": {
+  "run": "20261205-030227",
+  "timezone": "UTC +0000",
+  "python": "3.12.3",
+  "host": "220682a97134",
+  "git_commit": ""
+ },
+ "config": {
+  "seed": 40,
+  "seeds": [
+   40
+  ],
+  "lane": "t4_pixels",
+  "phase": "development_pilot",
+  "synthetic": true,
+  "compute": "antioch",
+  "backend": "numpy",
+  "steps": 500,
+  "batch_size": 64,
+  "rollout": 3,
+  "learning_rate": 0.001,
+  "train_episodes": 192,
+  "test_episodes": 32,
+  "episode_steps": 16,
+  "calibration_pool": 2048,
+  "calibration_count": 384,
+  "calibration_seed": 777,
+  "play_batch": 16,
+  "world_latent": 8,
+  "ee_latent": 2,
+  "total_latent": 32,
+  "hidden": 128,
+  "normalization": "training play; per-proprio feature, pooled per RGB channel",
+  "probe": "ridge alpha=1 on standardized six image features, one initial frame per episode",
+  "machine": "220682a97134",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "numpy": "2.3.1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "scenario_run_id": "2b56b54a96a046149785b2f25085ebb7",
+  "cameras": {
+   "A2": {
+    "name": "A2",
+    "center": [
+     0.0,
+     0.0
+    ],
+    "yaw": 0.0,
+    "width": 2.6,
+    "size": 32,
+    "projection": "orthographic",
+    "world_plane": "XY",
+    "pixel_order": "RGB",
+    "pixel_origin": "top_left",
+    "marker_order": "arm, hazard, goal; markers above arm"
+   },
+   "B3": {
+    "name": "B3",
+    "center": [
+     0.06,
+     -0.04
+    ],
+    "yaw": 0.55,
+    "width": 2.8,
+    "size": 32,
+    "projection": "orthographic",
+    "world_plane": "XY",
+    "pixel_order": "RGB",
+    "pixel_origin": "top_left",
+    "marker_order": "arm, hazard, goal; markers above arm"
+   },
+   "C4": {
+    "name": "C4",
+    "center": [
+     -0.04,
+     0.05
+    ],
+    "yaw": -0.65,
+    "width": 2.7,
+    "size": 32,
+    "projection": "orthographic",
+    "world_plane": "XY",
+    "pixel_order": "RGB",
+    "pixel_origin": "top_left",
+    "marker_order": "arm, hazard, goal; markers above arm"
+   }
+  },
+  "source_hashes": {
+   "env.py": "4b4a9a076c9edef235c37b0e2980bf53cf1e1dcac531214554b3f16f102d983a",
+   "wm.py": "4811ce0d285ee3fad7e74ac36ca813fc607bab5fdf42c8122cd0f5dc8a08079f",
+   "camera.py": "b8821db7bd1fffb2f2e94f30d4401201d6712ae924b0920e09897c35c159353f",
+   "pixel_wm.py": "cbff1710b55050e144d9f62054b25198fa48bd514225a739468f8b772f109377",
+   "training_pilot.py": "66586a8be6bac0dd5c3746218fe688007bf109717be375f5797e33bd8713c328"
+  }
+ }
+}

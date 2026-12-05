@@ -1,0 +1,24 @@
+{
+ "env": {
+  "run": "20261205-153038",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.12.16",
+  "host": "DESKTOP-TSOCRTQ",
+  "git_commit": "38fa672"
+ },
+ "config": {
+  "recipient": "Panda",
+  "donors": [
+   "UR5e",
+   "SO101"
+  ],
+  "seed": 11,
+  "n_show": 350,
+  "n_lines": 45,
+  "fps": 20,
+  "lane": "t1_3d",
+  "purpose": "key visualisation video",
+  "calib_fit_seed": 333,
+  "calib_test_seed": 444
+ }
+}

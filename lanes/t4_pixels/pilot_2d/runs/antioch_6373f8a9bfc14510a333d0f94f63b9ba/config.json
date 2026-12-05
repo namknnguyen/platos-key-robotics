@@ -1,0 +1,51 @@
+{
+ "env": {
+  "run": "20261205-032058",
+  "timezone": "UTC +0000",
+  "python": "3.12.3",
+  "host": "6491e77eda9a",
+  "git_commit": ""
+ },
+ "config": {
+  "lane": "t4_pixels",
+  "phase": "synthetic_transfer_pilot",
+  "synthetic": true,
+  "seeds": [
+   40
+  ],
+  "compute": "antioch",
+  "machine": "6491e77eda9a",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "source_sha256": {
+   "env.py": "4b4a9a076c9edef235c37b0e2980bf53cf1e1dcac531214554b3f16f102d983a",
+   "pipeline.py": "72480f57330def7aa6e099a6aa7e5ff57da788abd0208dc575ab5599f9102df8",
+   "key.py": "fb0c1041d90906797b3d653eacdbfefa3faa493b999024e29d7c7572cc64418b",
+   "camera.py": "b8821db7bd1fffb2f2e94f30d4401201d6712ae924b0920e09897c35c159353f",
+   "pixel_wm.py": "cbff1710b55050e144d9f62054b25198fa48bd514225a739468f8b772f109377",
+   "training_pilot.py": "66586a8be6bac0dd5c3746218fe688007bf109717be375f5797e33bd8713c328",
+   "transfer_pilot.py": "e187b8745f61ecfaaa3d2093674f634aec1fc5fb579f7b8085b3da2e6d5620e5",
+   "TRANSFER_PROTOCOL.md": "571692387114354d46de19cd7b552dda18cb72385aff9cc6b1180ad89ac46f38"
+  },
+  "checkpoint_sha256": {
+   "A2": "b68ca9f6a43467fd13fc4ac641e8d280e1e0096ff9f1a1760e3a68556625f6ea",
+   "B3": "8f538e124f07b70e7a667255f359901f014b720595feb119e506925ce22da477",
+   "C4": "7a074a174ac208a11e52fc525c15e0ab7864a7c15cfd079faddedcb1d5e904b5"
+  },
+  "training_run": "2b56b54a96a046149785b2f25085ebb7",
+  "scenario_run_id": "6373f8a9bfc14510a333d0f94f63b9ba",
+  "gate": 0.1,
+  "fit_seed": 333,
+  "fit_pool": 1024,
+  "fit_count": 512,
+  "check_seed": 444,
+  "check_count": 1000,
+  "readback_probe_steps": 2000,
+  "play_head_steps": 3000,
+  "episodes": 64,
+  "frames_per_episode": 17,
+  "membership_fallback": "use both candidates when neither qualifies, per core"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "checks": {
+  "all_ik_valid": true,
+  "all_goal_visible": true,
+  "all_hazard_visible": true,
+  "all_centroids_match": true,
+  "all_markers_localized": true,
+  "all_frames_fresh": true
+ },
+ "state_ids": [
+  "b0bd3a441c7c2f71",
+  "f68902607f2ebafd",
+  "73358995477683eb"
+ ],
+ "cameras": {
+  "A2": {
+   "name": "A2",
+   "center": [
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "width": 2.6,
+   "size": 32,
+   "projection": "orthographic",
+   "world_plane": "XY",
+   "pixel_order": "RGB",
+   "pixel_origin": "top_left",
+   "marker_order": "arm, hazard, goal; markers above arm"
+  },
+  "B3": {
+   "name": "B3",
+   "center": [
+    0.06,
+    -0.04
+   ],
+   "yaw": 0.55,
+   "width": 2.8,
+   "size": 32,
+   "projection": "orthographic",
+   "world_plane": "XY",
+   "pixel_order": "RGB",
+   "pixel_origin": "top_left",
+   "marker_order": "arm, hazard, goal; markers above arm"
+  },
+  "C4": {
+   "name": "C4",
+   "center": [
+    -0.04,
+    0.05
+   ],
+   "yaw": -0.65,
+   "width": 2.7,
+   "size": 32,
+   "projection": "orthographic",
+   "world_plane": "XY",
+   "pixel_order": "RGB",
+   "pixel_origin": "top_left",
+   "marker_order": "arm, hazard, goal; markers above arm"
+  }
+ },
+ "description": "Isaac RGB: native 512x512 -> 32x32; kinematic arms",
+ "synthetic": true,
+ "trained_model_result": false,
+ "native_resolution": [
+  512,
+  512
+ ],
+ "observation_resolution": [
+  32,
+  32
+ ],
+ "render_settings": {
+  "dlss_quality": 2,
+  "rt_subframes": 16,
+  "dlss_history_reset_per_pose": true
+ },
+ "protocol_revision": "pilot_v2_after_visual_ghosting_review",
+ "downsample": "Pillow BOX",
+ "runtime": {
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_memory_bytes": 101973819392
+ },
+ "render_wall_seconds": 5.607448290000093,
+ "scenario_run_id": "7b11109712f74abda684908397d6dd47",
+ "source_sha256": {
+  "isaac_check.py": "66a3807b8c86b74cafdde9a34eaae772739e00f5a6ef893913c753bdd07c65a4",
+  "camera.py": "b8821db7bd1fffb2f2e94f30d4401201d6712ae924b0920e09897c35c159353f",
+  "fixtures.py": "de1448e3bacc72389451868f2a0bd55b8dda0655a52dbb74315533c0b41409bd"
+ }
+}

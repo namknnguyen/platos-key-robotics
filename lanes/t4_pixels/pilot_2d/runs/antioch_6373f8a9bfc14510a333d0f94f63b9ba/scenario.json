@@ -1,0 +1,53 @@
+{
+  "scenario_run_id": "6373f8a9bfc14510a333d0f94f63b9ba",
+  "sdk_version": "0.5.748",
+  "source_bundle_id": "src-87da5f9118031a709ad652bbec78cecf35adf7ac4494fc7d569d7f647efaf2ba",
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "seed": 40,
+    "n_fit": 512,
+    "pairs": 6,
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "complete numerical comparisons"
+      }
+    ],
+    "useful": 0,
+    "n_check": 1000,
+    "pair_wins": 6,
+    "synthetic": true,
+    "agreements": 3,
+    "gate_passes": 0
+  },
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 308,
+      "sha256": "d7d043b633e39447818b5918aef08f749c3ea28d31f9f2e8d8353a0cf10d2c67",
+      "content_md5": "bRrT8dJUJ4UFiki26Z7iGA==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "6373f8a9bfc14510a333d0f94f63b9ba.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4705,
+      "sha256": "d0428e8d02273416c356ad0d5e96c6dd8f34212d3bc1fd9e038ab8f5fbe3e875",
+      "content_md5": "q9DyUe4/N0dF+fsPVBj1TQ==",
+      "description": null
+    },
+    "transfer_evidence.zip": {
+      "filename": "transfer_evidence.zip",
+      "content_type": "application/zip",
+      "size_bytes": 912060,
+      "sha256": "8dfc83f66bcab8fa22f0bb025dd3c5ac65d6fddf78008f48d6e2395491876528",
+      "content_md5": "MCwLapXz2jpNBjr4FfnizA==",
+      "description": "Synthetic seed-40 transfer pilot, all targets and controls"
+    }
+  },
+  "started_at": 1796440855966662,
+  "completed_at": 1796441300407747
+}

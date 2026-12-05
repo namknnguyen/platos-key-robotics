@@ -1,0 +1,7 @@
+run,time,stage,key,value
+20261205-153427,2026-12-05T15:37:19,replay,keyring_procrustes_episodes_differing,0
+20261205-153427,2026-12-05T15:37:19,replay,keyring_random_rot_episodes_differing,0
+20261205-153427,2026-12-05T15:37:19,replay,straight_line_episodes_differing,0
+20261205-153427,2026-12-05T15:37:19,pick,n_candidates,39
+20261205-153427,2026-12-05T15:37:19,pick,episode,78
+20261205-153427,2026-12-05T15:38:08,render,video,arrive_Panda_seed11_ep78.mp4

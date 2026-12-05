@@ -1,0 +1,54 @@
+{
+  "scenario_run_id": "7b11109712f74abda684908397d6dd47",
+  "synthetic": true,
+  "training": false,
+  "artifact_hashes_match": true,
+  "archived_file_hashes_match": true,
+  "source_hashes_match": true,
+  "shared_state_ids_match": true,
+  "row_count": 9,
+  "arrays": {
+    "A2": {
+      "rgb_shape": [
+        3,
+        32,
+        32,
+        3
+      ],
+      "q_shape": [
+        3,
+        2
+      ],
+      "rgb_dtype": "uint8"
+    },
+    "B3": {
+      "rgb_shape": [
+        3,
+        32,
+        32,
+        3
+      ],
+      "q_shape": [
+        3,
+        3
+      ],
+      "rgb_dtype": "uint8"
+    },
+    "C4": {
+      "rgb_shape": [
+        3,
+        32,
+        32,
+        3
+      ],
+      "q_shape": [
+        3,
+        4
+      ],
+      "rgb_dtype": "uint8"
+    }
+  },
+  "marker_outlier_pixels": 0,
+  "max_goal_centroid_error_px": 0.2957943970177129,
+  "max_hazard_centroid_error_px": 0.2838231257776193
+}

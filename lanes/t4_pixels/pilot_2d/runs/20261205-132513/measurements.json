@@ -1,0 +1,64 @@
+{
+ "checks": {
+  "all_ik_valid": true,
+  "all_goal_visible": true,
+  "all_hazard_visible": true,
+  "all_centroids_match": true,
+  "all_frames_fresh": true
+ },
+ "state_ids": [
+  "d6e8d975880b6dab",
+  "75b90c0a528b0528",
+  "4c6ee548b7c26c8f"
+ ],
+ "cameras": {
+  "A2": {
+   "name": "A2",
+   "center": [
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "width": 2.6,
+   "size": 32,
+   "projection": "orthographic",
+   "world_plane": "XY",
+   "pixel_order": "RGB",
+   "pixel_origin": "top_left",
+   "marker_order": "arm, hazard, goal; markers above arm"
+  },
+  "B3": {
+   "name": "B3",
+   "center": [
+    0.06,
+    -0.04
+   ],
+   "yaw": 0.55,
+   "width": 2.8,
+   "size": 32,
+   "projection": "orthographic",
+   "world_plane": "XY",
+   "pixel_order": "RGB",
+   "pixel_origin": "top_left",
+   "marker_order": "arm, hazard, goal; markers above arm"
+  },
+  "C4": {
+   "name": "C4",
+   "center": [
+    -0.04,
+    0.05
+   ],
+   "yaw": -0.65,
+   "width": 2.7,
+   "size": 32,
+   "projection": "orthographic",
+   "world_plane": "XY",
+   "pixel_order": "RGB",
+   "pixel_origin": "top_left",
+   "marker_order": "arm, hazard, goal; markers above arm"
+  }
+ },
+ "description": "NumPy orthographic RGB, 32x32; markers above arm",
+ "synthetic": true,
+ "trained_model_result": false
+}
