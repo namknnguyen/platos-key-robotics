@@ -98,3 +98,12 @@ Run on the Antioch session (one environment). Reported: number of robots the gat
 where keyed success exceeds both the random-rotation key and the straight line; mean success per condition; time per robot
 (world-model training, calibration, key fit). Before running we know robot 2 reaches only ~45% of the calibration poses
 (local IK check); we expect the gate to refuse it. No test; descriptive only. No robot is dropped or re-drawn after running.
+
+---
+## Addendum E — head-start race (written 2026-12-05 14:58 AEDT, before running). Exploratory.
+Question (requested for headline results): how much training does the key save? `experiments/headstart_race.py` on the
+cached v2 seed-3 KeyRing: each robot in turn is the new robot, its library a ring of the other five (all passed the v2 gate).
+On 10,000 held-out states of the new robot: keyed zero-shot value / clearance heads (0 labels) vs heads trained from scratch on
+100, 1,000 or all remaining labels, and keyed heads fine-tuned on the same labels; held-out R² at 0–2,000 gradient steps and
+wall-clock; key fitting time for rotation, ridge and MLP adapter. Reported: labels and steps the scratch head needs to match
+the keyed zero-shot R² (median over robots). Uses play-state labels (no control); no test; descriptive only.
