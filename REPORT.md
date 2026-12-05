@@ -144,7 +144,24 @@ Figures: `figures/v1/fig1_control.png`, `fig2_label_curve.png`, `fig3_anchors.pn
 
 ### 4.2 Improved recipe (v2, chosen after the pilot), fresh seeds 3 and 4
 
-V2_PENDING
+Runs `20261205-121047` (seed 3) and `20261205-121050` (seed 4); analysis `analysis/v2/` (`summary.json`). Same
+hypotheses, sets, gate and planner as v1; the only change is per-stream encoders. Because v2 was chosen after the pilot,
+read these as a post-hoc recipe tested on fresh seeds.
+
+**H1, v2 (swap test): supported.** The rotation key beat both controls in 60 of 60 pair-seeds each (one-sided sign test
+p = 8.7e-19). Every one of the 60 pair-seeds reached world-state R² ≥ 0.9 (minimum 0.92). Pairs involving a heat-map robot
+now transfer as well as the others: median 0.96 (v1: 0.56), against 0.97 between metric-sensor robots.
+
+**Gate, v2.** Every robot passed. All five candidates joined every ring (no fallback), and all 12 target-seeds were
+deployed (read-back 0.035–0.079), heat-map robots included.
+
+V2_H2_PENDING
+
+**H3, v2 (head start): supported.** The keyed value head beat a head trained on 100 of the robot's own labels in 11 of 12
+target-seeds (median R² 0.96 vs 0.91). Measured as labels, the key was worth 300 labels in 11 target-seeds and 100 in 1
+(`analysis/v2/label_equivalent.csv`).
+
+V2_H4_PENDING
 
 ### 4.3 Exploratory comparisons
 
