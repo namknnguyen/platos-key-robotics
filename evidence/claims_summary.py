@@ -78,16 +78,19 @@ def _(ev):
             ("in v|2|)", 2), ("about |5,500| times", A(float((k.mlp_key_ms / k.rotation_key_ms).median()), 100)),
             ("on |1,000| labels", 1000), ("the key (|92.0|%)", pct(control_row(ev, "v2", "own_labels_1000", True)[0])),
             ("(median R² |−0.82|)", u),
+            ("controls in |12| of 12 pair-seeds, but", _t4_wins(ev)[0]), ("12 of |12| pair-seeds, but", _t4_wins(ev)[1]),
+            ("stayed below |0.4|", Fact(max(float(ev.csv(f"lanes/t4_pixels/runs/seed{x}/csv/swaps.csv").query("method == 'procrustes'").r2.max()) for x in [41, 42]) < 0.4, "max keyed world-state R² 0.381")),
+            ("(§4.|10|)", 10),
             ("seconds instead of milliseconds", Fact(k.mlp_key_ms.min() > 1000 and k.rotation_key_ms.max() < 1, "MLP 1.3-3.8 s; rotation < 1 ms")),
             ("still small next to training a world model", Fact(k.mlp_key_ms.max() / 1000 < 0.05 * ev.js("demo/final/summary.json", "wm_info", "train_seconds"), "MLP max fit < 5% of the demo world-model training time")),
             ("pre-registered v|1| recipe did not key", 1), ("(H|3|)", 3), ("v|2| fixed", 2),
             ("after seeing some v1 ring-membership logs", Fact("ring membership for A2, B3, C4, D5 only" in open("../PREREGISTRATION.md").read(), "addendum A says so"))]
 
 
-@claim("lim-exploratory", "~Sections 4.3 to 4.9 (except", "Limits: which sections are exploratory")
+@claim("lim-exploratory", "~Sections 4.3 to 4.10 (except", "Limits: which sections are exploratory")
 def _(ev):
     pre = open(ev.path("code/PREREGISTRATION.md") if hasattr(ev, "path") else "../PREREGISTRATION.md").read()
-    return [("Sections |4.3| to", 4.3), ("to |4.9| (except", 4.9), ("the |3|-D lane's", 3), ("H|1| and", 1), ("and H|2|)", 2),
+    return [("Sections |4.3| to", 4.3), ("to |4.10| (except", 4.10), ("the |3|-D lane's", 3), ("H|1| and", 1), ("and H|2| and the pixel", 2),
             ("addenda C to E", Fact(all(f"## Addendum {x}" in pre for x in "CDE"), "addenda C, D, E present")),
             ("after the confirmatory results were known", Fact("Exploratory." in pre.split("## Addendum C")[1][:200], "addenda C-E are labelled exploratory"))]
 
@@ -107,3 +110,12 @@ def _(ev):
             ("on all |19| the keyed", ev.js(SJ, "n_deployed_keyed_beats_both")),
             ("(mean success |68.1|% vs", pct(ev.js(SJ, "mean_success_deployed", "keyed"))), ("vs |35.9|%)", pct(ev.js(SJ, "mean_success_deployed", "straight"))),
             ("(§4.|9|)", 9)]
+
+
+def _t4_wins(ev):
+    import pandas as pd
+    s = pd.concat([ev.csv(f"lanes/t4_pixels/runs/seed{x}/csv/swaps.csv") for x in [41, 42]])
+    p = s[s.method == "procrustes"]
+    c = s[s.method.isin(["random_rot", "shuffled"])].pivot_table(index=["seed", "input_robot", "probe_owner"], columns="method", values="r2").reset_index()
+    w = p.merge(c, on=["seed", "input_robot", "probe_owner"])
+    return int(((w.r2 > w.random_rot) & (w.r2 > w.shuffled)).sum()), len(p)

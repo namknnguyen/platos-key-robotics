@@ -33,7 +33,8 @@ simulation.
 - **What did not work.** An MLP adapter fitted on the same calibration poses steered better than the rotation (90.5% vs
   67.1% in v2), at about 5,500 times the fitting cost (seconds instead of milliseconds, still small next to training a
   world model). The robot's own heads trained on 1,000 labels beat the key (92.0%).
-  Keys without paired calibration poses failed (median R² −0.82). The pre-registered v1 recipe did not key heat-map
+  Keys without paired calibration poses failed (median R² −0.82). From synthetic camera images the key still beat both
+  controls in 12 of 12 pair-seeds, but world-state R² stayed below 0.4 (§4.10). The pre-registered v1 recipe did not key heat-map
   robots and its head-start hypothesis (H3) was not supported; v2 fixed both but was chosen after the pilot and after
   seeing some v1 ring-membership logs.
 
@@ -400,6 +401,22 @@ Descriptive, no test; no robot was dropped or re-drawn. Source: `analysis/sweep/
 
 ![Sweep of never-seen robots](figures/sweep/fig_sweep.png)
 
+### 4.10 Synthetic camera images (lane t4_pixels)
+
+A third lane gave three planar arms synthetic 32×32 RGB camera images (plus joint sensors and a measured gripper position)
+instead of state sensors, and trained each arm's image world model from scratch on Antioch, seeds 41 and 42. The design
+was pre-registered (`lanes/t4_pixels/PREREG.md`) before both runs. Offline scoring only, with no closed-loop control.
+Full write-up: `lanes/t4_pixels/RESULTS.md`.
+
+- **Alignment (pre-registered target, met).** The rotation key beat the random-rotation and shuffled-anchor controls in
+  12 of 12 ordered pair-seeds. But world-state R² through the key was low, 0.094 to 0.381, because the image world models
+  themselves barely encode the goal: each arm reading its own latents reached only 0.387 to 0.526, with goal R² below zero
+  for every arm.
+- **Borrowed heads.** The keyed clearance head beat both controls and the mean in all 6 target-seeds (R² 0.627 to 0.768).
+  The keyed cost-to-go head did so in only 2 of 6.
+- **Gate.** The read-back gate refused all 6 target-seeds, including the 2 where both borrowed heads were useful, so this
+  lane could not test whether the gate picks out good transfers.
+
 ## 5. What is simulated, mocked or limited
 
 - Everything runs in a simple simulator: 2-D planar arms, kinematic joint-velocity control, contact checked
@@ -415,7 +432,7 @@ Descriptive, no test; no robot was dropped or re-drawn. Source: `analysis/sweep/
   but they share models. The bootstrap resamples episodes within each robot-seed, not robots.
 - A third head (success detector) is trained and scored in the head tables (`success_auc`) but is not used by
   the planner and is not part of any hypothesis. It is not discussed here.
-- Sections 4.3 to 4.9 (except the 3-D lane's H1 and H2) are exploratory and descriptive. The recipe ablation was listed in the
+- Sections 4.3 to 4.10 (except the 3-D lane's H1 and H2 and the pixel lane's alignment target) are exploratory and descriptive. The recipe ablation was listed in the
   original plan as exploratory; its fresh-seed design, the never-seen-robot sweep and the head-start race were added
   after the confirmatory results were known, to answer headline questions (cost, labels, unseen bodies). Each was written
   down before it ran (`PREREGISTRATION.md`, addenda C to E).
