@@ -53,3 +53,29 @@ Changes after the first confirmatory run go in an "Amendment" section with time 
 - Script: `python lanes/t1_3d/control3d.py --seeds 11 --tag target` and `--seeds 12` (run in parallel), then
   `lanes/t1_3d/analyze_control3d.py`.
 - If it fails: report the per-target table and which baseline the key did not beat.
+
+## Stretch rung entry (5 arms, keyring, read-back gate) — written ~14:15 AEDT, before any stretch run
+
+- Informed by: the target rung's confirmatory result (SO-101 did not beat the straight line). No stretch pilot has
+  been run; the pilot (seed 10) runs alongside the confirmatory seeds and informs nothing.
+- Question: with 5 real arms, does a gated keyring of the other four give zero-shot control that beats a straight
+  reach, and does the calibration read-back gate tell in advance which target arms it will work for?
+- Setup (`stretch3d.py`, fixed): arms UR5e, Panda, SO101, xArm6, Gen3. UR5e / Panda / SO101 reuse the floor world
+  models; xArm6 and Gen3 are trained with the same recipe and seeds. For each target, candidates = the other four;
+  a candidate joins the ring if its leave-one-out read-back ≤ gate; ring = GPA on 512 anchors (calibration seed
+  333, first 512 of 1,024); read-back probe trained on the ring's 1,024 calibration anchors; gate statistic = worst
+  over goal / hazard / EE of the median position error on 1,000 held-out calibration poses (seed 444), as in
+  `experiments/main.py`. **Gate = 0.05 m** (main's 0.10 scaled by hazard radius 0.08 / 0.15, the same rule as the
+  MPC margin). Target's own read-back ≤ gate → DEPLOY, else HOLD; control is run either way. MPC settings, episodes
+  (200 per target per seed, task seed 555 + 100·seed + target index) as in the target rung. Conditions:
+  `keyring_gated`, `keyring_ungated` (all four; not re-run when the gate accepts all four, since the heads are then
+  identical), `own_labels_full` (reference), `straight_line` (baseline). Random-rotation / shuffled controls are not
+  re-run (≈ 0% in the target rung).
+- Compute: Antioch cloud session (CPU torch); the floor models were trained on the laptop.
+- **H3 (5-arm control).** Pool seeds 11 and 12 (400 episodes per target). Pass = `keyring_gated` success >
+  `straight_line` success on **at least 3 of the 5** target arms.
+- **H4 (gate validity, mirrors the core PREREGISTRATION H4).** Over the 10 (target, seed) cases, the mean of
+  (gated-key success − straight-line success) is **lower for HOLD cases than for DEPLOY cases**. If all 10 cases are
+  DEPLOY or all are HOLD, H4 is not testable and is reported as such.
+- Reported, no threshold: Spearman correlation of read-back error with (gated-key − straight-line) success across the
+  10 cases; member acceptance per ring; gated vs ungated; own labels; hard-episode success.
