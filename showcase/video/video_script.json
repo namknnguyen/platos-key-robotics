@@ -1,0 +1,85 @@
+{
+ "total_seconds": 152.8,
+ "voice": "Samantha",
+ "rate_wpm": 178,
+ "segments": [
+  {
+   "seg": 0,
+   "visual": "video/slides/slide_01.png",
+   "seconds": 2.5,
+   "text": "Plato's Key for robots."
+  },
+  {
+   "seg": 1,
+   "visual": "video/slides/slide_02.png",
+   "seconds": 19.67,
+   "text": "Every robot has different joints, sensors and physics. So everything a robot learns, where the goal is worth going and where the hazards are, is locked inside its own body. When new hardware arrives, the new robot learns it all again, through its own failures. What breaks at robot 100? Everything robot 1 already knew."
+  },
+  {
+   "seg": 2,
+   "visual": "video/slides/slide_03.png",
+   "seconds": 16.83,
+   "text": "Ten days ago, language model researchers showed Plato's Key: two different AI models store a fact so similarly that one rotation moves it from one model into the other. We asked: is that true for robot world models? Do different bodies learn the same world, up to a rotation?"
+  },
+  {
+   "seg": 3,
+   "visual": "video/slides/console.png",
+   "seconds": 18.8,
+   "text": "Here is a robot that never existed: four links and a heat-map sensor. It plays randomly, with no rewards and no labels, and trains its own world model. It runs a short calibration routine. One rotation, computed in about a millisecond, keys it into the fleet, and a label-free gate says deploy."
+  },
+  {
+   "seg": 4,
+   "visual": "videos/new_robot_heatmap_keyed_vs_random.mp4",
+   "seconds": 20.4,
+   "text": "Left, with the key, it steers around the hot plate and succeeds in 67 percent of episodes. Right, the same robot with a random rotation: zero."
+  },
+  {
+   "seg": 5,
+   "visual": "video/slides/slide_04.png",
+   "seconds": 10.94,
+   "text": "Across six arms with different joints and sensors, one rotation beat both controls in 60 of 60 pre-registered tests, and in 12 of 12 on real arm kinematics."
+  },
+  {
+   "seg": 6,
+   "visual": "video/slides/slide_05.png",
+   "seconds": 11.12,
+   "text": "With zero task labels, keyed robots succeed in 67.1 percent of episodes, against 35.5 percent for a straight-line controller that knows the goal."
+  },
+  {
+   "seg": 7,
+   "visual": "video/slides/slide_06.png",
+   "seconds": 7.93,
+   "text": "And they fail less: they touch the hazard in 12.5 percent of episodes, instead of 62.1 percent."
+  },
+  {
+   "seg": 8,
+   "visual": "video/slides/slide_08.png",
+   "seconds": 8.35,
+   "text": "On Antioch, we generated twenty random robot designs. The gate cleared nineteen, and all nineteen beat both baselines."
+  },
+  {
+   "seg": 9,
+   "visual": "videos/panda_3d_key_avoids_hazard.mp4",
+   "seconds": 12.36,
+   "text": "On real Franka Panda kinematics, the keyed arm steers around the hazard where the straight line touches it. Over two seeds it reached 69.3 percent, better than the Panda's own fully labelled model."
+  },
+  {
+   "seg": 10,
+   "visual": "video/slides/slide_09.png",
+   "seconds": 8.89,
+   "text": "The key is worth about 300 of a robot's own labels, and after only 25 practice runs, it beats the robot's own labelled experience."
+  },
+  {
+   "seg": 11,
+   "visual": "video/slides/slide_10.png",
+   "seconds": 11.79,
+   "text": "We built all of this today: the pipeline, pre-registered experiments on fresh seeds, four research lanes, and 112 automated checks that tie every number to the run that produced it."
+  },
+  {
+   "seg": 12,
+   "visual": "video/slides/slide_11.png",
+   "seconds": 3.21,
+   "text": "Every robot you train leaves a key behind."
+  }
+ ]
+}
