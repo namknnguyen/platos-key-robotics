@@ -55,10 +55,10 @@ def _(ev):
             ("against |61.1|% for the straight", pct(summ(ev, T, "H2_control", "hazard_straight_line_privileged")))]
 
 
-@claim("v1-h2-header", "~Condition (deployed target-seeds × 200 episodes)", "Control table header")
+@claim("v1-h2-header", "~Condition (deployed target-seeds × 200 episodes", "Control table header")
 def _(ev):
-    nd = summ(ev, T, "H2_control", "n_deploy_target_seeds")
-    return [("× |200| episodes", summ(ev, T, "H2_control", "ci_keyring_procrustes", "n") / nd)]
+    nd = summ(ev, T, "H2_control", "n_deploy_target_seeds"); nd2 = summ(ev, "v2", "H2_control", "n_deploy_target_seeds")
+    return [("× |200| episodes", summ(ev, T, "H2_control", "ci_keyring_procrustes", "n") / nd), ("v1: |8|,", nd), ("v2: |12|)", nd2)]
 
 
 ROWS = [("Keyed rotation, zero labels", "keyring_procrustes"), ("Keyed ridge, zero labels", "keyring_ridge"),
@@ -81,7 +81,7 @@ def table_row(label, cond, i, tags=("v1",)):
             out += [(f"{100 * sc:.1f}%", pct(sc)), (f"{100 * hz:.1f}%", pct(hz))]
         return out
 for i, (lab, c) in enumerate(ROWS):
-    table_row(lab, c, i)
+    table_row(lab, c, i, tags=("v1", "v2"))
 
 
 @claim("v1-h3", "~H3, v1 (head start)", "H3 v1: keyed zero-shot value R² vs own head with 100 labels; label equivalent", origin=HEADS)

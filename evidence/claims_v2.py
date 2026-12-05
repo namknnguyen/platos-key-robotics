@@ -35,3 +35,37 @@ def _(ev):
             ("(median R² |0.96| vs", summ(ev, T, "H3_headstart", "keyed_value_r2_median")), ("vs |0.91|)", summ(ev, T, "H3_headstart", "own100_value_r2_median")),
             ("worth |300| labels", 300), ("labels in |11| target-seeds", int((le.label_equivalent == 300).sum())),
             ("and |100| in 1", 100), ("100 in |1|", int((le.label_equivalent == 100).sum()))]
+
+
+@claim("v2-h2", "~H2, v2 (zero-shot control)", "H2 v2: keyed rotation success, controls, bootstrap bounds, heat-map targets, own-label comparisons", origin=MAIN)
+def _(ev):
+    ci = lambda c, k: summ(ev, T, "H2_control", f"ci_{c}", k)
+    dl = lambda c: summ(ev, T, "H2_control", f"diff_vs_{c}", "lo99")
+    nd = summ(ev, T, "H2_control", "n_deploy_target_seeds")
+    pt = ev.csv(f"analysis/{T}/control_per_target.csv"); p1 = ev.csv("analysis/v1/control_per_target.csv")
+    h2 = pt[(pt.condition == "keyring_procrustes") & pt.target.isin(["C4", "E3"])].success
+    h1 = p1[(p1.condition == "keyring_procrustes") & p1.target.isin(["C4", "E3"])].success
+    ev.show(pt[pt.condition == "keyring_procrustes"][["seed", "target", "success"]])
+    A_ = "code/experiments/analyze.py"
+    return [("(|95|% interval", ev.lit(A_, "lo95=float(np.percentile(bs, 2.5))", value=95)),
+            ("lower |99|% bounds", ev.lit(A_, "lo99=float(np.percentile(bs, 1))", value=99)),
+            ("trained on |100| labels", 100), ("(lower |99|% bound", 99),
+            ("On all |12| target-seeds", nd), ("× |200| episodes", ci("keyring_procrustes", "n") / nd),
+            ("succeeded in |67.1|%", pct(ci("keyring_procrustes", "mean"))),
+            ("interval |65.3|–68.9%", pct(ci("keyring_procrustes", "lo95"))), ("65.3–|68.9|%", pct(ci("keyring_procrustes", "hi95"))),
+            ("against |1.3|% (random", pct(ci("keyring_random_rot", "mean"))), ("|1.6|% (shuffled", pct(ci("keyring_shuffled", "mean"))),
+            ("|35.5|% (privileged", pct(ci("straight_line_privileged", "mean"))),
+            ("differences |+63.7|", pct(dl("keyring_random_rot"))), ("|+63.3| and", pct(dl("keyring_shuffled"))), ("and |+28.7| points", pct(dl("straight_line_privileged"))),
+            ("success |60|–70% on C4", pct(h2.min())), ("60–|70|% on C4", pct(h2.max())),
+            ("(v1: |3|–11%)", pct(h1.min())), ("(v1: 3–|11|%)", pct(h1.max())),
+            ("on 100 labels by |23.7| points", pct(summ(ev, T, "H2_control", "diff_vs_own_labels_100", "diff"))),
+            ("(lower 99% bound |+20.8|)", pct(dl("own_labels_100"))),
+            ("with |1,000| labels still", 1000), ("better (|92.0|%)", pct(ci("own_labels_1000", "mean")))]
+
+
+@claim("v2-h4", "~H4, v2 (gate validity)", "H4 v2: no refused robot; ungated identical to gated", origin=MAIN)
+def _(ev):
+    g = ev.csv(f"analysis/{T}/gate_targets.csv")
+    d = summ(ev, T, "H2_control", "diff_vs_keyring_ungated_procrustes", "diff")
+    return [("the gate refused no robot", Fact(g.accepted.all(), f"{int(g.accepted.sum())} of {len(g)} deployed")),
+            ("identical to the gated one", Fact(d == 0.0, f"paired difference gated - ungated = {d}"))]

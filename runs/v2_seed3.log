@@ -1,0 +1,67 @@
+RUN /Users/namnguyen/Library/Application Support/Claude/scratch-workspaces/986df9d5-f0eb-48f3-90f6-7ad061c896c7/2ccf9ae3-b0d2-4316-8b18-02570479893f/scratch-2026-12-04-831e4b/platos_key_robotics/runs/20261205-121047
+seed 3 built A2 in 237s  pred1 0.0017
+seed 3 built B3 in 375s  pred1 0.0096
+seed 3 built C4 in 397s  pred1 0.0467
+seed 3 built D5 in 409s  pred1 0.0016
+seed 3 built E3 in 805s  pred1 0.0973
+seed 3 built F6 in 687s  pred1 0.0069
+heads trained 3615s
+E1 swap done 4038s
+ring for A2: members ['B3', 'C4', 'D5', 'E3', 'F6']  target read-back 0.035 deploy=True
+ring for B3: members ['A2', 'C4', 'D5', 'E3', 'F6']  target read-back 0.067 deploy=True
+ring for C4: members ['A2', 'B3', 'D5', 'E3', 'F6']  target read-back 0.055 deploy=True
+ring for D5: members ['A2', 'B3', 'C4', 'E3', 'F6']  target read-back 0.037 deploy=True
+ring for E3: members ['A2', 'B3', 'C4', 'D5', 'F6']  target read-back 0.048 deploy=True
+ring for F6: members ['A2', 'B3', 'C4', 'D5', 'E3']  target read-back 0.059 deploy=True
+keyrings built 5372s
+E2 heads A2 5550s
+E2 heads B3 5730s
+E2 heads C4 5935s
+E2 heads D5 6146s
+E2 heads E3 6369s
+E2 heads F6 6523s
+E3 control A2 6853s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.88  ...                      0.42
+hazard_hit         0.09  ...                      0.58
+
+[2 rows x 10 columns]
+E3 control B3 7346s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.88  ...                      0.29
+hazard_hit         0.06  ...                      0.67
+
+[2 rows x 10 columns]
+E3 control C4 7759s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.91  ...                      0.40
+hazard_hit         0.02  ...                      0.57
+
+[2 rows x 10 columns]
+E3 control D5 8088s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.88  ...                      0.30
+hazard_hit         0.07  ...                      0.68
+
+[2 rows x 10 columns]
+E3 control E3 8528s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.92  ...                      0.36
+hazard_hit         0.04  ...                      0.59
+
+[2 rows x 10 columns]
+E3 control F6 8965s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.89  ...                      0.32
+hazard_hit         0.06  ...                      0.67
+
+[2 rows x 10 columns]
+E4 anchors done 9069s
+E6 ring A2 9148s
+E6 ring B3 9229s
+E6 ring C4 9316s
+E6 ring D5 9399s
+E6 ring E3 9486s
+E6 ring F6 9579s
+E7 finetune done 9721s
+DONE /Users/namnguyen/Library/Application Support/Claude/scratch-workspaces/986df9d5-f0eb-48f3-90f6-7ad061c896c7/2ccf9ae3-b0d2-4316-8b18-02570479893f/scratch-2026-12-04-831e4b/platos_key_robotics/runs/20261205-121047 9721s

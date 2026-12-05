@@ -1,0 +1,15 @@
+== 1. Loading the library fleet and exporting each robot's key into the ring
+[keyring] leave-one-out read-back: A2=0.034, B3=0.066, C4=0.053, D5=0.037, E3=0.049, F6=0.061  -> members ['A2', 'B3', 'C4', 'D5', 'E3', 'F6']
+   ring ready in 375s
+== 2. New robot: 4 links [0.55, 0.5, 0.45, 0.3], base [-0.75, 0.6], theta -0.60, sensor 'heat'
+   collected 40000 reward-free play transitions in 7.8s; training its world model (3000 steps)...
+   world model trained in 635s (final training rollout loss 0.0534, normalised units)
+== 3. Calibration routine + Plato's Key (closed form)
+   calibration 1.8s, key fit 1.0 ms, IK ok 1.000
+   read-back error 0.050 (gate 0.1) -> DEPLOY
+== 4. Zero-shot task: reach the green goal, never touch the hot plate (100 episodes, 61% with the plate in the way)
+   keyed (Plato's Key)              success 0.67  hot-plate hits 0.07  (hard episodes: 0.59)
+   random-rotation key (control)    success 0.00  hot-plate hits 0.20  (hard episodes: 0.00)
+   straight line (knows goal, no plate) success 0.40  hot-plate hits 0.60
+== 5. Rendering episodes.gif
+done in 1124s -> /Users/namnguyen/Library/Application Support/Claude/scratch-workspaces/986df9d5-f0eb-48f3-90f6-7ad061c896c7/2ccf9ae3-b0d2-4316-8b18-02570479893f/scratch-2026-12-04-831e4b/platos_key_robotics/demo/out/20261205-132106

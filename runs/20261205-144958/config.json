@@ -1,0 +1,30 @@
+{
+ "env": {
+  "run": "20261205-144958",
+  "timezone": "AEDT +1100",
+  "python": "3.11.9",
+  "host": "Nams-MacBook-Air-2.local",
+  "git_commit": "2f329b6"
+ },
+ "config": {
+  "stage": "headstart_race",
+  "ring": "keyring_A2B3C4D5E3F6_s3_streams2.pt",
+  "checkpoints": [
+   0,
+   25,
+   50,
+   100,
+   200,
+   500,
+   1000,
+   2000
+  ],
+  "budgets": [
+   100,
+   1000,
+   "full"
+  ],
+  "n_test": 10000,
+  "threads": 4
+ }
+}

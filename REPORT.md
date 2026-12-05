@@ -117,18 +117,19 @@ heat-map target-seeds (0.196–0.362). For seed 1, A2's ring fell back to all fi
 succeeded in 61.8% of episodes (95% interval 59.5–64.0%), against 1.4% (random rotation), 0.9% (shuffled anchors) and
 37.1% (privileged straight line). Lower 99% bounds of the differences: +57.6, +58.2 and +20.9 points. Without the
 fallback target the differences stay positive (lower bounds +62.1, +63.0, +25.9 points; 7 target-seeds).
-The keyed robot hit the plate in 14.4% of episodes against 61.1% for the straight line.
+The keyed robot hit the plate in 14.4% of episodes against 61.1% for the straight line. The table also holds the v2
+results (§4.2).
 
-| Condition (deployed target-seeds × 200 episodes) | v1 success | v1 plate hits |
-|---|---|---|
-| Keyed rotation, zero labels | 61.8% | 14.4% |
-| Keyed ridge, zero labels | 64.2% | 10.8% |
-| Keyed MLP adapter, zero labels | 84.8% | 9.6% |
-| Own heads, 41,000 labels | 95.8% | 0.6% |
-| Own heads, 1,000 labels | 94.8% | 1.2% |
-| Own heads, 100 labels | 57.6% | 25.9% |
-| Ungated ring (all five sources) | 24.0% | 50.7% |
-| Straight line (knows the goal) | 37.1% | 61.1% |
+| Condition (deployed target-seeds × 200 episodes; v1: 8, v2: 12) | v1 success | v1 plate hits | v2 success | v2 plate hits |
+|---|---|---|---|---|
+| Keyed rotation, zero labels | 61.8% | 14.4% | 67.1% | 12.5% |
+| Keyed ridge, zero labels | 64.2% | 10.8% | 68.1% | 11.9% |
+| Keyed MLP adapter, zero labels | 84.8% | 9.6% | 90.5% | 4.2% |
+| Own heads, 41,000 labels | 95.8% | 0.6% | 93.9% | 1.7% |
+| Own heads, 1,000 labels | 94.8% | 1.2% | 92.0% | 2.8% |
+| Own heads, 100 labels | 57.6% | 25.9% | 43.5% | 31.7% |
+| Ungated ring (all five sources) | 24.0% | 50.7% | 67.1% | 12.5% |
+| Straight line (knows the goal) | 37.1% | 61.1% | 35.5% | 62.1% |
 
 **H3, v1 (head start): not supported.** The keyed value head beat a head trained on 100 of the robot's own labels in 3 of
 8 deployed target-seeds (median R² 0.92 vs 0.93). Measured as labels, the key was worth 100 labels in 5 target-seeds
@@ -155,17 +156,49 @@ now transfer as well as the others: median 0.96 (v1: 0.56), against 0.97 between
 **Gate, v2.** Every robot passed. All five candidates joined every ring (no fallback), and all 12 target-seeds were
 deployed (read-back 0.035–0.079), heat-map robots included.
 
-V2_H2_PENDING
+**H2, v2 (zero-shot control): supported.** On all 12 target-seeds × 200 episodes, the keyed rotation heads succeeded in
+67.1% of episodes (95% interval 65.3–68.9%), against 1.3% (random rotation), 1.6% (shuffled anchors) and 35.5% (privileged
+straight line); lower 99% bounds of the differences +63.7, +63.3 and +28.7 points. The heat-map robots, refused in v1, now
+work: keyed success 60–70% on C4 and E3 (v1: 3–11%). Keyed heads with zero labels beat the robot's own heads trained on 100
+labels by 23.7 points (lower 99% bound +20.8); own heads with 1,000 labels still do better (92.0%). Table in §4.1.
 
 **H3, v2 (head start): supported.** The keyed value head beat a head trained on 100 of the robot's own labels in 11 of 12
 target-seeds (median R² 0.96 vs 0.91). Measured as labels, the key was worth 300 labels in 11 target-seeds and 100 in 1
 (`analysis/v2/label_equivalent.csv`).
 
-V2_H4_PENDING
+**H4, v2 (gate validity).** Not testable: the gate refused no robot. The ungated ring is therefore identical to the gated one.
 
 ### 4.3 Exploratory comparisons
 
-EXPLORATORY_PENDING
+These comparisons were listed as secondary in the pre-registration and are reported without tests.
+
+**Which key?** A small MLP adapter, fitted by gradient descent on the same 512 calibration poses, is the best key in both
+recipes: swap-test R² median 0.99 (v1) and 1.00 (v2), against 0.75 and 0.96 for the rotation and 0.82 and 0.97 for ridge;
+task success 84.8% and 90.5%, against 61.8% and 67.1% for the rotation (table in §4.1). Unlike Plato's Key for language
+models, where learned maps rarely beat the rotation, here a nonlinear key helps. All three keys use only calibration poses,
+no task labels.
+
+**Gating matters when some robots are not compatible (v1).** Building the ring from all five other robots instead of the
+gated members cut keyed success from 61.8% to 24.0% and raised plate hits from 14.4% to 50.7% on the same targets.
+
+**Fine-tuning with a few labels (E7, robots that pass the gate).** Median held-out value-head R²:
+
+| Own labels used | v1 scratch | v1 keyed, no labels | v1 keyed + fine-tune | v2 scratch | v2 keyed, no labels | v2 keyed + fine-tune |
+|---|---|---|---|---|---|---|
+| 30 | 0.59 | 0.92 | 0.91 | 0.32 | 0.96 | 0.92 |
+| 100 | 0.93 | 0.92 | 0.95 | 0.87 | 0.96 | 0.96 |
+| 300 | 0.97 | 0.92 | 0.97 | 0.97 | 0.96 | 0.97 |
+| 1,000 | 0.98 | 0.92 | 0.97 | 0.98 | 0.96 | 0.98 |
+
+With 30 labels the keyed head (with or without fine-tuning) is far ahead of training from scratch; by 300 labels scratch
+catches up. Fine-tuning the keyed head on 30 labels slightly lowers it in v2 (0.92 against 0.96 with no labels).
+
+**How many calibration poses?** For the rotation key (robots that pass the gate, median value-head R²): 0.13 / 0.47 with 8
+poses (v1 / v2), 0.78 / 0.87 with 16, 0.86 / 0.91 with 32, and 0.92 / 0.93 with 512. A few dozen poses give most of the
+benefit. These curves use an anchor consensus without unit normalisation (ERRATA 4).
+
+**Bigger rings?** For metric-sensor targets with metric-sensor sources, value-head R² rose with ring size in v1 (Spearman
+ρ = 0.35, p = 0.009, 56 rings) but not clearly in v2 (ρ = 0.22, p = 0.10).
 
 ### 4.4 How the recipe was found (pilot, development seed 0, exploratory)
 
