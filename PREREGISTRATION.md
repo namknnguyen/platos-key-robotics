@@ -1,9 +1,9 @@
 # Pre-registration: Plato's Key for robots
 
-Written 2026-12-05 11:45 AEDT, after the pilot (development seed 0, files in `runs/_pilot/`) and
+Written 2026-12-05 11:42 AEDT, after the pilot (development seed 0, files in `runs/_pilot/`) and
 **before** any output of the confirmatory runs `runs/20261205-114143` (seed 1) and
 `runs/20261205-114144` (seed 2) was inspected. Those runs were launched at 11:41 AEDT with
-`experiments/main.py` at git commit following `Main experiment script with calibration read-back gate`.
+`experiments/main.py` at git commit d56db6b.
 
 ## Setup fixed before testing
 - Fleet: 6 simulated planar arms (`robokey/env.py` `ZOO_SPEC`): A2, B3, C4, D5, E3, F6 (2–6 links,
