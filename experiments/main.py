@@ -31,13 +31,16 @@ ap.add_argument("--iso", type=float, default=1.0)
 ap.add_argument("--zdim", type=int, default=32)
 ap.add_argument("--zw", type=int, default=8)
 ap.add_argument("--steps", type=int, default=3000)
+ap.add_argument("--bal", type=int, default=1)
+ap.add_argument("--cw", type=int, default=1)
+ap.add_argument("--gate", type=float, default=0.10)
 ap.add_argument("--n_fit", type=int, default=512)
 ap.add_argument("--episodes", type=int, default=200)
 ap.add_argument("--targets", nargs="+", default=ZOO)
 ap.add_argument("--tag", default="main")
 args = ap.parse_args()
 
-CFG = dict(vars(args), calib_fit_seed=333, calib_test_seed=444, task_seed_base=555, head_steps=3000,
+CFG = dict(vars(args), calib_fit_seed=333, calib_test_seed=444, calib_train_seed=777, task_seed_base=555, head_steps=3000,
            mpc=dict(n_cand=256, H=3, lam=10.0, margin=0.08, T=80))
 RUN = new_run(os.path.join(ROOT, "runs"), config=CFG)
 print("RUN", RUN, flush=True)
@@ -50,6 +53,7 @@ cal_fit = calibration_set(args.n_fit, seed=CFG["calib_fit_seed"])
 cal_big = calibration_set(1024, seed=CFG["calib_fit_seed"])  # superset for the anchor curve (same seed => first n_fit identical)
 cal_test = calibration_set(1000, seed=CFG["calib_test_seed"])
 world_test = np.concatenate([cal_test["goal"], cal_test["haz"], cal_test["ee"]], 1)
+world_big = np.concatenate([cal_big["goal"], cal_big["haz"], cal_big["ee"]], 1)
 
 
 def auc(y, s):
@@ -78,7 +82,8 @@ for seed in args.seeds:
     R, FS, ZW, ZWt, A_fit, A_big, A_test = {}, {}, {}, {}, {}, {}, {}
     for nm in ZOO:
         t = time.time()
-        R[nm] = build_robot(nm, seed, zdim=args.zdim, iso=args.iso, steps=args.steps, cache_dir=CACHE, split=bool(args.split), zw=args.zw)
+        R[nm] = build_robot(nm, seed, zdim=args.zdim, iso=args.iso, steps=args.steps, cache_dir=CACHE, split=bool(args.split), zw=args.zw,
+                            balanced=bool(args.bal), calib_white=bool(args.cw))
         info = R[nm]["info"]
         for k in ["train_seconds", "rec_mse", "pred1_mse", "pred3_mse"]:
             log_event(RUN, f"wm_seed{seed}", f"{nm}_{k}", round(info[k], 5))
@@ -123,16 +128,47 @@ for seed in args.seeds:
         save_table(RUN, f"swap_seed{seed}", pd.DataFrame(rows))
         print(f"E1 swap done {time.time()-T0:.0f}s", flush=True)
 
-    # ---------------- keyring per target (GPA over the other five) ----------------
-    RING = {}
+    # ---------------- keyring per target (GPA over the other five, gated by calibration read-back) ----------------
+    def readback_err(Zu_test, probe):
+        """Gate statistic: worst (max) over goal / hazard / EE of the median read-back position error when keyed
+        held-out calibration latents are decoded by the ring's calibration probe. Calibration poses are known by construction."""
+        pred = head_np(probe, Zu_test)
+        err = np.linalg.norm((pred - world_test).reshape(-1, 3, 2), axis=2)
+        return float(np.median(err, axis=0).max()), err
+
+    def make_ring(members):
+        keys, M = gpa([A_fit[s] for s in members])
+        # calibration read-back probe: trained only on calibration states (world state known by construction)
+        Zcal = np.concatenate([keys[i](A_big[s]) for i, s in enumerate(members)])
+        probe = train_head(Zcal, np.tile(world_big, (len(members), 1)), steps=2000, seed=seed)
+        return keys, M, probe
+
+    RING, GATE_ROWS = {}, []
     for tgt in args.targets:
-        srcs = [s for s in ZOO if s != tgt]
-        keys, M = gpa([A_fit[s] for s in srcs])
-        Zpool = np.concatenate([keys[i](ZW[s]) for i, s in enumerate(srcs)], 0)
-        pool = {k: np.concatenate([FS[s][k] for s in srcs], 0) for k in ["v", "clr", "succ"]}
-        RING[tgt] = dict(srcs=srcs, M=M, keys=keys,
+        cands = [s for s in ZOO if s != tgt]
+        # leave-one-out read-back of each candidate member against a ring built from the other candidates
+        loo = {}
+        for s_ in cands:
+            rest = [x for x in cands if x != s_]
+            keys_r, M_r, probe_r = make_ring(rest)
+            k = procrustes(A_fit[s_], M_r)
+            loo[s_] = readback_err(k(A_test[s_]), probe_r)[0]
+            GATE_ROWS.append(dict(seed=seed, target=tgt, kind="member_loo", robot=s_, readback_median_err=loo[s_], accepted=loo[s_] <= args.gate))
+        members = [s_ for s_ in cands if loo[s_] <= args.gate] or cands
+        keys, M, probe = make_ring(members)
+        Zpool = np.concatenate([keys[i](ZW[s_]) for i, s_ in enumerate(members)], 0)
+        pool = {k_: np.concatenate([FS[s_][k_] for s_ in members], 0) for k_ in ["v", "clr", "succ"]}
+        RING[tgt] = dict(srcs=members, M=M, keys=keys, probe=probe,
                          v=train_head(Zpool, pool["v"], seed=seed), c=train_head(Zpool, pool["clr"], seed=seed),
                          s=train_head(Zpool, pool["succ"], seed=seed))
+        # the new robot's own gate: read-back of its keyed held-out calibration latents
+        kt = procrustes(A_fit[tgt], M)
+        RING[tgt]["readback"] = readback_err(kt(A_test[tgt]), probe)[0]
+        RING[tgt]["deploy"] = RING[tgt]["readback"] <= args.gate
+        GATE_ROWS.append(dict(seed=seed, target=tgt, kind="target", robot=tgt, readback_median_err=RING[tgt]["readback"],
+                              accepted=RING[tgt]["deploy"], members="+".join(members)))
+        print(f"ring for {tgt}: members {members}  target read-back {RING[tgt]['readback']:.3f} deploy={RING[tgt]['deploy']}", flush=True)
+    save_table(RUN, f"gate_seed{seed}", pd.DataFrame(GATE_ROWS))
     print(f"keyrings built {time.time()-T0:.0f}s", flush=True)
 
     def ring_key(tgt, kind, n=None):
@@ -146,6 +182,15 @@ for seed in args.seeds:
         srcs = RING[tgt]["srcs"]
         return np.mean([RING[tgt]["keys"][i](A_big[s][:n]) for i, s in enumerate(srcs)], 0)
 
+    def ring_heads_all(tgt):
+        """ungated ring over all five others (for the gate ablation)."""
+        cands = [s for s in ZOO if s != tgt]
+        keys, M, _ = make_ring(cands)
+        Zpool = np.concatenate([keys[i](ZW[s_]) for i, s_ in enumerate(cands)], 0)
+        v = train_head(Zpool, np.concatenate([FS[s_]["v"] for s_ in cands]), seed=seed)
+        c = train_head(Zpool, np.concatenate([FS[s_]["clr"] for s_ in cands]), seed=seed)
+        return v, c, procrustes(A_fit[tgt], M)
+
     # ---------------- E2 zero-shot head transfer ----------------
     if "heads" in args.stages:
         rows = []
@@ -154,9 +199,9 @@ for seed in args.seeds:
             for kind in ["procrustes", "ridge", "mlp", "random_rot", "shuffled"]:
                 key = ring_key(tgt, kind)
                 Zk = key(Zt)
-                rows.append(dict(seed=seed, target=tgt, source="keyring5", method=kind, n_labels_target=0,
+                rows.append(dict(seed=seed, target=tgt, source="keyring", ring_members="+".join(RING[tgt]["srcs"]), deploy=RING[tgt]["deploy"], method=kind, n_labels_target=0,
                                  **head_metrics(RING[tgt]["v"], RING[tgt]["c"], RING[tgt]["s"], Zk, fs_t)))
-                for src in RING[tgt]["srcs"]:
+                for src in [x for x in ZOO if x != tgt]:
                     k1 = fit_key(kind, A_fit[tgt], A_fit[src], np.random.default_rng(seed))
                     rows.append(dict(seed=seed, target=tgt, source=src, method=kind, n_labels_target=0,
                                      **head_metrics(HEADS[src]["v"], HEADS[src]["c"], HEADS[src]["s"], k1(Zt), fs_t)))
@@ -164,7 +209,7 @@ for seed in args.seeds:
             rng = np.random.default_rng(seed)
             for N in [30, 100, 300, 1000, 3000, 10000, len(ZW[tgt])]:
                 idx = rng.choice(len(ZW[tgt]), N, replace=False)
-                st = 3000
+                st = 3000 if N == len(ZW[tgt]) else 2000
                 hv = train_head(ZW[tgt][idx], FS[tgt]["v"][idx], steps=st, seed=seed)
                 hc = train_head(ZW[tgt][idx], FS[tgt]["clr"][idx], steps=st, seed=seed)
                 hs = train_head(ZW[tgt][idx], FS[tgt]["succ"][idx], steps=st, seed=seed)
@@ -187,11 +232,10 @@ for seed in args.seeds:
             conds = {}
             for kind in ["procrustes", "ridge", "mlp", "random_rot", "shuffled"]:
                 conds[f"keyring_{kind}"] = KeyedHeads(RING[tgt]["v"], RING[tgt]["c"], ring_key(tgt, kind), zw)
-            # best and worst single source by held-out anchor residual (decided without task data)
-            res = {s: key_residual(procrustes(A_fit[tgt], A_fit[s]), A_test[tgt], A_test[s]) for s in RING[tgt]["srcs"]}
-            for tagname, s in [("single_bestfit", min(res, key=res.get)), ("single_worstfit", max(res, key=res.get))]:
-                conds[f"{tagname}_procrustes"] = KeyedHeads(HEADS[s]["v"], HEADS[s]["c"], procrustes(A_fit[tgt], A_fit[s]), zw)
-                log_event(RUN, f"control_seed{seed}", f"{tgt}_{tagname}_source", s)
+            vu, cu, ku = ring_heads_all(tgt)
+            conds["keyring_ungated_procrustes"] = KeyedHeads(vu, cu, ku, zw)
+            log_event(RUN, f"control_seed{seed}", f"{tgt}_ring_members", "+".join(RING[tgt]["srcs"]))
+            log_event(RUN, f"control_seed{seed}", f"{tgt}_readback", round(RING[tgt]["readback"], 4))
             if "own_full" in HEADS[tgt]:
                 conds["own_labels_full"] = KeyedHeads(*HEADS[tgt]["own_full"], None, zw)
                 conds["own_labels_1000"] = KeyedHeads(*HEADS[tgt]["own_1000"], None, zw)
@@ -199,12 +243,12 @@ for seed in args.seeds:
             for cname, heads in conds.items():
                 out = run_mpc(rob, mod, heads, ep, np.random.default_rng(seed), n_cand=mp["n_cand"], H=mp["H"], lam=mp["lam"], margin=mp["margin"], T=mp["T"])
                 for e in range(len(ep["start"])):
-                    rows.append(dict(seed=seed, target=tgt, condition=cname, episode=e, hard=bool(ep["hard"][e]),
+                    rows.append(dict(seed=seed, target=tgt, condition=cname, episode=e, hard=bool(ep["hard"][e]), deploy=bool(RING[tgt]["deploy"]),
                                      success=bool(out["success"][e]), hazard_hit=bool(out["hazard_hit"][e]), steps=int(out["steps"][e]),
                                      final_dist=float(out["final_dist"][e]), min_clearance=float(out["min_clearance"][e])))
             st = run_straight(rob, ep, np.random.default_rng(seed))
             for e in range(len(ep["start"])):
-                rows.append(dict(seed=seed, target=tgt, condition="straight_line_privileged", episode=e, hard=bool(ep["hard"][e]),
+                rows.append(dict(seed=seed, target=tgt, condition="straight_line_privileged", episode=e, hard=bool(ep["hard"][e]), deploy=bool(RING[tgt]["deploy"]),
                                  success=bool(st["success"][e]), hazard_hit=bool(st["hazard_hit"][e]), steps=-1, final_dist=np.nan, min_clearance=np.nan))
             df_t = pd.DataFrame([r for r in rows if r["target"] == tgt])
             print(f"E3 control {tgt} {time.time()-T0:.0f}s\n", df_t.groupby("condition")[["success", "hazard_hit"]].mean().round(2).T, flush=True)
@@ -236,11 +280,9 @@ for seed in args.seeds:
                     else:
                         keys, M = gpa([A_fit[s] for s in combo])
                     Zpool = np.concatenate([keys[i](ZW[s]) for i, s in enumerate(combo)], 0)
-                    hv = train_head(Zpool, np.concatenate([FS[s]["v"] for s in combo]), steps=1500, seed=seed)
-                    hc = train_head(Zpool, np.concatenate([FS[s]["clr"] for s in combo]), steps=1500, seed=seed)
-                    hs = train_head(Zpool, np.concatenate([FS[s]["succ"] for s in combo]), steps=1500, seed=seed)
+                    hv = train_head(Zpool, np.concatenate([FS[s]["v"] for s in combo]), steps=1000, seed=seed)
                     key = procrustes(A_fit[tgt], M)
-                    rows.append(dict(seed=seed, target=tgt, ring_size=m, sources="+".join(combo), **head_metrics(hv, hc, hs, key(Zt), fs_t)))
+                    rows.append(dict(seed=seed, target=tgt, ring_size=m, sources="+".join(combo), value_r2=r2(fs_t["v"], head_np(hv, key(Zt))[:, 0])))
             print(f"E6 ring {tgt} {time.time()-T0:.0f}s", flush=True)
         save_table(RUN, f"ring_seed{seed}", pd.DataFrame(rows))
 
