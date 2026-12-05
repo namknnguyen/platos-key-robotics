@@ -14,7 +14,7 @@ NAMES = {"scratch": "Scratch PPO", "keyed": "Keyed shaping", "random": "Random-k
          "own": "Target-label shaping"}
 
 
-def summarize(paths, rejected=()):
+def summarize(paths, rejected=(), pending=()):
     curves = []
     for path in paths:
         config = json.loads((path / "config.json").read_text())["config"]
@@ -39,7 +39,8 @@ def summarize(paths, rejected=()):
             np.testing.assert_allclose(means, rows[["success", "hazard_rate"]])
             curves.append(rows)
     all_rows = pd.concat(curves)
-    if (set(all_rows.seed) != {21, 22, 23}.difference(rejected) or all_rows.target.nunique() != 1
+    missing = set(rejected) | set(pending)
+    if (set(all_rows.seed) != {21, 22, 23}.difference(missing) or all_rows.target.nunique() != 1
             or all_rows.duplicated(["seed", "env_steps", "variant"]).any()
             or not all_rows.groupby(["seed", "variant"]).env_steps.max().eq(131072).all()):
         raise ValueError("Expected three matched 131072-step runs on one robot")
@@ -48,8 +49,9 @@ def summarize(paths, rejected=()):
     fig, axes = plt.subplots(2, 3, figsize=(11, 6.5), sharex=True, sharey="row")
     for column, seed in enumerate((21, 22, 23)):
         axes[0, column].set_title(f"Seed {seed}")
-        if seed in rejected:
-            axes[0, column].text(0.5, 0.5, "Gate rejected", ha="center", transform=axes[0, column].transAxes)
+        if seed in missing:
+            label = "Gate rejected" if seed in rejected else "Incomplete at cutoff"
+            axes[0, column].text(0.5, 0.5, label, ha="center", transform=axes[0, column].transAxes)
             continue
         for variant, name in NAMES.items():
             trace = all_rows[(all_rows.seed == seed) & (all_rows.variant == variant)]
@@ -61,7 +63,7 @@ def summarize(paths, rejected=()):
     axes[1, 0].set_ylabel("Hazard contact (%)")
     target = all_rows.target.iloc[0]
     fig.suptitle(f"{target} simulated reach task · 128 held-out episodes per checkpoint")
-    first = next(i for i, seed in enumerate((21, 22, 23)) if seed not in rejected)
+    first = next(i for i, seed in enumerate((21, 22, 23)) if seed not in missing)
     fig.legend(*axes[0, first].get_legend_handles_labels(), loc="lower center", ncol=4)
     fig.tight_layout(rect=(0, 0.07, 1, 0.96))
     fig.savefig(folder / f"{target}_learning_curves.png", dpi=160)

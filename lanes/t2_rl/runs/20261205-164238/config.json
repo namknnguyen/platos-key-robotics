@@ -1,0 +1,37 @@
+{
+ "env": {
+  "run": "20261205-164238",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.13.5",
+  "host": "LAPTOP-KIH2P8VA",
+  "git_commit": "e8292c1"
+ },
+ "config": {
+  "lane": "t2_rl",
+  "stage": "critic_stretch",
+  "seed": 21,
+  "phase": "exploratory",
+  "target": "D5",
+  "compute": "laptop",
+  "machine": "AMD64",
+  "python": "3.13.5",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "prepare_run": "20261205-145011",
+  "variants": [
+   "scratch",
+   "critic_init"
+  ],
+  "updates": 64,
+  "learning_rate": 0.0003,
+  "envs": 32,
+  "rollout": 64,
+  "threshold": 0.8,
+  "test_tasks": 128,
+  "device": "cpu",
+  "distill_steps": 500,
+  "distill_states": 8192,
+  "distill_minibatch": 256,
+  "distill_lr": 0.001
+ }
+}

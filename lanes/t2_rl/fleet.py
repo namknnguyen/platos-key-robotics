@@ -7,7 +7,7 @@ import pandas as pd
 from analyze import LANE, summarize
 
 
-def fleet(through):
+def fleet(through, snapshot=False):
     protocol = json.loads((LANE / "protocol.json").read_text())
     targets = protocol["targets"][:protocol["targets"].index(through) + 1]
     cases, evaluations = {}, {}
@@ -26,31 +26,42 @@ def fleet(through):
             evaluations[case] = path.parent
     rows, final_counts = [], []
     for target in targets:
-        paths, rejected = [], []
+        paths, rejected, pending = [], [], []
         for seed in protocol["seeds"]:
             case = target, seed
             prep = cases[case]
-            gate = pd.read_csv(prep / "csv" / "gate.csv").iloc[0]
-            row = dict(target=target, seed=seed, prepare_run=prep.name, accepted=gate.accepted,
-                       readback=gate.gate, evaluation_run=None, scratch_steps80=np.nan,
+            gate_file = prep / "csv" / "gate.csv"
+            row = dict(target=target, seed=seed, prepare_run=prep.name, accepted=None,
+                       readback=np.nan, status="fit incomplete", evaluation_run=None, scratch_steps80=np.nan,
                        keyed_steps80=np.nan, step_ratio=np.nan, keyed_minus_scratch_pp=np.nan)
             rows.append(row)
+            if snapshot and not gate_file.exists():
+                pending.append(seed)
+                continue
+            gate = pd.read_csv(gate_file).iloc[0]
+            row.update(accepted=gate.accepted, readback=gate.gate, status="gate rejected")
             if not gate.accepted:
                 if case in evaluations:
                     raise ValueError(f"Rejected case entered PPO: {case}")
                 rejected.append(seed)
                 continue
-            path = evaluations[case]
+            path = evaluations.get(case)
+            if snapshot and (path is None or not (path / "csv" / "episodes_own.csv").exists()):
+                row.update(status="PPO incomplete", evaluation_run=path.name if path else None)
+                pending.append(seed)
+                continue
+            if path is None:
+                raise ValueError(f"Missing registered PPO evaluation: {case}")
             config = json.loads((path / "config.json").read_text())["config"]
             if (config["prepare_run"] != prep.name or config["learning_rate"] != protocol["learning_rate"]
                     or config["updates"] != protocol["updates"]):
                 raise ValueError(f"Protocol mismatch: {case}")
-            row["evaluation_run"] = path.name
+            row.update(evaluation_run=path.name, status="complete")
             paths.append(path)
         if not paths:
             continue
-        curves = summarize(paths, rejected)
-        for row in [r for r in rows if r["target"] == target and r["accepted"]]:
+        curves = summarize(paths, rejected, pending)
+        for row in [r for r in rows if r["target"] == target and r["status"] == "complete"]:
             seed_curves = curves[curves.seed == row["seed"]]
             final = seed_curves[seed_curves.env_steps == 131072].set_index("variant")
             for variant in final.index:
@@ -79,7 +90,7 @@ def fleet(through):
     for target in targets:
         subset = counts[counts.target == target]
         if subset.empty:
-            report.append(f"| {target} | 0 | Gate rejected | — | — | — |")
+            report.append(f"| {target} | 0 | No completed comparison | — | — | — |")
             continue
         totals = subset.groupby("variant")[["episodes", "safe_reaches", "plate_contacts"]].sum()
         cells = [f"{totals.at[v, 'safe_reaches']} / {totals.at[v, 'plate_contacts']}"
@@ -88,6 +99,11 @@ def fleet(through):
                       f"{totals.at['scratch', 'episodes']} | " + " | ".join(cells) + " |")
     gain = paired.keyed_minus_scratch_pp.dropna()
     ratios = paired.step_ratio.dropna()
+    incomplete = paired[paired.status.str.contains("incomplete")]
+    if not incomplete.empty:
+        listing = ", ".join(f"{r.target} seed {r.seed} ({r.status})" for r in incomplete.itertuples())
+        report.extend(["", f"**Incomplete at the handoff cutoff:** {listing}. "
+                       "The counts below cover completed comparisons only."])
     report += ["", f"Keyed shaping beat scratch on **{int((gain > 0).sum())} of {len(gain)}** "
                f"evaluated target–seed pairs. The median paired change in safe success was "
                f"{gain.median():+.2f} percentage points (range {gain.min():+.2f} to {gain.max():+.2f}).",
@@ -110,4 +126,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", choices=["D5", "B3", "F6"], default="F6",
                         help="Verify all registered seeds through the last completed target")
-    fleet(parser.parse_args().through)
+    parser.add_argument("--snapshot", action="store_true", help="Label incomplete runs at the handoff cutoff")
+    args = parser.parse_args()
+    fleet(args.through, args.snapshot)
