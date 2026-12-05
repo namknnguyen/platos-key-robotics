@@ -1,0 +1,49 @@
+{
+ "env": {
+  "run": "20261205-033455",
+  "timezone": "UTC +0000",
+  "python": "3.12.3",
+  "host": "e762a5c52f43",
+  "git_commit": ""
+ },
+ "config": {
+  "stage": "ablation_swap",
+  "seeds": [
+   5,
+   6
+  ],
+  "recipes": {
+   "plain": [
+    false,
+    8,
+    false,
+    false,
+    0
+   ],
+   "v1": [
+    true,
+    8,
+    true,
+    true,
+    0
+   ],
+   "v2": [
+    true,
+    8,
+    true,
+    true,
+    2
+   ]
+  },
+  "zdim": 32,
+  "iso": 1.0,
+  "steps": 3000,
+  "calib_fit_seed": 111,
+  "calib_test_seed": 222,
+  "compute": "antioch",
+  "code_commit": "d20fe97",
+  "torch": "2.11.0+cu130",
+  "cpu_count": 24,
+  "threads_per_worker": 4
+ }
+}

@@ -86,3 +86,15 @@ cloud session (Python 3.12, torch 2.11, CPU), not the laptop, so these numbers a
 Reported metric: median rotation-key R² per recipe (all pairs, metric-sensor pairs, pairs involving a heat-map robot),
 and the share of pairs with R² ≥ 0.9. No test; descriptive only. Prediction from the pilot: v2 > v1 and v2 > plain on
 pairs involving a heat-map robot.
+
+---
+## Addendum D — robots that never existed (written 2026-12-05 14:50 AEDT, before running). Exploratory.
+Question (requested for headline results): does the pipeline generalise to new bodies outside the six-robot fleet?
+20 robots drawn by `experiments/random_robot_sweep.py` (`draw_robot(i)`, rng seed 7000 + i, i = 0..19: 2–6 links, random
+lengths, base, heading, gain; sensor cart / polar / heat). Library: the cached v2 seed-3 KeyRing (all six members). Each robot
+trains its own v2 world model (3,000 steps) on reward-free play, runs the calibration routine and fits one closed-form key.
+Scored zero-shot on 100 task episodes (seed 5000 + i) with keyed heads, a random-rotation key and the straight-line controller.
+Run on the Antioch session (one environment). Reported: number of robots the gate deploys; among deployed robots, the number
+where keyed success exceeds both the random-rotation key and the straight line; mean success per condition; time per robot
+(world-model training, calibration, key fit). Before running we know robot 2 reaches only ~45% of the calibration poses
+(local IK check); we expect the gate to refuse it. No test; descriptive only. No robot is dropped or re-drawn after running.
