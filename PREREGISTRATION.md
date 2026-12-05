@@ -75,3 +75,14 @@ the same distribution, so swapping them (and symmetries of the square workspace)
 distribution unchanged; matching cost cannot tell the true key from a goal↔hazard swap. Metric: share of
 pairs whose unpaired key reaches world-state R² ≥ 0.9, and how often decoded goal is closer to the true
 hazard than to the true goal.
+
+---
+## Addendum C — recipe ablation on fresh seeds (written 2026-12-05 14:35 AEDT, before running). Exploratory.
+Question: does the pilot's recipe progression (plain → v1 → v2) hold on fresh seeds? Swap test only (no control),
+same protocol as the pilot (`experiments/pilot_swap.py`: keys fitted on 512 calibration poses seed 111, scored on 1,000
+poses seed 222), three recipes (plain: unsplit 32-d latent, play-whitened; v1; v2), seeds 5 and 6 (main lane range),
+all 30 ordered pairs. Script `experiments/ablation_swap.py`. All recipes and seeds run in ONE environment: an Antioch
+cloud session (Python 3.12, torch 2.11, CPU), not the laptop, so these numbers are not mixed with laptop results.
+Reported metric: median rotation-key R² per recipe (all pairs, metric-sensor pairs, pairs involving a heat-map robot),
+and the share of pairs with R² ≥ 0.9. No test; descriptive only. Prediction from the pilot: v2 > v1 and v2 > plain on
+pairs involving a heat-map robot.
