@@ -12,3 +12,56 @@ ring for B3: members ['D5', 'F6']  target read-back 0.071 deploy=True
 ring for C4: members ['A2', 'B3', 'D5', 'F6']  target read-back 0.362 deploy=False
 ring for D5: members ['B3']  target read-back 0.058 deploy=True
 ring for E3: members ['A2', 'B3', 'D5', 'F6']  target read-back 0.196 deploy=False
+ring for F6: members ['B3']  target read-back 0.071 deploy=True
+keyrings built 1801s
+E2 heads A2 1981s
+E2 heads B3 2236s
+E2 heads C4 2499s
+E2 heads D5 2733s
+E2 heads E3 2979s
+E2 heads F6 3433s
+E3 control A2 3927s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.22  ...                       0.4
+hazard_hit         0.56  ...                       0.6
+
+[2 rows x 10 columns]
+E3 control B3 4484s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.98  ...                      0.40
+hazard_hit         0.01  ...                      0.58
+
+[2 rows x 10 columns]
+E3 control C4 5183s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.84  ...                      0.38
+hazard_hit         0.10  ...                      0.60
+
+[2 rows x 10 columns]
+E3 control D5 5756s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.92  ...                      0.38
+hazard_hit         0.03  ...                      0.57
+
+[2 rows x 10 columns]
+E3 control E3 6477s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.88  ...                      0.32
+hazard_hit         0.06  ...                      0.62
+
+[2 rows x 10 columns]
+E3 control F6 7031s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.89  ...                      0.35
+hazard_hit         0.06  ...                      0.62
+
+[2 rows x 10 columns]
+E4 anchors done 7216s
+E6 ring A2 7348s
+E6 ring B3 7483s
+E6 ring C4 7638s
+E6 ring D5 7787s
+E6 ring E3 7951s
+E6 ring F6 8109s
+E7 finetune done 8278s
+DONE /Users/namnguyen/Library/Application Support/Claude/scratch-workspaces/986df9d5-f0eb-48f3-90f6-7ad061c896c7/2ccf9ae3-b0d2-4316-8b18-02570479893f/scratch-2026-12-04-831e4b/platos_key_robotics/runs/20261205-114143 8278s

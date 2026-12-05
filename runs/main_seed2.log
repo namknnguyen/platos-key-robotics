@@ -14,3 +14,54 @@ ring for D5: members ['A2', 'F6']  target read-back 0.036 deploy=True
 ring for E3: members ['A2', 'B3', 'D5', 'F6']  target read-back 0.214 deploy=False
 ring for F6: members ['A2', 'D5']  target read-back 0.052 deploy=True
 keyrings built 1742s
+E2 heads A2 1920s
+E2 heads B3 2148s
+E2 heads C4 2395s
+E2 heads D5 2624s
+E2 heads E3 2847s
+E2 heads F6 3126s
+E3 control A2 3649s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.96  ...                      0.39
+hazard_hit         0.02  ...                      0.61
+
+[2 rows x 10 columns]
+E3 control B3 4180s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.96  ...                      0.34
+hazard_hit         0.02  ...                      0.64
+
+[2 rows x 10 columns]
+E3 control C4 4805s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.86  ...                      0.40
+hazard_hit         0.06  ...                      0.57
+
+[2 rows x 10 columns]
+E3 control D5 5301s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.92  ...                      0.34
+hazard_hit         0.05  ...                      0.65
+
+[2 rows x 10 columns]
+E3 control E3 5900s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.92  ...                      0.30
+hazard_hit         0.00  ...                      0.67
+
+[2 rows x 10 columns]
+E3 control F6 6564s
+ condition   keyring_mlp  ...  straight_line_privileged
+success            0.94  ...                      0.38
+hazard_hit         0.02  ...                      0.60
+
+[2 rows x 10 columns]
+E4 anchors done 6976s
+E6 ring A2 7183s
+E6 ring B3 7321s
+E6 ring C4 7457s
+E6 ring D5 7613s
+E6 ring E3 7765s
+E6 ring F6 7935s
+E7 finetune done 8150s
+DONE /Users/namnguyen/Library/Application Support/Claude/scratch-workspaces/986df9d5-f0eb-48f3-90f6-7ad061c896c7/2ccf9ae3-b0d2-4316-8b18-02570479893f/scratch-2026-12-04-831e4b/platos_key_robotics/runs/20261205-114144 8150s
