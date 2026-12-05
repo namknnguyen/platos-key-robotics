@@ -67,3 +67,13 @@ def _(ev):
     zw = ev.js("runs/20261205-121047/config.json", "config", "zw"); st = ev.js("runs/20261205-121047/config.json", "config", "streams")
     ev.lit(WM, "self.enc_ext = mlp(obs_dim - split - 2, hid, zw - streams)")
     return [("(|2| + 6 dimensions)", st), ("(2 + |6| dimensions)", zw - st)]
+
+
+@claim("tests", "~Checks of the machinery", "Unit tests: geodesic labels vs brute force; key math on synthetic data",
+       origin=["code/tests/test_geodesic.py::def brute(p, g, c, r, n=720):", "code/tests/test_keys.py::Zr = 2.5 * Zd @ Q + b_true"])
+def _(ev):
+    G, K = "tests/out/test_geodesic.txt", "tests/out/test_keys.txt"
+    return [("within |3.86e-06|", ev.lit(G, "3.86e-06")), ("over |60| random", ev.lit(G, "over 60 random", value=60)),
+            ("rotation to |1.78e-14|", ev.lit(K, "1.78e-14")), ("scale of |2.5| (", ev.lit(K, "(true 2.5)", value=2.5)),
+            ("(|2.500000| recovered)", ev.lit(K, "recovered scale 2.500000", value=2.5)),
+            ("one frame to |7.98e-17|", ev.lit(K, "7.98e-17"))]

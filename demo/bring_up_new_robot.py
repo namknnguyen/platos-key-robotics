@@ -2,7 +2,7 @@
 
   python3 demo/bring_up_new_robot.py --links 0.55,0.5,0.45,0.3 --base -0.75,0.6 --theta -0.6 --modality polar
 
-1. Library: the fleet's trained world models (seed 1 cache from experiments/main.py) are exported into a KeyRing.
+1. Library: the fleet's trained world models (v2 recipe, seed 3 cache from experiments/main.py) are exported into a KeyRing.
 2. The NEW robot (any link lengths / base / sensor you pass) plays randomly for a minute — no rewards,
    no labels, no hazard contact needed — and trains its own world model.
 3. It runs the standard calibration routine (its own IK to 1,024 + 1,000 task-space poses).

@@ -52,10 +52,10 @@ and the evidence page for claim-by-claim traces.
 
 ```bash
 pip install numpy torch pandas scipy scikit-learn matplotlib
-python3 experiments/main.py --seeds 3 --streams 2 --tag v2_seed3     # full experiment for one seed (~45 min on an M2)
+python3 experiments/main.py --seeds 3 --streams 2 --tag v2_seed3     # full experiment for one seed (CPU only; hours on a laptop)
 python3 experiments/analyze.py v2 runs/<run-id-seed3> runs/<run-id-seed4>
 python3 experiments/figures.py v2
-python3 demo/bring_up_new_robot.py --links 0.55,0.5,0.45,0.3 --base -0.75,0.6 --modality heat   # live demo (~2–3 min)
+python3 demo/bring_up_new_robot.py --links 0.55,0.5,0.45,0.3 --base -0.75,0.6 --modality heat   # live demo (first run also builds the KeyRing cache)
 ```
 
 Layout: `robokey/` (env, world model, keys, keyring, MPC, render) · `experiments/` · `runs/<run-id>/` (raw
@@ -73,4 +73,5 @@ per-row CSVs, events, config) · `analysis/` · `figures/` · `PREREGISTRATION.m
 
 ## AI tools used
 
-Built with Claude Code (Claude Opus 5.5): research, code, experiments, analysis and write-up.
+- Claude Code (Claude Opus 5.5): research, code, experiments, analysis and write-up.
+- Codex (OpenAI): read-only code review (`codex_work/REVIEW.md`), slide deck and video shot list (`codex_work/`).

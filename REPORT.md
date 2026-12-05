@@ -94,6 +94,11 @@ scoring candidates with the (keyed) value head plus a penalty when the (keyed) c
 4. (v2 only) Per-stream encoders: the end-effector stream and the exteroceptive stream get separate encoders
    inside the world latent (2 + 6 dimensions).
 
+**Checks of the machinery.** The closed-form value labels (shortest path around the plate) match a brute-force
+visibility-graph search to within 3.86e-06 over 60 random cases (`tests/test_geodesic.py`). On synthetic data the
+Procrustes key recovers a known rotation to 1.78e-14 and a known scale of 2.5 (2.500000 recovered), and GPA puts all members in
+one frame to 7.98e-17 (`tests/test_keys.py`).
+
 ## 4. Results
 
 ### 4.1 Pre-registered recipe (v1), fresh seeds 1 and 2
