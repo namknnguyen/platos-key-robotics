@@ -103,7 +103,44 @@ one frame to 7.98e-17 (`tests/test_keys.py`).
 
 ### 4.1 Pre-registered recipe (v1), fresh seeds 1 and 2
 
-V1_PENDING
+Runs `20261205-114143` (seed 1) and `20261205-114144` (seed 2); analysis `analysis/v1/` (`summary.json`).
+
+**H1 (swap test): supported.** The rotation key beat the random-rotation control and the shuffled-anchor control in
+60 of 60 pair-seeds each (one-sided sign test p = 8.7e-19; pairs within a seed share models, so p is approximate).
+World-state R² through the rotation: median 0.97 (minimum 0.95) over the 24 pair-seeds between metric-sensor robots,
+median 0.56 over the 36 involving a heat-map robot.
+
+**Gate.** The read-back gate deployed all 8 metric-sensor target-seeds (read-back 0.036–0.085) and refused all 4
+heat-map target-seeds (0.196–0.362). For seed 1, A2's ring fell back to all five candidates (ERRATA 3).
+
+**H2 (zero-shot control): supported.** On the 8 deployed target-seeds × 200 episodes, the keyed rotation heads
+succeeded in 61.8% of episodes (95% interval 59.5–64.0%), against 1.4% (random rotation), 0.9% (shuffled anchors) and
+37.1% (privileged straight line). Lower 99% bounds of the differences: +57.6, +58.2 and +20.9 points. Without the
+fallback target the differences stay positive (lower bounds +62.1, +63.0, +25.9 points; 7 target-seeds).
+The keyed robot hit the plate in 14.4% of episodes against 61.1% for the straight line.
+
+| Condition (8 deployed target-seeds, 1,600 episodes) | Success | Plate hits |
+|---|---|---|
+| Keyed rotation, zero labels | 61.8% | 14.4% |
+| Keyed ridge, zero labels | 64.2% | 10.8% |
+| Keyed MLP adapter, zero labels | 84.8% | 9.6% |
+| Own heads, 41,000 labels | 95.8% | 0.6% |
+| Own heads, 1,000 labels | 94.8% | 1.2% |
+| Own heads, 100 labels | 57.6% | 25.9% |
+| Ungated ring (all five sources) | 24.0% | 50.7% |
+| Straight line (knows the goal) | 37.1% | 61.1% |
+
+**H3 (head start): not supported.** The keyed value head beat a head trained on 100 of the robot's own labels in 3 of
+8 deployed target-seeds (median R² 0.92 vs 0.93). Measured as labels, the key was worth 100 labels in 4 target-seeds
+and 300 in the other 4 (`analysis/v1/label_equivalent.csv`).
+
+**H4 (gate validity, descriptive).** Keyed-rotation success was 61.8% on deployed targets and 7.9% on refused ones.
+
+Two results go against the Plato's-Key picture: a small MLP adapter fitted on the same 512 calibration poses beat
+the rotation (84.8% vs 61.8% success), and it also worked on the refused heat-map robots (87.6%). The calibration
+anchors carry the transfer; in v1 a single rotation is not enough for every sensor.
+
+Figures: `figures/v1/fig1_control.png`, `fig2_label_curve.png`, `fig3_anchors.png`, `fig4_swap_matrix.png`.
 
 ### 4.2 Improved recipe (v2, chosen after the pilot), fresh seeds 3 and 4
 

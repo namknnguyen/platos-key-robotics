@@ -1,0 +1,10 @@
+condition,success,lo95,hi95,color
+Keyed: rotation (ours),0.6175,0.595,0.64,#257de0
+Keyed: ridge,0.6425,0.621875,0.663125,#00b894
+Keyed: MLP adapter,0.848125,0.835,0.86125,#00b894
+"Own heads, 41,000 labels",0.958125,0.948125,0.9675,#f47230
+"Own heads, 1,000 labels",0.948125,0.936875,0.95875,#f47230
+"Own heads, 100 labels",0.575625,0.551875,0.599375,#f47230
+Straight line (knows goal),0.37125,0.3475,0.395,#9c9c9c
+Control: shuffled anchors,0.00875,0.004375,0.01375,#9c9c9c
+Control: random rotation,0.01375,0.008125,0.019375,#9c9c9c

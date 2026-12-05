@@ -177,9 +177,13 @@ if hd is not None:
     single.to_csv(os.path.join(OUT, "heads_single_source_rotation.csv"), index=False)
 
 # ---------------- E4 anchors ----------------
+DEP = g[g.kind == "target"][["seed", "robot", "accepted"]].rename(columns={"robot": "target", "accepted": "deploy"}) if g is not None else None
 an = load("anchors")
 if an is not None:
     an.groupby(["method", "n_anchor"])[["value_r2", "clear_r2"]].median().reset_index().to_csv(os.path.join(OUT, "anchors_median.csv"), index=False)
+    # added 14:05 (descriptive): the same medians over targets that pass the gate only
+    ad = an.merge(DEP, on=["seed", "target"]); ad = ad[ad.deploy]
+    ad.groupby(["method", "n_anchor"])[["value_r2", "clear_r2"]].median().reset_index().to_csv(os.path.join(OUT, "anchors_median_deploy.csv"), index=False)
 
 # ---------------- E6 ring size ----------------
 rg = load("ring")
@@ -196,6 +200,10 @@ if rg is not None:
 ft = load("finetune")
 if ft is not None:
     ft.groupby(["head", "method", "n_labels_target"]).r2.median().reset_index().to_csv(os.path.join(OUT, "finetune_median.csv"), index=False)
+    # added 14:05 (descriptive): targets that pass the gate only
+    fd = ft.merge(DEP, on=["seed", "target"]); fd = fd[fd.deploy]
+    fd.groupby(["head", "method", "n_labels_target"]).r2.median().reset_index().to_csv(os.path.join(OUT, "finetune_median_deploy.csv"), index=False)
+    S["finetune_deploy_n_target_seeds"] = int(fd[["seed", "target"]].drop_duplicates().shape[0])
 
 json.dump(S, open(os.path.join(OUT, "summary.json"), "w"), indent=1, default=float)
 print(json.dumps(S, indent=1, default=float)[:6000])

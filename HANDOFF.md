@@ -49,3 +49,13 @@ Cloud GPUs: `infra/antioch/README.md`.
 ## Open questions
 - Antioch for our code is untested: the first lane to run there records what worked in `infra/antioch/NOTES.md`.
 - Whether v2 fixes heat-map robots: answered by `runs/20261205-121047`, `-121050` (MAIN).
+
+## MAIN update 14:10 AEDT (usage limit reached; state for the next session)
+Done: v1 confirmatory complete + analysed (`analysis/v1/`, figures `figures/v1/`), REPORT §4.1 written (numbers not yet
+in evidence claims), stretch §4.5 + pilot §4.4 + method §3 with claims (evidence build was 0 failures before §4.1).
+Codex review fixes in ERRATA 3–7. 14:00 go/no-go: t1_3d GO (branch `lane/t1_3d`, merge at 15:45; all files in its lane), others NO-GO.
+Left: (1) v2 runs (`runs/20261205-121047`, `-121050`) finish ~15:15 → `python3 experiments/analyze.py v2 runs/20261205-121047 runs/20261205-121050`,
+`python3 experiments/figures.py v2`, write §4.2/§4.3; (2) `evidence/claims_v1.py`, `claims_v2.py` until `build.py` gives 0 failures,
+0 uncovered; publish evidence page; (3) final demo is running (log `demo/logs/final_heat_console.txt`, output `demo/out/<time>/`) →
+copy to `demo/final/`, write §4.6; (4) Summary, README results, PITCH numbers, AUDIT.md, independent audit; (5) merge t1_3d at 15:45.
+Antioch was not used (session creation blocked by the local permission check).

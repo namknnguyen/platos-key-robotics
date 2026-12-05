@@ -23,15 +23,15 @@ order = [("keyring_procrustes", "Keyed: rotation (ours)", BLUE), ("keyring_ridge
          ("keyring_shuffled", "Control: shuffled anchors", GRAY), ("keyring_random_rot", "Control: random rotation", GRAY)]
 rows = [(lab, h2[f"ci_{c}"]["mean"], h2[f"ci_{c}"]["lo95"], h2[f"ci_{c}"]["hi95"], col) for c, lab, col in order if f"ci_{c}" in h2]
 pd.DataFrame(rows, columns=["condition", "success", "lo95", "hi95", "color"]).to_csv(os.path.join(F, "fig1_control_data.csv"), index=False)
-fig, ax = plt.subplots(figsize=(6.4, 3.4))
+fig, ax = plt.subplots(figsize=(6.4, 3.7))
 y = np.arange(len(rows))[::-1]
 for yi, (lab, m, lo, hi, col) in zip(y, rows):
     ax.barh(yi, m, color=col, height=0.62)
     ax.plot([lo, hi], [yi, yi], color=TXT, lw=1)
-    ax.text(m + 0.015, yi, f"{100*m:.0f}%", va="center", color=TXT, fontsize=8)
+    ax.text(hi + 0.015, yi, f"{100*m:.0f}%", va="center", color=TXT, fontsize=8)
 ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows]); ax.set_xlim(0, 1.08); ax.set_xlabel("task success (new robot, zero task labels unless stated)")
-ax.grid(axis="y", visible=False)
-ax.set_title(f"Zero-shot control on new robots that pass the gate ({h2['n_deploy_target_seeds']} robot-seeds × 200 episodes)", fontsize=9, color=TXT, loc="left")
+ax.grid(axis="y", visible=False); ax.set_axisbelow(True)
+ax.set_title(f"Task success on new robots that pass the gate\n({h2['n_deploy_target_seeds']} robot-seeds × {h2['ci_keyring_procrustes']['n'] // h2['n_deploy_target_seeds']} episodes; bars: 95% bootstrap interval)", fontsize=9, color=TXT, loc="left")
 fig.tight_layout(); fig.savefig(os.path.join(F, "fig1_control.png"), dpi=180); plt.close(fig)
 
 # ---- Fig 2: label budget curve vs keyed zero-shot (value R2), deploy targets ----
@@ -48,19 +48,19 @@ ax.plot(curve.n_labels_target, curve.value_r2, "-o", color=ORANGE, lw=2, ms=5, l
 ax.axhline(kz, color=BLUE, lw=2, label=f"keyed zero-shot (0 labels): R² {kz:.2f}")
 ax.set_xscale("log"); ax.set_xlabel("labelled states on the new robot (N)"); ax.set_ylabel("value-head R² (held-out)"); ax.set_ylim(min(-0.1, float(curve.value_r2.min()) - 0.05), 1.02)
 ax.legend(frameon=False, fontsize=8, loc="lower right")
-ax.set_title("What the key is worth in labels (median over robot-seeds that pass the gate)", fontsize=9, color=TXT, loc="left")
+ax.set_title(f"What the key is worth in labels\n(median over the {len(dep)} robot-seeds that pass the gate)", fontsize=9, color=TXT, loc="left")
 fig.tight_layout(); fig.savefig(os.path.join(F, "fig2_label_curve.png"), dpi=180); plt.close(fig)
 
 # ---- Fig 3: anchor curve ----
-an = pd.read_csv(os.path.join(A, "anchors_median.csv"))
+an = pd.read_csv(os.path.join(A, "anchors_median_deploy.csv"))
 an.to_csv(os.path.join(F, "fig3_anchors_data.csv"), index=False)
 fig, ax = plt.subplots(figsize=(5.2, 3.2))
 for kind, lab, col, ls in [("procrustes", "rotation + scale (closed form)", BLUE, "-"), ("ridge", "ridge (closed form)", AQUA, "--"), ("mlp", "MLP adapter (gradient-trained)", GRAY, ":")]:
     d = an[an.method == kind]
     ax.plot(d.n_anchor, d.value_r2, ls, marker="o", color=col, lw=2, ms=4, label=lab)
-ax.set_xscale("log", base=2); ax.set_xlabel("calibration anchors"); ax.set_ylabel("zero-shot value-head R² (median, all targets)"); ax.set_ylim(min(-0.1, float(an[an.method.isin(["procrustes", "ridge", "mlp"])].value_r2.min()) - 0.05), 1.02)
+ax.set_xscale("log", base=2); ax.set_xlabel("calibration anchors"); ax.set_ylabel("zero-shot value-head R²\n(median, robots that pass the gate)"); ax.set_ylim(min(-0.1, float(an[an.method.isin(["procrustes", "ridge", "mlp"])].value_r2.min()) - 0.05), 1.02)
 ax.legend(frameon=False, fontsize=8, loc="lower right")
-ax.set_title("How many calibration poses does a key need?", fontsize=9, color=TXT, loc="left")
+ax.set_title("How many calibration poses does a key need?\n(exploratory; anchor consensus not unit-normalised, see ERRATA 4)", fontsize=9, color=TXT, loc="left")
 fig.tight_layout(); fig.savefig(os.path.join(F, "fig3_anchors.png"), dpi=180); plt.close(fig)
 
 # ---- Fig 4: swap matrix (rotation) ----
