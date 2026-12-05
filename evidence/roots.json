@@ -1,0 +1,9 @@
+{
+ "analysis": "../analysis",
+ "runs": "../runs",
+ "tests": "../tests",
+ "sources": "../sources",
+ "code": "..",
+ "demo": "../demo",
+ "EVIDENCE_URL": ""
+}

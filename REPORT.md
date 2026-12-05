@@ -1,0 +1,167 @@
+# Plato's Key for robots: one rotation moves a fleet's knowledge into a new robot body
+
+*Alloy Robotics × OpenAI Physical AI Hackathon, 5 December 2026. Everything below is a simulation of 2-D
+planar arms (see "What is simulated"). Every number links to the saved output that produced it on the
+evidence page.*
+
+## Summary
+
+RESULTS_SUMMARY_PENDING
+
+## 1. The problem and the idea
+
+When a team moves to new robot hardware, the expensive learned parts usually start again from zero: value
+functions, safety knowledge paid for in failures, success detectors. The body changed, but the world did not.
+
+[Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) (Hazy Research, 25 Nov 2026)
+showed that one language model can read another model's internal representation of a fact after one
+closed-form rotation and scale. We asked the robotics version: do world models trained separately on different
+bodies, action spaces and sensors learn the same world up to a rotation, and can a new robot use the fleet's
+learned knowledge through that rotation with no task labels of its own?
+
+`robokey` is a stage in the training pipeline. After any robot is trained, it deposits a key into a KeyRing.
+A new robot trains only its own world model on reward-free play, runs a fixed calibration routine with its
+own inverse kinematics, and gets the fleet's value and hazard heads through one closed-form rotation, after a
+label-free check decides whether the key can be trusted.
+
+## 2. What is new
+
+Compared with the closest work we found (`sources/SOURCES.md`):
+
+- **Plato's Key** maps hidden states between language models using shared facts. We apply the same closed-form
+  map (one rotation and one scale) to *world models of different robot bodies*, and use it to transfer
+  value and hazard heads into a planner.
+- **Policy Stitching and Perception Stitching** (arXiv 2309.13753, 2406.19971) align modules using relative
+  representations, which have to be built into training. **Cross-embodiment latent alignment** (arXiv
+  2406.01968) and **UniLatent** (arXiv 2611.10061) train an alignment network. Our key is fitted after
+  training in closed form, in about a millisecond, from a calibration routine.
+- Additions we did not find in prior work: (a) **calibration anchors**, a fixed list of task-space poses that
+  every past and future robot visits with its own IK, standing in for Plato's Key's shared facts; (b) a
+  **key-ready world-model recipe** that makes separately trained world models rotation-compatible, including
+  **calibration whitening** (whiten the world latent on the shared calibration poses, not each robot's own
+  play data); (c) a **label-free read-back gate** that decides whether to deploy a key and which robots join
+  the ring; (d) a **KeyRing**, which uses generalised Procrustes analysis to put a whole fleet in one frame.
+
+This novelty statement comes from a literature search on 5 December 2026 (abstracts and summaries, not full
+papers). It is not an exhaustive review.
+
+## 3. Setup and method
+
+**Fleet.** Six simulated planar arms share one world (`robokey/env.py`, `ZOO_SPEC`). They differ in body
+(2 to 6 links, different link lengths, joint gains and base poses), in action space (one joint-velocity
+command per joint) and in sensors. Each robot observes the sine and cosine of its joint angles, its
+end-effector position in its own base frame, and the goal and hot-plate positions in its own base frame
+through one of three sensor types: Cartesian (A2, D5), polar range-and-bearing (B3, F6), or a 6×6
+radial-basis "heat-map" code standing in for a coarse camera (C4, E3).
+
+**Task.** Move the end effector to within 0.06 of the goal in 80 steps without touching a hot plate of
+radius 0.15. In about 60% of episodes the plate sits on the straight line from start to goal.
+
+**World models.** Each robot trains its own latent world model (encoder, residual latent dynamics,
+decoder) on reward-free random play only: 1,000 trajectories of 40 steps. No rewards, labels or plate contact are needed.
+
+**Knowledge heads (the expensive part).** A library robot's value head (shortest-path cost-to-go around the
+plate) and clearance head (distance to the plate edge) are trained on its own labelled states. In this
+simulator the labels are exact geometry. In a real fleet they would come from RL, human labels or failures.
+
+**Calibration anchors.** A fixed list of task-space configurations (goal position, plate position,
+end-effector position). Every robot visits the same list with its own inverse kinematics. Three
+disjoint lists are used: whitening during training (seed 777, 2,048 poses), key fitting (seed 333, 512 poses)
+and held-out testing (seed 444, 1,000 poses).
+
+**Key.** Plato's-Key map from the new robot's world latent to the library's: one orthogonal rotation and
+one global scale, `z_lib ≈ μ_lib + s·R(z_new − μ_new)`, with `R = UVᵀ` from the SVD of the centred
+cross-covariance and `s` the ratio of Frobenius norms. Closed form, no gradient steps.
+Controls: a random rotation with the same means and scale, and Procrustes fitted on shuffled anchor pairs.
+Alternatives: ridge regression (closed form, penalty by 5-fold CV) and an MLP adapter trained by gradient descent.
+
+**KeyRing.** Generalised Procrustes analysis over the library robots puts every member in one universal
+frame. Heads are trained on the pooled, keyed experience of all members. A new robot fits one key into the ring.
+
+**Read-back gate.** Calibration poses are known by construction. The ring trains a probe on its members'
+calibration latents only. A new robot's keyed held-out calibration latents are read back through it, and the
+gate statistic is the worst of the median goal, plate and end-effector position errors. Deploy if ≤ 0.10. The
+same test, leave-one-out, decides which library robots join the ring. No task data is used.
+
+**Control.** Random-shooting MPC in the new robot's own latent world model (256 candidate actions, horizon 3),
+scoring candidates with the (keyed) value head plus a penalty when the (keyed) clearance head drops below 0.08.
+
+**The key-ready recipe** (found in the development-seed pilot):
+1. Split the latent into an 8-dimensional world part (keyed) and a body part (never transferred).
+2. Balance the reconstruction loss across sensor groups (joints, end effector, goal sensor, plate sensor).
+3. Calibration whitening: compute the isotropy penalty `‖Cov(z) − I‖²` on the shared training-calibration poses,
+   not on each robot's own play data.
+4. (v2 only) Per-stream encoders: the end-effector stream and the exteroceptive stream get separate encoders
+   inside the world latent (2 + 6 dimensions).
+
+## 4. Results
+
+### 4.1 Pre-registered recipe (v1), fresh seeds 1 and 2
+
+V1_PENDING
+
+### 4.2 Improved recipe (v2, chosen after the pilot), fresh seeds 3 and 4
+
+V2_PENDING
+
+### 4.3 Exploratory comparisons
+
+EXPLORATORY_PENDING
+
+### 4.4 How the recipe was found (pilot, development seed 0, exploratory)
+
+The recipe was developed on development seed 0, whose results are not used in any test. Swap test
+(30 ordered robot pairs): a key is fitted on 512 calibration poses; the donor's latents for 1,000 other
+calibration poses are keyed into the recipient's frame and read by the recipient's own world-state probe (trained on
+the recipient's play data). The score is R² of the decoded goal, plate and end-effector positions.
+Source: `analysis/pilot/recipe_progression.csv` (from `runs/_pilot/`).
+
+| Recipe step | Rotation R², median (all 30 pairs) | Pairs of metric-sensor robots (12) | Pairs involving a heat-map robot (18) | Random-rotation control |
+|---|---|---|---|---|
+| 1. Plain world model (32-d latent, whitened on own play data) | 0.72 | 0.77 | 0.69 | −1.31 |
+| 2. + split world / body latent (world part keyed) | 0.03 | 0.95 | −5.26 | −1.37 |
+| 2b. Split, without the isotropy term | 0.63 | 0.84 | −3.59 | −1.62 |
+| 3. + sensor-group-balanced reconstruction | 0.83 | 0.95 | 0.80 | −1.35 |
+| 3b. Same, 6-d world latent | 0.61 | 0.90 | 0.38 | −1.47 |
+| 4. + calibration whitening (**v1 recipe**) | 0.68 | 0.97 | 0.53 | −1.10 |
+| 5. + per-stream encoders (**v2 recipe**) | 0.96 | 0.97 | 0.94 | −0.87 |
+
+Two steps helped one kind of robot and hurt the other. Splitting the latent raised metric-sensor pairs from
+0.77 to 0.95 but broke pairs involving a heat-map robot (median −5.26); the median keyed end-effector error rose
+from 0.25 to 0.55. Calibration whitening raised metric-sensor pairs to 0.97 but lowered heat-map pairs from 0.80 to
+0.53. Per-stream encoders (a separate encoder for the end-effector stream) brought heat-map pairs to 0.94 while
+keeping metric-sensor pairs at 0.97, and cut the median keyed end-effector error to 0.02.
+
+### 4.5 Stretch: keys without paired calibration poses (exploratory)
+
+STRETCH_PENDING
+
+### 4.6 Live demo: bring up a robot that has never existed
+
+DEMO_PENDING
+
+## 5. What is simulated, mocked or limited
+
+- Everything runs in a simple simulator: 2-D planar arms, kinematic joint-velocity control, contact checked
+  for the end effector only. No physics engine and no real hardware.
+- The library robots' value and clearance heads are trained on exact geometric labels from the simulator
+  (shortest path around the hot plate). In a real fleet these labels would come from RL, human labels or
+  failures. This prototype tests what happens after a robot has them.
+- "Heat-map" sensors are a 6×6 radial-basis code standing in for a coarse camera. They are not images.
+- The calibration routine assumes every robot can reach the listed poses with its own IK and can observe the
+  goal and plate positions there. In this simulator, sensors report world positions directly.
+- Six robots and two seeds per recipe. Sign-test p-values treat robot pairs within a seed as independent,
+  but they share models. The bootstrap resamples episodes within each robot-seed, not robots.
+- A third head (success detector) is trained and scored in the head tables (`success_auc`) but is not used by
+  the planner and is not part of any hypothesis. It is not discussed here.
+- LIMITS_PENDING
+
+## 6. Provenance
+
+PROVENANCE_PENDING
+
+## AI tools used
+
+Claude Code (Claude Opus 5.5) did the research, code, experiments, analysis and this write-up. Codex
+(OpenAI) did a read-only code review (`codex_work/REVIEW.md`), the slide deck and the video shot list, in
+`codex_work/`.
