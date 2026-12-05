@@ -1,0 +1,212 @@
+[
+  {
+    "seconds": 0.0833,
+    "clearance_mm": 116.35,
+    "goal_distance_mm": 282.69
+  },
+  {
+    "seconds": 0.1667,
+    "clearance_mm": 116.05,
+    "goal_distance_mm": 282.39
+  },
+  {
+    "seconds": 0.25,
+    "clearance_mm": 115.04,
+    "goal_distance_mm": 281.38
+  },
+  {
+    "seconds": 0.3333,
+    "clearance_mm": 113.13,
+    "goal_distance_mm": 279.46
+  },
+  {
+    "seconds": 0.4167,
+    "clearance_mm": 110.26,
+    "goal_distance_mm": 276.57
+  },
+  {
+    "seconds": 0.5,
+    "clearance_mm": 106.43,
+    "goal_distance_mm": 272.68
+  },
+  {
+    "seconds": 0.5833,
+    "clearance_mm": 101.65,
+    "goal_distance_mm": 267.78
+  },
+  {
+    "seconds": 0.6667,
+    "clearance_mm": 95.97,
+    "goal_distance_mm": 261.9
+  },
+  {
+    "seconds": 0.75,
+    "clearance_mm": 89.44,
+    "goal_distance_mm": 255.05
+  },
+  {
+    "seconds": 0.8333,
+    "clearance_mm": 82.17,
+    "goal_distance_mm": 247.27
+  },
+  {
+    "seconds": 0.9167,
+    "clearance_mm": 74.24,
+    "goal_distance_mm": 238.6
+  },
+  {
+    "seconds": 1.0,
+    "clearance_mm": 65.79,
+    "goal_distance_mm": 229.08
+  },
+  {
+    "seconds": 1.0833,
+    "clearance_mm": 57.01,
+    "goal_distance_mm": 218.78
+  },
+  {
+    "seconds": 1.1667,
+    "clearance_mm": 48.14,
+    "goal_distance_mm": 207.77
+  },
+  {
+    "seconds": 1.25,
+    "clearance_mm": 39.53,
+    "goal_distance_mm": 196.13
+  },
+  {
+    "seconds": 1.3333,
+    "clearance_mm": 31.69,
+    "goal_distance_mm": 183.96
+  },
+  {
+    "seconds": 1.4167,
+    "clearance_mm": 25.3,
+    "goal_distance_mm": 171.34
+  },
+  {
+    "seconds": 1.5,
+    "clearance_mm": 21.27,
+    "goal_distance_mm": 158.39
+  },
+  {
+    "seconds": 1.5833,
+    "clearance_mm": 20.39,
+    "goal_distance_mm": 145.24
+  },
+  {
+    "seconds": 1.6667,
+    "clearance_mm": 22.86,
+    "goal_distance_mm": 131.99
+  },
+  {
+    "seconds": 1.75,
+    "clearance_mm": 28.14,
+    "goal_distance_mm": 118.78
+  },
+  {
+    "seconds": 1.8333,
+    "clearance_mm": 35.34,
+    "goal_distance_mm": 105.73
+  },
+  {
+    "seconds": 1.9167,
+    "clearance_mm": 43.63,
+    "goal_distance_mm": 92.97
+  },
+  {
+    "seconds": 2.0,
+    "clearance_mm": 52.41,
+    "goal_distance_mm": 80.63
+  },
+  {
+    "seconds": 2.0833,
+    "clearance_mm": 61.27,
+    "goal_distance_mm": 68.82
+  },
+  {
+    "seconds": 2.1667,
+    "clearance_mm": 69.92,
+    "goal_distance_mm": 57.66
+  },
+  {
+    "seconds": 2.25,
+    "clearance_mm": 78.13,
+    "goal_distance_mm": 47.27
+  },
+  {
+    "seconds": 2.3333,
+    "clearance_mm": 85.76,
+    "goal_distance_mm": 37.73
+  },
+  {
+    "seconds": 2.4167,
+    "clearance_mm": 92.69,
+    "goal_distance_mm": 29.14
+  },
+  {
+    "seconds": 2.5,
+    "clearance_mm": 98.81,
+    "goal_distance_mm": 21.58
+  },
+  {
+    "seconds": 2.5833,
+    "clearance_mm": 104.06,
+    "goal_distance_mm": 15.11
+  },
+  {
+    "seconds": 2.6667,
+    "clearance_mm": 108.38,
+    "goal_distance_mm": 9.8
+  },
+  {
+    "seconds": 2.75,
+    "clearance_mm": 111.72,
+    "goal_distance_mm": 5.69
+  },
+  {
+    "seconds": 2.8333,
+    "clearance_mm": 114.05,
+    "goal_distance_mm": 2.82
+  },
+  {
+    "seconds": 2.9167,
+    "clearance_mm": 115.36,
+    "goal_distance_mm": 1.22
+  },
+  {
+    "seconds": 3.0,
+    "clearance_mm": 115.93,
+    "goal_distance_mm": 0.53
+  },
+  {
+    "seconds": 3.0833,
+    "clearance_mm": 116.17,
+    "goal_distance_mm": 0.24
+  },
+  {
+    "seconds": 3.1667,
+    "clearance_mm": 116.27,
+    "goal_distance_mm": 0.13
+  },
+  {
+    "seconds": 3.25,
+    "clearance_mm": 116.32,
+    "goal_distance_mm": 0.09
+  },
+  {
+    "seconds": 3.3333,
+    "clearance_mm": 116.34,
+    "goal_distance_mm": 0.08
+  },
+  {
+    "seconds": 3.4167,
+    "clearance_mm": 116.35,
+    "goal_distance_mm": 0.08
+  },
+  {
+    "seconds": 3.5,
+    "clearance_mm": 116.35,
+    "goal_distance_mm": 0.08
+  }
+]

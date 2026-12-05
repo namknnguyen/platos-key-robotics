@@ -1,0 +1,28 @@
+{
+  "scenario_run_id": "e540c2c93fd14e4ba74362754d76f80e",
+  "scenario": "t4_camera_check",
+  "sdk_version": "0.5.748",
+  "source_bundle_id": "src-2507bfc9e11a4f04929cf3c8334b09e364088e978fc8f1eaca1af814f8e46975",
+  "phase": "completed",
+  "outcome": "cancelled",
+  "results": {
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "CUDA available for later training"
+      }
+    ]
+  },
+  "error": "scenario run cancelled by user",
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 23472,
+      "sha256": "94e991ebb2445d22b4f3ea81858c77e93703896d0924451b48223c4dcf63e506",
+      "content_md5": "hjx9QK1mXcYqIDMqPAyLdA==",
+      "description": null
+    }
+  }
+}

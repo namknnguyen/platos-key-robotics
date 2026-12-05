@@ -1,0 +1,17 @@
+{
+ "seed": 40,
+ "synthetic": true,
+ "phase": "pilot",
+ "pair_wins": 6,
+ "coverage": {
+  "fit": 249,
+  "check": 243
+ },
+ "deploy": false,
+ "fallback": true,
+ "useful": true,
+ "members": [
+  "UR5e",
+  "Panda"
+ ]
+}

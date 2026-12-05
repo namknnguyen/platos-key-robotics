@@ -1,0 +1,102 @@
+{
+  "scenario_run_id": "7a2c83c578a54306a9cd3f0050cf5ded",
+  "phase": "finishing",
+  "outcome": "passed",
+  "results": {
+    "asset": "robots/so101-follower",
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "physics gripper traversed the sweep"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "full capture with varying nonempty camera frames"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "gripper body origin remained outside the hazard"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "gripper body origin reached the author-defined goal"
+      }
+    ],
+    "version": "v2",
+    "scripted": true,
+    "synthetic": true,
+    "physics_dt": 0.008333333333333333,
+    "camera_frames": 42,
+    "camera_backend": "trajectory",
+    "hazard_radius_m": 0.025,
+    "scenario_run_id": "7a2c83c578a54306a9cd3f0050cf5ded",
+    "goal_tolerance_m": 0.025,
+    "body_pose_reference": "/World/SO101/Geometry/base_link/shoulder_link/upper_arm_link/lower_arm_link/wrist_link/gripper_link",
+    "minimum_clearance_m": 0.020392825827002525,
+    "final_goal_distance_m": 0.00008271738624898717,
+    "straight_line_clearance_m": -0.025
+  },
+  "artifacts": {
+    "telemetry": {
+      "filename": "7a2c83c578a54306a9cd3f0050cf5ded.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4704,
+      "sha256": "076768d2d9e3f396f068560d529932986c70effa448436c10019cf0a8be5dfcd",
+      "content_md5": "ZFuMrZkJjdkkMcBY/DKf0Q==",
+      "description": null
+    },
+    "isaac_rgb.npz": {
+      "filename": "isaac_rgb.npz",
+      "content_type": "application/octet-stream",
+      "size_bytes": 494866,
+      "sha256": "976771e42df0efbea793e652fd76ec2bccaa6543977c24950d2dc1b1aa77ff69",
+      "content_md5": "Cgjc86GlbDxkU2Qj05sTqQ==",
+      "description": "Synthetic SO-101 Isaac Sim scripted reach"
+    },
+    "trajectory.csv": {
+      "filename": "trajectory.csv",
+      "content_type": "text/csv",
+      "size_bytes": 14808,
+      "sha256": "c82db9dffbab2fa0cca8b19da74d8e9d21df1a0a8c086c3455b3bf12af20f9f6",
+      "content_md5": "J0mNziX+SwZpdsQLgng54g==",
+      "description": "Synthetic SO-101 Isaac Sim scripted reach"
+    },
+    "so101-reach.gif": {
+      "filename": "so101-reach.gif",
+      "content_type": "image/gif",
+      "size_bytes": 504339,
+      "sha256": "6bb20c9a4ffafd1bce12252686e0f5ecf6f906abe788c982e6e293bb9beb5200",
+      "content_md5": "ykDRQU+TmvvSGNG4YgEM2w==",
+      "description": "Synthetic SO-101 Isaac Sim scripted reach"
+    },
+    "so101-reach.png": {
+      "filename": "so101-reach.png",
+      "content_type": "image/png",
+      "size_bytes": 19748,
+      "sha256": "f5ddceb2dadf22c6657527a81c651f3ccd4144db5e72b8aceb10635c3f3b8215",
+      "content_md5": "rXQaD+YUFlBZmKGvOSB5Aw==",
+      "description": "Synthetic SO-101 Isaac Sim scripted reach"
+    },
+    "measurements.json": {
+      "filename": "measurements.json",
+      "content_type": "application/json",
+      "size_bytes": 571,
+      "sha256": "66954dd4ca4ec0a52353424fe8a2be9ee08df166c0bdae2ebb16bf64727464a2",
+      "content_md5": "wKw37loCzpkVkrJ9UxqV1A==",
+      "description": "Synthetic SO-101 Isaac Sim scripted reach"
+    }
+  },
+  "error": null,
+  "started_at": 1796446645942807,
+  "completed_at": null,
+  "source_bundle_id": "src-a149f4787b599852bd99a43303b272003f6cba3f292fc011341361a0c001e26d",
+  "session_id": "ses-4P00DHHPQZHC8XWJ8DJBQS3SB8",
+  "execution_owner": "platform",
+  "queue_deadline_at": 1796448835881602,
+  "wait_condition": null,
+  "failure_kind": null
+}

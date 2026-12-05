@@ -1,0 +1,90 @@
+{
+  "scenario_run_id": "2b56b54a96a046149785b2f25085ebb7",
+  "sdk_version": "0.5.748",
+  "phase": "completed",
+  "outcome": "passed",
+  "error": null,
+  "results": {
+    "seed": 40,
+    "phase": "development_pilot",
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "A2 CUDA CNN update and checkpoint round trip"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "B3 CUDA CNN update and checkpoint round trip"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "C4 CUDA CNN update and checkpoint round trip"
+      }
+    ],
+    "robots": [
+      "A2",
+      "B3",
+      "C4"
+    ],
+    "synthetic": true,
+    "steps_per_body": 500,
+    "heldout_episodes_per_body": 32
+  },
+  "source_bundle_id": "src-7937fd4a6528c81a2f6da00b8d6343328f721322b9251854ae01ada8fd1ec2cb",
+  "session_id": "ses-13BF93ZPGM2KA9GYZ0CG6PN14Q",
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 882,
+      "sha256": "e358eae3ee743b96d821fddb782e6f07e4965c009b607dfba16f7548a7733307",
+      "content_md5": "M9A6qgOxj8V8aSwuA8z6aw==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "2b56b54a96a046149785b2f25085ebb7.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4705,
+      "sha256": "d6dc1fa685b6f32dcc43472c45c5a0e6feaabd6fc51d00ef9edbbb7db7c4ed73",
+      "content_md5": "+jE4V91PYjUd/+IewtHO5g==",
+      "description": null
+    },
+    "A2_pilot40.pt": {
+      "filename": "A2_pilot40.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2063413,
+      "sha256": "b68ca9f6a43467fd13fc4ac641e8d280e1e0096ff9f1a1760e3a68556625f6ea",
+      "content_md5": "1ZuCPSN90uc4DRdpZULXqw==",
+      "description": "Synthetic seed-40 pilot A2 weights"
+    },
+    "B3_pilot40.pt": {
+      "filename": "B3_pilot40.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2065973,
+      "sha256": "8f538e124f07b70e7a667255f359901f014b720595feb119e506925ce22da477",
+      "content_md5": "8E91lEzXyU+ThQJuRTiaYQ==",
+      "description": "Synthetic seed-40 pilot B3 weights"
+    },
+    "C4_pilot40.pt": {
+      "filename": "C4_pilot40.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2068533,
+      "sha256": "7a074a174ac208a11e52fc525c15e0ab7864a7c15cfd079faddedcb1d5e904b5",
+      "content_md5": "oAnzBpdKbOORWr6r1HCe2Q==",
+      "description": "Synthetic seed-40 pilot C4 weights"
+    },
+    "pilot_evidence.zip": {
+      "filename": "pilot_evidence.zip",
+      "content_type": "application/zip",
+      "size_bytes": 41156,
+      "sha256": "9a7834736d7d5e8edbd8c4b4d82226cf26a54db1314b488dd4ad9f9ba49fb671",
+      "content_md5": "3KrKdwd63SF/Y28jsv/kWQ==",
+      "description": "Synthetic pilot configuration, training and held-out episode rows"
+    }
+  },
+  "started_at": 1796439744569327,
+  "completed_at": 1796439847269608
+}

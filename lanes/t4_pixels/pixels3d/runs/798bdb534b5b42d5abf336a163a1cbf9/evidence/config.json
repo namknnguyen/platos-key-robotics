@@ -1,0 +1,78 @@
+{
+ "env": {
+  "run": "20261205-045853",
+  "timezone": "UTC +0000",
+  "python": "3.12.3",
+  "host": "826a13d2d97e",
+  "git_commit": ""
+ },
+ "config": {
+  "lane": "t4_pixels",
+  "seeds": [
+   40
+  ],
+  "phase": "pilot",
+  "synthetic": true,
+  "compute": "antioch",
+  "machine": "826a13d2d97e",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "scenario_run_id": "798bdb534b5b42d5abf336a163a1cbf9",
+  "t1_commit": "38fa672d0e46d04fc40ad11c52fe30762914a1d4",
+  "so101_scale": 2,
+  "world": "3D robot kinematics, fixed-height goal and hazard, EE-only spherical clearance",
+  "recipe": {
+   "seed": 40,
+   "steps": 400,
+   "batch_size": 64,
+   "rollout": 3,
+   "learning_rate": 0.001
+  },
+  "train_episodes": 96,
+  "eval_episodes": 32,
+  "frames": 17,
+  "cameras": {
+   "UR5e": {
+    "yaw": -0.6,
+    "elevation": 0.7,
+    "width": 1.1
+   },
+   "Panda": {
+    "yaw": 0.25,
+    "elevation": 0.91,
+    "width": 1.16
+   },
+   "SO101": {
+    "yaw": 1.02,
+    "elevation": 0.77,
+    "width": 1.12
+   }
+  },
+  "probe_steps": 600,
+  "head_steps": 900,
+  "gate_metres": 0.05,
+  "scene_seeds": {
+   "fit": 333,
+   "check": 444,
+   "whiten": 777
+  },
+  "scene_counts": {
+   "fit": 256,
+   "check": 256,
+   "whiten": 192
+  },
+  "source_sha256": {
+   "pilot.py": "8c67c4d4a230625448de257294f6ec919f6274ec96a53bc4ee459b7edb145472",
+   "model.py": "b9cbcb7e0372ae5769a756091192dd3a08447b74dd2bb34df5f468aa3a8ece6e",
+   "scene.py": "7b1931b60e5fbb98fb53de3fa2328666cc5f7d8dae2d91fbc698b3ea62a52a49",
+   "t1_env.py": "db0536940e14d922e41fbc087493cf34412b1ee5063de6f493855fffe1517bb8",
+   "pixel_wm.py": "cbff1710b55050e144d9f62054b25198fa48bd514225a739468f8b772f109377",
+   "key.py": "fb0c1041d90906797b3d653eacdbfefa3faa493b999024e29d7c7572cc64418b",
+   "pipeline.py": "72480f57330def7aa6e099a6aa7e5ff57da788abd0208dc575ab5599f9102df8",
+   "runlog.py": "ea627ec4c4493211861ec7f23f83acc652baa10c41ac16192e1def56d2279ed5",
+   "wm.py": "4811ce0d285ee3fad7e74ac36ca813fc607bab5fdf42c8122cd0f5dc8a08079f"
+  }
+ }
+}

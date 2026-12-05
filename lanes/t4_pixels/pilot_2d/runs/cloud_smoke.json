@@ -1,0 +1,43 @@
+{
+  "scenario_run_id": "7c94ec901e6d4cbba2725dfc94cd2172",
+  "scenario": "falling_cube",
+  "sdk_version": "0.6.21",
+  "source_bundle_id": "src-fcc6e3794ce4c98725e1d49cc885a472ae01ce40ed27cc18134e55dab493c6a6",
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "cube fell"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "cube rests on ground"
+      }
+    ],
+    "final_height_m": 0.05000194534659386,
+    "final_speed_m_s": 0.04612896591424942
+  },
+  "error": null,
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 22625,
+      "sha256": "215199a5b31bc5baf8ac8c768f9aa040c8256fcb2272440e1dc9fdc4c36835b6",
+      "content_md5": "MH7ccFQYFjh514LOBV0I9w==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "7c94ec901e6d4cbba2725dfc94cd2172.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4709,
+      "sha256": "379f8f8fa822df0c9b9a73e5ee52eb7f4787c89042fba6a324afe75ff80e9edf",
+      "content_md5": "8ctI0aZmZpVIQg9V5iV7RA==",
+      "description": null
+    }
+  }
+}

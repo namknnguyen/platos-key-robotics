@@ -1,0 +1,86 @@
+{
+  "scenario_run_id": "798bdb534b5b42d5abf336a163a1cbf9",
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "seed": 40,
+    "phase": "pilot",
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "complete exploratory scores"
+      }
+    ],
+    "deploy": false,
+    "useful": true,
+    "members": [
+      "UR5e",
+      "Panda"
+    ],
+    "coverage": {
+      "fit": 249,
+      "check": 243
+    },
+    "fallback": true,
+    "pair_wins": 6,
+    "synthetic": true
+  },
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 957,
+      "sha256": "6dd7c03fe57fbc3915ed28601e4409ebaba49a792d4094b4b2ca593cafc2da9c",
+      "content_md5": "kWciDjLDpp4xC7j2gUYPHQ==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "798bdb534b5b42d5abf336a163a1cbf9.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4703,
+      "sha256": "6d48d7fdfb474b06be316b7690285cfa9c6def5752b9f45c7cfd36bf34904395",
+      "content_md5": "RU5xsBRGSpxoXfZoppYtCQ==",
+      "description": null
+    },
+    "UR5e_s40.pt": {
+      "filename": "UR5e_s40.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2073485,
+      "sha256": "cb000e9f70a9b5f1f9e7ae71ed9390a75b51b78457f4cb2fc3881816a2a590eb",
+      "content_md5": "l+x/Tui3UKfblF8oCbDhSg==",
+      "description": "Synthetic exploratory UR5e 3D RGB world-model weights"
+    },
+    "Panda_s40.pt": {
+      "filename": "Panda_s40.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2076225,
+      "sha256": "9e64d860e103c6f5c8072dbaf3308e213163f297e474366ac4a8e28c8058a08e",
+      "content_md5": "CxiszHyQHsGimNt3BCNRgw==",
+      "description": "Synthetic exploratory Panda 3D RGB world-model weights"
+    },
+    "SO101_s40.pt": {
+      "filename": "SO101_s40.pt",
+      "content_type": "application/vnd.snesdev-page-table",
+      "size_bytes": 2070977,
+      "sha256": "7d4960ee88fae1b64422be5ec141e7ea785d2250e96f7266aeacacd3e58988b6",
+      "content_md5": "tnRp5LZqTZBvO/vXfVgmRA==",
+      "description": "Synthetic exploratory SO101 3D RGB world-model weights"
+    },
+    "pilot_evidence.zip": {
+      "filename": "pilot_evidence.zip",
+      "content_type": "application/zip",
+      "size_bytes": 264972,
+      "sha256": "ed3d029ddf7b667398aca1b6d38f2e8f954b7f2115f0fdda896293868b1ba0a8",
+      "content_md5": "J06k3RxgYciE9HFX+3eHbg==",
+      "description": "Synthetic exploratory 3D SO-101 transfer evidence"
+    }
+  },
+  "error": null,
+  "started_at": 1796446730751202,
+  "completed_at": 1796446794413994,
+  "source_bundle_id": "src-f8cb48c768a96208fc4d600f6cc26bd15ee86f296c311dea826cd92a1e1323c4",
+  "session_id": "ses-4P00DHHPQZHC8XWJ8DJBQS3SB8",
+  "execution_owner": "platform",
+  "queue_deadline_at": 1796450308549775
+}

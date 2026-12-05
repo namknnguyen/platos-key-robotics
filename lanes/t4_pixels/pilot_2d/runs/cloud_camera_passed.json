@@ -1,0 +1,110 @@
+{
+  "scenario_run_id": "09b7b2a3775c4645a46f857c2306a68b",
+  "scenario": "t4_camera_check",
+  "sdk_version": "0.5.748",
+  "source_bundle_id": "src-dd634de9bb38cc421b95edee60e9842e92556fe848f6fd98f818b0fa9c2c1a40",
+  "service_image_digests": {
+    "sim": "api.preview.antioch.com/antioch-images-builds@sha256:eede90baa29bd065fea0f84e667e344338a79e1c8932461b753e8e727d0752b0"
+  },
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "seed": 40,
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "CUDA available for later training"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_ik_valid"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_goal_visible"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_hazard_visible"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_centroids_match"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_frames_fresh"
+      }
+    ],
+    "images": 9,
+    "robots": [
+      "A2",
+      "B3",
+      "C4"
+    ],
+    "runtime": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "cuda_available": true,
+      "gpu_memory_bytes": 101973819392
+    },
+    "training": false,
+    "synthetic": true,
+    "world_states": 3,
+    "render_wall_seconds": 6.882912228999885
+  },
+  "error": null,
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 26763,
+      "sha256": "7468c307d9fb636d53dfd8dd49ba7cbaf6f13557dc795564e47908a86962d96e",
+      "content_md5": "NPWYWfKyQuOY8nCXa4QQDw==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "09b7b2a3775c4645a46f857c2306a68b.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4703,
+      "sha256": "78af04be20e61fb4c4a819598b9b8a5363278c8464742506c9c1de706e9859ea",
+      "content_md5": "+FcWcSneroijM/M3KnUMOQ==",
+      "description": null
+    },
+    "camera_strip.png": {
+      "filename": "camera_strip.png",
+      "content_type": "image/png",
+      "size_bytes": 34259,
+      "sha256": "282760232bb95786374281d16dbd5e5f053659c2eb9f650303489c4f2e5ba2f4",
+      "content_md5": "hLYi4sMab2itK7QhO6Fz9A==",
+      "description": "Synthetic camera plumbing, not trained transfer"
+    },
+    "measurements.json": {
+      "filename": "measurements.json",
+      "content_type": "application/json",
+      "size_bytes": 1937,
+      "sha256": "f0542189fcd3bf51341862c328addfd973cc5807aee6b4baeae0986dd8c69fa2",
+      "content_md5": "5iISDxZ5qygeerIVZTz4gw==",
+      "description": null
+    },
+    "camera_evidence.zip": {
+      "filename": "camera_evidence.zip",
+      "content_type": "application/zip",
+      "size_bytes": 44795,
+      "sha256": "9a6b61a8b54758d50a524e13ba7d291c1ad614c962500da51d781ea4ef7bd8d1",
+      "content_md5": "AIko0Hztk81hNl4adS4fkA==",
+      "description": "Raw RGB, matched states, rows, config and hashes"
+    }
+  },
+  "queued_at": 1796438071266266,
+  "started_at": 1796438090433594,
+  "completed_at": 1796438113866652,
+  "interpretation": "Original numerical checks passed, but visual review rejected these images for faint previous-pose ghosting. Synthetic pilot seed 40; no training. Retained as development evidence, not accepted camera output. A post hoc pilot revision adds a faint-marker outlier check, DLSS history reset, Quality mode and higher native resolution."
+}

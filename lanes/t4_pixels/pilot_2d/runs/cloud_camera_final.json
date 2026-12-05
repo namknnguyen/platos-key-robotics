@@ -1,0 +1,115 @@
+{
+  "scenario_run_id": "7b11109712f74abda684908397d6dd47",
+  "scenario": "t4_camera_check",
+  "sdk_version": "0.5.748",
+  "source_bundle_id": "src-ec16d8d16576b79a70c0e89e3454cb431f585929462fd1df6f6d57a0abe7ab6b",
+  "service_image_digests": {
+    "sim": "api.preview.antioch.com/antioch-images-builds@sha256:eede90baa29bd065fea0f84e667e344338a79e1c8932461b753e8e727d0752b0"
+  },
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "seed": 40,
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "CUDA available for later training"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_ik_valid"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_goal_visible"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_hazard_visible"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_centroids_match"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_markers_localized"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "all_frames_fresh"
+      }
+    ],
+    "images": 9,
+    "robots": [
+      "A2",
+      "B3",
+      "C4"
+    ],
+    "runtime": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "cuda_available": true,
+      "gpu_memory_bytes": 101973819392
+    },
+    "training": false,
+    "synthetic": true,
+    "world_states": 3,
+    "render_wall_seconds": 5.607448290000093
+  },
+  "error": null,
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 26996,
+      "sha256": "76f6f88891d2efa7b1d38c4bdfba2efa5445fcc3f6bd35cc522c08a0fe906a43",
+      "content_md5": "5hjBf20EqZKdClgEfRTxfg==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "7b11109712f74abda684908397d6dd47.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4703,
+      "sha256": "3ff4aa3127efc188c3313d19a23918a24356fbe3e254c8e0551232d218bdc35a",
+      "content_md5": "8XSGdgNcZVlYBPh0AwU8bg==",
+      "description": null
+    },
+    "camera_strip.png": {
+      "filename": "camera_strip.png",
+      "content_type": "image/png",
+      "size_bytes": 27317,
+      "sha256": "02e604eab3a9491c0dee1345a94f6e630f17e30667bece3bd6502e8cf89f54f6",
+      "content_md5": "NfAXWnz2XieclJBO3cYBeA==",
+      "description": "Synthetic camera plumbing, not trained transfer"
+    },
+    "measurements.json": {
+      "filename": "measurements.json",
+      "content_type": "application/json",
+      "size_bytes": 2140,
+      "sha256": "fb6daadef5379ec5f3d7c940a3657cc29c50b948bf5054dd1863823568941950",
+      "content_md5": "qQMocsMGXg/fxwwyStwXjw==",
+      "description": null
+    },
+    "camera_evidence.zip": {
+      "filename": "camera_evidence.zip",
+      "content_type": "application/zip",
+      "size_bytes": 34000,
+      "sha256": "3470985566ded1d767693666662254c816198402cece02c432c73a17667e97db",
+      "content_md5": "eBQC3K2d9E09iLaGOaQMCw==",
+      "description": "Raw RGB, matched states, rows, config and hashes"
+    }
+  },
+  "queued_at": 1796438951778864,
+  "started_at": 1796438961595988,
+  "completed_at": 1796438983568504,
+  "interpretation": "Synthetic pilot camera/compute checkpoint only; no learned-transfer or training result. Same-code retry passed after a cold-session timeout; root cause of cold startup remains unproven."
+}

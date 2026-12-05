@@ -1,5 +1,7 @@
 # t4_pixels status · 5 December 2026
 
+The consolidated lane is ready for integration. [HANDOVER.md](HANDOVER.md) summarizes claims and limits. [Replay exports](replays/README.md) include standalone 2D and 3D HTML plus video, GIF and animated USD. The earlier camera and training runs are in [pilot_2d](pilot_2d/README.md), and the exploratory RGB pilot and native SO-101 run are in [pixels3d](pixels3d/README.md).
+
 The two preregistered Antioch runs finished at 14:56 and 15:04 AEDT. The two-seed floor missed the approximate 14:00 milestone. The full floor and alignment target are complete for the 15:45 lane handoff.
 
 | Rung | Outcome | Evidence |

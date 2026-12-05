@@ -1,0 +1,35 @@
+{
+  "scenario_run_id": "83b9cd2f658542b4b46fb6a09ddad1fc",
+  "scenario": "t4_camera_check",
+  "sdk_version": "0.6.21",
+  "source_bundle_id": "src-9c0e602f340c3979edfb57afef70dfd0b698d335307173904b6ed6729750bbce",
+  "service_image_digests": {
+    "sim": "api.preview.antioch.com/antioch-images-builds@sha256:eede90baa29bd065fea0f84e667e344338a79e1c8932461b753e8e727d0752b0"
+  },
+  "phase": "completed",
+  "outcome": "timeout",
+  "results": {
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "CUDA available for later training"
+      }
+    ]
+  },
+  "error": "scenario run '83b9cd2f658542b4b46fb6a09ddad1fc' exceeded its execution timeout",
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 26303,
+      "sha256": "a53518c320976e17e0e525db3a0f096933b7cecae7e09eb5ee41e71cdfd2e0cc",
+      "content_md5": "7WbiZhjjumlhwRG8KfPu1g==",
+      "description": null
+    }
+  },
+  "queued_at": 1796438342067340,
+  "started_at": 1796438623299772,
+  "completed_at": 1796438929106018,
+  "interpretation": "Post hoc pilot image-quality revision on a fresh session: CUDA passed, but the first Replicator capture stalled and the five-minute execution timeout fired. No images produced. A same-configuration retry tests whether cold startup/cache state was involved."
+}

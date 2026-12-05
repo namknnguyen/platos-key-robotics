@@ -1,0 +1,16 @@
+{
+  "scenario_run_id": "7a2c83c578a54306a9cd3f0050cf5ded",
+  "synthetic": true,
+  "scripted": true,
+  "camera_backend": "trajectory",
+  "asset": "robots/so101-follower",
+  "version": "v2",
+  "physics_dt": 0.008333333333333333,
+  "camera_frames": 42,
+  "body_pose_reference": "/World/SO101/Geometry/base_link/shoulder_link/upper_arm_link/lower_arm_link/wrist_link/gripper_link",
+  "goal_tolerance_m": 0.025,
+  "hazard_radius_m": 0.025,
+  "minimum_clearance_m": 0.020392825827002525,
+  "final_goal_distance_m": 8.271738624898717e-05,
+  "straight_line_clearance_m": -0.025
+}

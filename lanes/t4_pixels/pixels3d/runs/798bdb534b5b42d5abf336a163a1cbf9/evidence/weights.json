@@ -1,0 +1,17 @@
+[
+ {
+  "robot": "UR5e",
+  "sha256": "cb000e9f70a9b5f1f9e7ae71ed9390a75b51b78457f4cb2fc3881816a2a590eb",
+  "cnn_weight_delta": 0.0579349547624588
+ },
+ {
+  "robot": "Panda",
+  "sha256": "9e64d860e103c6f5c8072dbaf3308e213163f297e474366ac4a8e28c8058a08e",
+  "cnn_weight_delta": 0.0615704208612442
+ },
+ {
+  "robot": "SO101",
+  "sha256": "7d4960ee88fae1b64422be5ec141e7ea785d2250e96f7266aeacacd3e58988b6",
+  "cnn_weight_delta": 0.04700399935245514
+ }
+]

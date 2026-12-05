@@ -1,0 +1,32 @@
+{
+  "env": {
+    "run": "20261205-023500",
+    "timezone": "UTC +0000",
+    "python": "3.12.3",
+    "host": "3a5d84525eed",
+    "git_commit": ""
+  },
+  "config": {
+    "lane": "t4_pixels",
+    "phase": "pilot_camera_plumbing",
+    "seed": 40,
+    "seeds": [
+      40
+    ],
+    "synthetic": true,
+    "training": false,
+    "compute": "antioch",
+    "backend": "isaac",
+    "machine": "3a5d84525eed",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "2.3.1",
+    "torch": "2.11.0+cu130",
+    "marker_centroid_tolerance_px": 2.0,
+    "ik_tolerance": 0.002,
+    "purpose": "Verify image/geometry correspondence, not learned transfer",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_memory_bytes": 101973819392
+  }
+}
