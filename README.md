@@ -45,6 +45,16 @@ knowledge through that rotation, with zero task labels?**
 
 ## Results
 
+Headlines, copied from the Summary of [`REPORT.md`](REPORT.md) (all in simulation; each number is checked there):
+- One closed-form rotation beat a random rotation and a shuffled-anchor key in 60 of 60 robot pair-seeds (pre-registered);
+  with the v2 recipe every pair could read the other robot's world state (R² ≥ 0.9 in 60 of 60).
+- Zero task labels: keyed robots succeeded in 67.1% of episodes, against 1.3% with a random rotation and 35.5% for a
+  straight-line controller that knows the goal (v2; pre-registered H2).
+- 20 robots that never existed: the gate deployed 19, and on all 19 the keyed robot beat both baselines (68.1% vs 35.9%).
+- The key is worth about 100 to 300 of the robot's own labels and is fitted in about a millisecond.
+- Real arm kinematics: beat every baseline on UR5e and Franka Panda, not on SO-101. An MLP adapter steers better than the
+  rotation, and a robot's own heads with 1,000 labels beat the key. All negatives are in the report.
+
 See [`REPORT.md`](REPORT.md) for all numbers with links to the saved outputs that produced them,
 and [`evidence/index.html`](evidence/index.html) (open it in a browser) for claim-by-claim traces.
 
@@ -68,12 +78,14 @@ per-row CSVs, events, config) · `analysis/` · `figures/` · `PREREGISTRATION.m
 ## Honest scope
 
 - Everything is in a simple simulator: 2-D planar arms, kinematic joint-velocity control, end-effector-only
-  hazard contact. No physics engine, no real hardware.
+  hazard contact. No physics engine, no real hardware. Lane `t1_3d` uses the published kinematic chains of UR5e, Franka
+  Panda and SO-101 (SO-101 scaled ×2), still kinematics only; lane `t4_pixels` uses synthetic 32×32 camera images.
 - The library robots' value / clearance heads are trained on privileged geometric labels from the simulator
   (shortest path around the hot plate). In a real fleet these would come from RL, human labels or failures;
   the point here is what happens *after* a robot has them.
 - "Heat-map" sensors are a 6×6 radial-basis population code standing in for a coarse camera, not images.
-- The pre-registered recipe (v1) and the improved recipe (v2, chosen after the pilot) are reported separately.
+- The pre-registered recipe (v1) and the improved recipe (v2, chosen after the pilot and after some v1 log lines) are
+  reported separately; exploratory results are labelled as such.
 
 ## AI tools used
 
