@@ -54,7 +54,7 @@ Changes after the first confirmatory run go in an "Amendment" section with time 
   `lanes/t1_3d/analyze_control3d.py`.
 - If it fails: report the per-target table and which baseline the key did not beat.
 
-## Stretch rung entry (5 arms, keyring, read-back gate) — written ~14:15 AEDT, before any stretch run
+## Stretch rung entry (5 arms, keyring, read-back gate) — committed 14:07 AEDT (0d5984b), before any stretch run
 
 - Informed by: the target rung's confirmatory result (SO-101 did not beat the straight line). No stretch pilot has
   been run; the pilot (seed 10) runs alongside the confirmatory seeds and informs nothing.
