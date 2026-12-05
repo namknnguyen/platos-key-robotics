@@ -139,7 +139,24 @@ keeping metric-sensor pairs at 0.97, and cut the median keyed end-effector error
 
 ### 4.5 Stretch: keys without paired calibration poses (exploratory)
 
-STRETCH_PENDING
+Can a new robot be keyed in without visiting the same poses as the library, by matching the two latent
+distributions instead? Design and prediction were written before running (`PREREGISTRATION.md`, addendum B):
+Wasserstein Procrustes (alternate Hungarian matching and Procrustes, 20 random restarts) on two independently
+sampled calibration sets of 512 poses each, v2 seed-3 models, all 30 ordered pairs, scored with the same swap test.
+
+| Key (v2 models, seed 3, 30 ordered pairs) | World-state R², median | Range | Pairs with R² ≥ 0.9 | Pairs where the decoded goal sits nearer the true plate |
+|---|---|---|---|---|
+| Paired calibration poses (Procrustes) | 0.97 | 0.94 to 0.99 | 30 of 30 | 0 of 30 |
+| Unpaired (Wasserstein Procrustes) | −0.82 | −1.25 to 0.18 | 0 of 30 | 13 of 30 |
+
+As predicted, the unpaired key failed. Goal and plate positions are drawn from the same distribution, so the
+matching cannot tell the true key from one that swaps them; in 13 of 30 pairs the decoded goal sits nearer the true
+plate. The other channels fail too: the median end-effector error is 0.45 against 0.03 with paired poses. A likely reason
+is that in this calibration design all three positions are spread almost uniformly over the same square, and the square's
+own rotations and reflections leave that distribution unchanged, so distribution matching has many equally good answers.
+Paired calibration poses are what make the key work here.
+Source: `analysis/stretch/unpaired_summary.csv` (from run `20261205-125950`). The best-restart selection uses an
+approximate matching cost (ERRATA 7).
 
 ### 4.6 Live demo: bring up a robot that has never existed
 

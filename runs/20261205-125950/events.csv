@@ -1,0 +1,7 @@
+run,time,stage,key,value
+20261205-125950,2026-12-05T13:26:48,summary,paired_procrustes_r2_median,0.9676
+20261205-125950,2026-12-05T13:26:48,summary,paired_procrustes_share_r2_ge_0.9,1.0
+20261205-125950,2026-12-05T13:26:48,summary,paired_procrustes_share_goal_hazard_swapped,0.0
+20261205-125950,2026-12-05T13:26:48,summary,unpaired_wasserstein_r2_median,-0.8202
+20261205-125950,2026-12-05T13:26:48,summary,unpaired_wasserstein_share_r2_ge_0.9,0.0
+20261205-125950,2026-12-05T13:26:48,summary,unpaired_wasserstein_share_goal_hazard_swapped,0.4333

@@ -9,3 +9,7 @@
 - `experiments/pilot_keyed_mpc.py D5 A2,B3,F6` (split, no balance/cw): own heads 93%, keyring rotation 53%, ridge 71%, random rotation 2%, straight 34%. Printed to terminal only (not saved) — not cited as a result.
 
 ## Confirmatory (seeds 1, 2)
+
+## Stretch: unpaired keys (exploratory, addendum B), run `20261205-125950`, v2 seed-3 models
+- `analysis/stretch/unpaired_summary.csv`: paired Procrustes R² median 0.968 (30/30 pairs ≥ 0.9); unpaired Wasserstein
+  Procrustes R² median −0.820 (0/30 ≥ 0.9); decoded goal nearer the true plate in 13/30 unpaired pairs. Prediction (failure) confirmed.

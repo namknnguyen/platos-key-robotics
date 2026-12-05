@@ -1,0 +1,19 @@
+{
+ "env": {
+  "run": "20261205-125950",
+  "timezone": "AEDT +1100",
+  "python": "3.11.9",
+  "host": "Nams-MacBook-Air-2.local",
+  "git_commit": "10de64e"
+ },
+ "config": {
+  "stage": "stretch_unpaired",
+  "seed": 3,
+  "restarts": 20,
+  "iters": 30,
+  "calib_new_seed": 9001,
+  "calib_lib_seed": 333,
+  "test_seed": 444,
+  "recipe": "v2 streams=2"
+ }
+}

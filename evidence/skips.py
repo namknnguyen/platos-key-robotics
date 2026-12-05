@@ -12,4 +12,6 @@ SKIPS = [
     ("~Everything runs in a simple simulator", "2", "'2-D' simulator type"),
     ("~sensors are a 6×6 radial-basis", "6", "'6×6' sensor size, traced in section 3"),
     ("~Claude Code (Claude Opus 5.5)", "5.5", "model name"),
+    ("~Source: analysis/stretch/unpaired_summary.csv", "20261205", "run id"),
+    ("~Source: analysis/stretch/unpaired_summary.csv", "7", "ERRATA item number"),
 ]
