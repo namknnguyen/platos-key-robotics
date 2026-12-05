@@ -1,0 +1,11 @@
+run,time,stage,key,value
+20261205-144948,2026-12-05T14:51:59,UR5e_to_Panda,procrustes_r2,0.9711
+20261205-144948,2026-12-05T14:51:59,UR5e_to_Panda,procrustes_r2_official,0.9711
+20261205-144948,2026-12-05T14:51:59,UR5e_to_Panda,random_rot_r2,-0.6854
+20261205-144948,2026-12-05T14:51:59,UR5e_to_Panda,random_rot_r2_official,-0.6854
+20261205-144948,2026-12-05T14:53:04,UR5e_to_Panda,video,floor_demo_UR5e_to_Panda_seed11.mp4
+20261205-144948,2026-12-05T14:53:04,Panda_to_SO101,procrustes_r2,0.9497
+20261205-144948,2026-12-05T14:53:04,Panda_to_SO101,procrustes_r2_official,0.9497
+20261205-144948,2026-12-05T14:53:04,Panda_to_SO101,random_rot_r2,-0.6396
+20261205-144948,2026-12-05T14:53:04,Panda_to_SO101,random_rot_r2_official,-0.6396
+20261205-144948,2026-12-05T14:54:10,Panda_to_SO101,video,floor_demo_Panda_to_SO101_seed11.mp4
