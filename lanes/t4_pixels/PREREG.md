@@ -1,13 +1,15 @@
-# PREREG — lane t4_pixels
+# Preregistration for synthetic pixel transfer, seeds 41 and 42
 
-Write and commit this BEFORE running confirmatory seeds. Pilot-seed results may inform it; say which.
-Changes after the first confirmatory run go in an "Amendment" section with time + reason, never by editing above.
+Recorded on 5 December 2026, before either confirmatory run. The first Git commit containing this version on `t4_branch` supplies the timestamp and permanent identifier. The seed-40 training and transfer pilots informed the design. They suggested that hazard clearance transfers more reliably than goal-related cost. Pilot outputs are excluded from confirmation.
 
-- Committed at (AEDT time + commit id):
-- Question (one sentence):
-- Hypotheses and the exact test for each (metric, comparison, threshold, seeds):
-- Controls / baselines:
-- Seeds: pilot = …, confirmatory = …
-- Fixed settings (recipe flags, budgets, episodes, hyper-parameters):
-- What counts as success / failure for each rung:
-- What we will report if it fails:
+**Question.** For three independently trained pixel world models, does a fitted rotation improve held-out world-state transfer over broken correspondences, and does calibration readback identify when borrowing both task heads is useful?
+
+**Fixed data and training.** Train A2, B3 and C4 from scratch for each of exactly two seeds, 41 and 42. Use the pilot's three fixed 32×32 NumPy cameras (supersample 4), the original arm kinematics, joint sin/cos, measured base-frame EE and RGB. Use distinct models and play per body. Each model has 32 latent coordinates (2 EE, 6 CNN image, 24 joints), hidden width 128, the same 3-layer image encoder, equal weight per sensor group, three-step rollout, consistency and calibration covariance regularization as pilot 40. Train 500 Adam steps, batch 64, initial LR 0.001 with cosine decay. Play uses 192 trajectories of 16 actions, in batches of 16. Mean and scale use training play only. Whitening uses the first 384 of 2,048 seed-777 configurations, successful IK rows per body (IK RNG seed + 99). Initial model and optimizer sampling seed equal the run seed. Body play RNG is 1000 × seed + CRC32(body name) modulo 997 applied to the CRC32 term only. Sample 32 additional diagnostic trajectories using play RNG seed + 10,000. Freeze the trained weights before transferring. Do not select a checkpoint on holdout scores.
+
+**Shared poses and swap.** Generate 1,024 seed-333 configurations once. Use the common IK-valid rows within the first 512 as paired anchors, preserving original indices. Check on 1,000 separately generated seed-444 configurations, common valid rows; IK RNGs are 1 and 2. Fit scale, centering and orthogonal Procrustes using eight world coordinates. On the same anchors fit both controls (random orthogonal map and shuffled pairing; RNG reset to run seed for each). For all six input→probe-owner directions train the probe owner's standard 3,000-update nonlinear world-state probe on its labelled training play. Score aggregate R² over six coordinates on held-out scenes, per-entity R², all-three accuracy within 0.10, and each probe's own-body baseline.
+
+**Gate and task transfer.** Hold each target out of its two-member library. Follow the core GPA, leave-one-out member gate and flagged fallback to both candidates when neither passes. Fit the calibration readback probe for 2,000 updates. Deploy if the worst of the three median Euclidean position errors (goal, hazard, EE) on check poses is ≤0.10. Fit separate standard 3,000-update cost-to-go and clearance heads on pooled library play. Report target-only supervised reference and both controls. Evaluate every target offline on 64 fresh episodes × 17 frames (play RNG seed + 20,000). Target evaluation labels are for scoring only. Core head initialization and sampling use the run seed. Save per-episode and per-pair rows and raw predictions.
+
+**Decision rules.** The floor requires all six target-seed verdicts, twelve ordered-pair-seed comparisons, and a comparison of gate verdict against task transfer. Useful transfer requires both keyed task R² scores to be positive and each strictly above its corresponding random and shuffled scores. Report a two-by-two table (accept/reject by useful/not useful), including empty cells. If there are no accepted cases or no useful cases, report that discrimination remains untested. The alignment target requires Procrustes to strictly beat both controls for every ordered pair in both seeds (12/12). Ties count as misses. Report per-seed counts and ranges, individual pairs and self baselines. These are descriptive fixed criteria; shared robots and scenes make pair-seeds dependent. No significance claim or MPC claim is planned.
+
+**Negative outcomes and failures.** Report every completed seed, comparison and gate fallback. No metric changes, seed replacement or outcome-dependent retries. Infrastructure interruption permits restarting the identical seed and recipe; record the failed attempt. Any later analysis is labelled post hoc. Synthetic observations and results only.
