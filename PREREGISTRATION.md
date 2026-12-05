@@ -62,3 +62,16 @@ gate threshold 0.10, analysis) is unchanged. v2 is tested on fresh seeds 3 and 4
 H1–H4 and α = 0.01. v1 (seeds 1, 2) stays the pre-registered primary test of the v1 recipe and is reported
 in full. Because v2 was chosen after seeing pilot data, v2 results are labelled "post-hoc recipe, fresh seeds".
 v2 runs launched 12:10 AEDT at commit 954e680: `runs/20261205-121047` (seed 3), `runs/20261205-121050` (seed 4).
+
+---
+## Addendum B — stretch: unpaired keys (written 2026-12-05 12:30 AEDT, before running it). Exploratory.
+Question: can a key be fitted without paired calibration poses, by distribution matching
+(Wasserstein Procrustes: alternate Hungarian matching and Procrustes, 20 random orthogonal restarts,
+keep the lowest matching cost)? New robot and library each run an independently sampled calibration set
+(seeds 9001 and 333, 512 states each, no correspondence). Evaluated with the same swap test (held-out set
+seed 444) on v2 seed 3 models, all 30 ordered pairs.
+Prediction (stated before running): it will often fail, because goal and hazard positions are drawn from
+the same distribution, so swapping them (and symmetries of the square workspace) leaves the latent
+distribution unchanged; matching cost cannot tell the true key from a goal↔hazard swap. Metric: share of
+pairs whose unpaired key reaches world-state R² ≥ 0.9, and how often decoded goal is closer to the true
+hazard than to the true goal.
