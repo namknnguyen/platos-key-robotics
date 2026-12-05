@@ -9,6 +9,10 @@ Both groups used the same new robot, practice data, planner and test layouts. Su
 - **Control (own labels):** The robot learned to score routes and hazard clearance from labelled examples in its own practice data.
 - **Experimental (fleet transfer):** The robot used its key to reuse the fleet’s route and clearance predictions, with zero target task labels.
 
+[Watch the 21-second side-by-side replay (MP4)](figures/platos-key-side-by-side.mp4)
+
+The replay shows one selected test after 25 practice runs. Starting from the same pose, the simulated gripper touched the hot plate at step 5 using its own examples and reached the goal safely at step 21 using Plato’s Key. [Recorded outcomes for D5, seed 31, episode 15](runs/20261205-133932/csv/episodes_31_D5_25.csv)
+
 ## Confirmatory results
 
 Run [20261205-133932](runs/20261205-133932/config.json) completed the [registered comparison](PREREG.md) on simulated D5 and F6 arms with seeds 31 and 32. The CPU run took 35 minutes 59 seconds using four workers. All 9,600 episode outcomes were checked against the 48 method summaries and the 24 paired comparisons.
