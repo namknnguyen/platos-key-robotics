@@ -1,0 +1,27 @@
+RUN C:\Users\Arthur\alloyhacksyippie\platos-key-robotics\lanes\t1_3d\runs\20261205-125926
+seed 11 built UR5e (n=6, cart) in 386s  pred1 0.0066  IK ok fit/test 1.000/1.000
+seed 11 built Panda (n=7, sph) in 377s  pred1 0.0054  IK ok fit/test 1.000/1.000
+seed 11 built SO101 (n=5, rbf) in 425s  pred1 0.0067  IK ok fit/test 0.967/0.975
+
+seed 11: R2 of the recipient's world-state probe on keyed donor latents
+method             mlp  procrustes  random_rot  ridge   self  shuffled
+donor recipient                                                       
+Panda Panda        NaN         NaN         NaN    NaN  0.985       NaN
+      SO101      0.983       0.950      -0.640  0.959    NaN    -0.964
+      UR5e       0.979       0.964      -0.910  0.968    NaN    -0.980
+SO101 Panda      0.982       0.968      -1.150  0.973    NaN    -0.685
+      SO101        NaN         NaN         NaN    NaN  0.990       NaN
+      UR5e       0.983       0.973      -0.967  0.977    NaN    -0.853
+UR5e  Panda      0.972       0.971      -0.685  0.974    NaN    -0.894
+      SO101      0.978       0.967      -0.505  0.972    NaN    -0.767
+      UR5e         NaN         NaN         NaN    NaN  0.985       NaN
+
+               r2  err_goal  err_haz  err_ee  acc5_all3
+method                                                 
+mlp         0.979     0.024    0.024   0.025      0.922
+procrustes  0.966     0.032    0.033   0.026      0.710
+random_rot -0.809     0.232    0.228   0.235      0.000
+ridge       0.971     0.031    0.032   0.022      0.761
+self        0.987     0.020    0.020   0.018      0.981
+shuffled   -0.857     0.247    0.236   0.218      0.000
+DONE C:\Users\Arthur\alloyhacksyippie\platos-key-robotics\lanes\t1_3d\runs\20261205-125926 1224s
