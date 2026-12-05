@@ -1,0 +1,39 @@
+﻿RUN C:\Users\Arthur\alloyhacksyippie\platos-key-robotics\lanes\t1_3d\runs\20261205-124341
+python.exe : C:\Users\Arthur\alloyhacksyippie\platos-key-robotics\lanes\t1_3d\wm3d.py:116: UserWarning: Converting a 
+tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+At line:1 char:366
++ ... ython.exe"; & $py lanes\t1_3d\swap3d.py --seeds 10 --tag pilot --thre ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Arthur...ected behavior.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Consider using tensor.detach() first. (Triggered internally at 
+C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  hist.append(dict(step=it, loss=float(loss), rec=float(rec), pred=float(pred / K), cons=float(cons / K), 
+iso=float(il)))
+seed 10 built UR5e (n=6, cart) in 276s  pred1 0.0073  IK ok fit/test 1.000/1.000
+seed 10 built Panda (n=7, sph) in 270s  pred1 0.0055  IK ok fit/test 1.000/1.000
+seed 10 built SO101 (n=5, rbf) in 308s  pred1 0.0069  IK ok fit/test 0.967/0.975
+
+seed 10: R2 of the recipient's world-state probe on keyed donor latents
+method             mlp  procrustes  random_rot  ridge   self  shuffled
+donor recipient                                                       
+Panda Panda        NaN         NaN         NaN    NaN  0.985       NaN
+      SO101      0.983       0.953      -0.773  0.960    NaN    -0.935
+      UR5e       0.979       0.965      -0.693  0.969    NaN    -1.028
+SO101 Panda      0.981       0.968      -0.864  0.970    NaN    -0.999
+      SO101        NaN         NaN         NaN    NaN  0.989       NaN
+      UR5e       0.982       0.973      -1.024  0.976    NaN    -0.836
+UR5e  Panda      0.974       0.973      -1.040  0.974    NaN    -1.026
+      SO101      0.978       0.962      -1.012  0.970    NaN    -1.003
+      UR5e         NaN         NaN         NaN    NaN  0.985       NaN
+
+               r2  err_goal  err_haz  err_ee  acc5_all3
+method                                                 
+mlp         0.980     0.024    0.024   0.025      0.928
+procrustes  0.966     0.033    0.032   0.025      0.716
+random_rot -0.901     0.228    0.237   0.247      0.000
+ridge       0.970     0.032    0.031   0.022      0.742
+self        0.986     0.020    0.020   0.018      0.982
+shuffled   -0.971     0.259    0.223   0.243      0.000
+DONE C:\Users\Arthur\alloyhacksyippie\platos-key-robotics\lanes\t1_3d\runs\20261205-124341 889s

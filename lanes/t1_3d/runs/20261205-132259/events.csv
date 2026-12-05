@@ -1,0 +1,5 @@
+run,time,stage,key,value
+20261205-132259,2026-12-05T13:24:57,control_seed10,UR5e_ring_members,Panda+SO101
+20261205-132259,2026-12-05T13:27:36,control_seed10,Panda_ring_members,UR5e+SO101
+20261205-132259,2026-12-05T13:30:17,control_seed10,SO101_ring_members,UR5e+Panda
+20261205-132259,2026-12-05T13:32:34,end,total_seconds,575.4

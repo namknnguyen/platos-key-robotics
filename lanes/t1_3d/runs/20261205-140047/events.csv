@@ -1,0 +1,6 @@
+run,time,stage,key,value
+20261205-140047,2026-12-05T14:02:25,replay,matches_confirmatory,True
+20261205-140047,2026-12-05T14:02:25,replay,key_episodes_differing,0
+20261205-140047,2026-12-05T14:02:25,pick,n_candidates,39
+20261205-140047,2026-12-05T14:02:25,pick,episode,78
+20261205-140047,2026-12-05T14:02:38,render,video,demo_Panda_seed11_ep78.mp4

@@ -1,0 +1,30 @@
+{
+ "env": {
+  "run": "20261205-143012",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.12.16",
+  "host": "DESKTOP-TSOCRTQ",
+  "git_commit": "d534368"
+ },
+ "config": {
+  "lane": "t1_3d",
+  "rung": "stretch-reduced",
+  "exploratory": true,
+  "post_hoc": true,
+  "arms": [
+   "UR5e",
+   "Panda",
+   "SO101"
+  ],
+  "seeds": [
+   11,
+   12
+  ],
+  "gate": 0.05,
+  "target_runs": {
+   "11": "20261205-133343",
+   "12": "20261205-133346"
+  },
+  "machine": "Windows-11-10.0.26300-SP0"
+ }
+}

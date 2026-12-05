@@ -1,0 +1,84 @@
+{
+ "env": {
+  "run": "20261205-125926",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.12.16",
+  "host": "DESKTOP-TSOCRTQ",
+  "git_commit": "30b7403"
+ },
+ "config": {
+  "seeds": [
+   11
+  ],
+  "arms": {
+   "UR5e": {
+    "n": 6,
+    "scale": 1.0,
+    "heading": 0.0,
+    "modality": "cart",
+    "gain": 1.0
+   },
+   "Panda": {
+    "n": 7,
+    "scale": 1.0,
+    "heading": 1.5707963267948966,
+    "modality": "sph",
+    "gain": 0.9
+   },
+   "SO101": {
+    "n": 5,
+    "scale": 2.0,
+    "heading": 3.141592653589793,
+    "modality": "rbf",
+    "gain": 1.1
+   }
+  },
+  "steps": 3000,
+  "n_fit": 512,
+  "n_test": 1000,
+  "methods": [
+   "procrustes",
+   "ridge",
+   "mlp",
+   "random_rot",
+   "shuffled"
+  ],
+  "threads": 6,
+  "tag": "floor",
+  "compute": "laptop",
+  "lane": "t1_3d",
+  "calib_fit_seed": 333,
+  "calib_test_seed": 444,
+  "calib_train_seed": 777,
+  "recipe": {
+   "zdim": 32,
+   "iso": 1.0,
+   "n_traj": 1000,
+   "T": 40,
+   "split": true,
+   "zw": 12,
+   "balanced": true,
+   "calib_white": true,
+   "streams": 3
+  },
+  "world": {
+   "box_lo": [
+    -0.2,
+    -0.2,
+    0.15
+   ],
+   "box_hi": [
+    0.2,
+    0.2,
+    0.45
+   ],
+   "haz_r": 0.08,
+   "goal_tol": 0.04,
+   "dq": 0.05
+  },
+  "machine": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.2.6"
+ }
+}
