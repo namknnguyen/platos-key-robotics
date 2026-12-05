@@ -1,0 +1,39 @@
+{
+ "env": {
+  "run": "20261205-162951",
+  "timezone": "AUS Eastern Daylight Time +1100",
+  "python": "3.13.5",
+  "host": "LAPTOP-KIH2P8VA",
+  "git_commit": "bda5a49"
+ },
+ "config": {
+  "lane": "t2_rl",
+  "stage": "ppo",
+  "seed": 22,
+  "phase": "confirmatory",
+  "target": "B3",
+  "compute": "laptop",
+  "machine": "AMD64",
+  "python": "3.13.5",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "prepare_run": "20261205-155522",
+  "learning_rate": 0.0003,
+  "updates": 64,
+  "variants": [
+   "scratch",
+   "keyed",
+   "random",
+   "own"
+  ],
+  "envs": 32,
+  "horizon": 80,
+  "rollout": 64,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "epochs": 4,
+  "minibatch": 256,
+  "train_tasks": 1024,
+  "test_tasks": 128
+ }
+}

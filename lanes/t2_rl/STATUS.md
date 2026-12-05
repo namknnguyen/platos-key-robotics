@@ -2,6 +2,8 @@
 
 | Time (AEDT) | Rung | State | Evidence |
 |---|---|---|---|
+| 16:38 | Target | D5 and B3 are verified. B3 keyed and random both achieved 3/384 safe reaches; scratch achieved 2/384. The three F6 seeds are fitting their models. | [Cross-robot results](analysis/fleet.md), [B3 learning curves](figures/B3_learning_curves.png) |
+| 16:22 | Handoff | Owner set a hard 17:00 AEDT cutoff. PR #2 is ready for review. B3 and F6 have compute priority. The extra seed-20 calibration fit was stopped after its source fit; both scratch pilots and all three registered D5 gates are complete. | [Pilot timing](runs/20261205-144308/events.csv), [D5 evidence](RESULTS.md) |
 | 16:14 | Target | All three B3 fits reached 1,500 of 3,000 updates. F6 will reuse each seed's saved A2 model and donor head. The repository smoke test passed. | [Seed 21 events](runs/20261205-155524/events.csv), [22](runs/20261205-155522/events.csv), [23](runs/20261205-155531/events.csv) |
 | 15:55 | Target | Owner approved the post-freeze B3 and F6 extension. Each worker runs B3 and then F6 on its original seed. The D5 floor is banked at `3e7c23d`. | [B3 seed 21](runs/20261205-155524/config.json), [22](runs/20261205-155522/config.json), [23](runs/20261205-155531/config.json) |
 | After freeze | Floor | All 12 registered PPO runs finished. The verifier reproduced checkpoint success and contact rates from individual episodes. Keyed shaping met the primary criterion and increased plate contacts on every seed. | [Results](RESULTS.md), [learning curves](figures/D5_learning_curves.png) |

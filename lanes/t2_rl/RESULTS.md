@@ -34,3 +34,9 @@ python lanes/t2_rl/analyze.py lanes/t2_rl/runs/20261205-154809 lanes/t2_rl/runs/
 The experiment measured early performance on one kinematic arm with contact evaluated at the end effector. Source knowledge came from a simulator-labelled safe-path cost head. Success stayed low. Every variant stayed below 80% safe success at every checkpoint, so time to 80% and compute savings are unmeasured. The three seeds are the independent training replicates. The pooled episode counts describe their outcomes.
 
 The PPO runner, transfer preparation and analysis were written for T2 on 5 December 2026. They reuse the repository's ArmWorld, world-model training, key, head and run-logging code. The two seed-20 scratch runs were exploratory and selected the learning rate.
+
+## Post-freeze extension
+
+**B3, three joints.** With equal practice, the fitted key produced 3 safe reaches in 384 trials, scratch produced 2 and the random key also produced 3. The fitted key beat scratch on one seed and tied on two. Plate contacts increased from 28 with scratch to 78 with keyed shaping. The small D5 success gain did not repeat consistently across seeds on B3. [B3 learning curves](figures/B3_learning_curves.png) · [Verified episode counts](analysis/final_counts.csv)
+
+The cross-robot table includes each arm once its registered gate decisions and all eligible PPO comparisons have been verified. It reports safe reaches, plate contacts, paired differences and the 80% threshold analysis from the saved episode records. [Cross-robot results](analysis/fleet.md) · [Final counts by seed](analysis/final_counts.csv) · [Run IDs and gates](analysis/paired.csv)
