@@ -16,8 +16,9 @@ S = json.load(open(os.path.join(A, "summary.json")))
 
 # ---- Fig 1: control success by condition (deploy targets), bootstrap 95% CI ----
 h2 = S["H2_control"]
+_hd = pd.read_csv(os.path.join(A, "heads_all.csv")); N_FULL = int(_hd[_hd.source == "own"].n_labels_target.max())
 order = [("keyring_procrustes", "Keyed: rotation (ours)", BLUE), ("keyring_ridge", "Keyed: ridge", AQUA), ("keyring_mlp", "Keyed: MLP adapter", AQUA),
-         ("own_labels_full", "Own heads, ~41k labels", ORANGE), ("own_labels_1000", "Own heads, 1,000 labels", ORANGE),
+         ("own_labels_full", f"Own heads, {N_FULL:,} labels", ORANGE), ("own_labels_1000", "Own heads, 1,000 labels", ORANGE),
          ("own_labels_100", "Own heads, 100 labels", ORANGE), ("straight_line_privileged", "Straight line (knows goal)", GRAY),
          ("keyring_shuffled", "Control: shuffled anchors", GRAY), ("keyring_random_rot", "Control: random rotation", GRAY)]
 rows = [(lab, h2[f"ci_{c}"]["mean"], h2[f"ci_{c}"]["lo95"], h2[f"ci_{c}"]["hi95"], col) for c, lab, col in order if f"ci_{c}" in h2]
@@ -43,9 +44,9 @@ curve = own.groupby("n_labels_target").value_r2.median().reset_index()
 curve.to_csv(os.path.join(F, "fig2_label_curve_data.csv"), index=False)
 kz = float(ring.value_r2.median())
 fig, ax = plt.subplots(figsize=(5.2, 3.2))
-ax.plot(curve.n_labels_target, curve.value_r2.clip(lower=-0.1), "-o", color=ORANGE, lw=2, ms=5, label="new robot's own value head, trained on N labels")
+ax.plot(curve.n_labels_target, curve.value_r2, "-o", color=ORANGE, lw=2, ms=5, label="new robot's own value head, trained on N labels")
 ax.axhline(kz, color=BLUE, lw=2, label=f"keyed zero-shot (0 labels): R² {kz:.2f}")
-ax.set_xscale("log"); ax.set_xlabel("labelled states on the new robot (N)"); ax.set_ylabel("value-head R² (held-out)"); ax.set_ylim(-0.1, 1.02)
+ax.set_xscale("log"); ax.set_xlabel("labelled states on the new robot (N)"); ax.set_ylabel("value-head R² (held-out)"); ax.set_ylim(min(-0.1, float(curve.value_r2.min()) - 0.05), 1.02)
 ax.legend(frameon=False, fontsize=8, loc="lower right")
 ax.set_title("What the key is worth in labels (median over robot-seeds that pass the gate)", fontsize=9, color=TXT, loc="left")
 fig.tight_layout(); fig.savefig(os.path.join(F, "fig2_label_curve.png"), dpi=180); plt.close(fig)
@@ -56,8 +57,8 @@ an.to_csv(os.path.join(F, "fig3_anchors_data.csv"), index=False)
 fig, ax = plt.subplots(figsize=(5.2, 3.2))
 for kind, lab, col, ls in [("procrustes", "rotation + scale (closed form)", BLUE, "-"), ("ridge", "ridge (closed form)", AQUA, "--"), ("mlp", "MLP adapter (gradient-trained)", GRAY, ":")]:
     d = an[an.method == kind]
-    ax.plot(d.n_anchor, d.value_r2.clip(lower=-0.5), ls, marker="o", color=col, lw=2, ms=4, label=lab)
-ax.set_xscale("log", base=2); ax.set_xlabel("calibration anchors"); ax.set_ylabel("zero-shot value-head R² (median, all targets)"); ax.set_ylim(-0.5, 1.02)
+    ax.plot(d.n_anchor, d.value_r2, ls, marker="o", color=col, lw=2, ms=4, label=lab)
+ax.set_xscale("log", base=2); ax.set_xlabel("calibration anchors"); ax.set_ylabel("zero-shot value-head R² (median, all targets)"); ax.set_ylim(min(-0.1, float(an[an.method.isin(["procrustes", "ridge", "mlp"])].value_r2.min()) - 0.05), 1.02)
 ax.legend(frameon=False, fontsize=8, loc="lower right")
 ax.set_title("How many calibration poses does a key need?", fontsize=9, color=TXT, loc="left")
 fig.tight_layout(); fig.savefig(os.path.join(F, "fig3_anchors.png"), dpi=180); plt.close(fig)
@@ -68,8 +69,10 @@ mat = sp.groupby(["donor", "recipient"]).r2.mean().unstack()
 mat.to_csv(os.path.join(F, "fig4_swap_matrix_data.csv"))
 fig, ax = plt.subplots(figsize=(4.4, 3.8))
 from matplotlib.colors import LinearSegmentedColormap
-cm = LinearSegmentedColormap.from_list("b", ["#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
-im = ax.imshow(mat.clip(lower=0).values, cmap=cm, vmin=0, vmax=1)
+from matplotlib.colors import TwoSlopeNorm
+# diverging: negative R² (worse than predicting the mean) in orange, 0 = white, 1 = dark blue; no clamping
+cm = LinearSegmentedColormap.from_list("d", ["#a3420f", "#f47230", "#fbd3bd", "#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
+im = ax.imshow(mat.values, cmap=cm, norm=TwoSlopeNorm(vmin=min(-0.05, float(np.nanmin(mat.values))), vcenter=0, vmax=1))
 for i in range(len(mat)):
     for j in range(len(mat)):
         v = mat.values[i, j]
@@ -77,7 +80,7 @@ for i in range(len(mat)):
             ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7.5, color="white" if v > 0.6 else TXT)
 ax.set_xticks(range(len(mat))); ax.set_xticklabels(mat.columns); ax.set_yticks(range(len(mat))); ax.set_yticklabels(mat.index)
 ax.set_xlabel("recipient (reads the key)"); ax.set_ylabel("donor"); ax.grid(False)
-ax.set_title("Swap test: world-state R² through one rotation\n(mean of 2 seeds; C4, E3 = heat-map sensors)", fontsize=9, color=TXT, loc="left")
+ax.set_title(f"Swap test: world-state R² through one rotation\n(mean of {sp.seed.nunique()} seeds; C4, E3 = heat-map sensors)", fontsize=9, color=TXT, loc="left")
 fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
 fig.tight_layout(); fig.savefig(os.path.join(F, "fig4_swap_matrix.png"), dpi=180); plt.close(fig)
 print("figures ->", F)

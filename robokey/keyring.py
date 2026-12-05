@@ -62,9 +62,12 @@ class KeyRing:
             rest = [x for x in names if x != n]
             _, M_r, probe_r = self._ring(rest)
             self.loo[n] = self.readback(procrustes(self.members[n]["Ab"][:self.n_fit], M_r), self.members[n]["Ac"], probe_r)
-        self.accepted = [n for n in names if self.loo[n] <= self.gate] or names
+        self.accepted = [n for n in names if self.loo[n] <= self.gate]
         log(f"[keyring] leave-one-out read-back: " + ", ".join(f"{n}={self.loo[n]:.3f}" for n in names)
             + f"  -> members {self.accepted}")
+        if len(self.accepted) < 2:
+            # fail closed (experiments/main.py v1 fell back to all candidates; see ERRATA 3)
+            raise RuntimeError("no eligible ring: fewer than 2 library robots pass the leave-one-out read-back gate")
         self.keys, self.M, self.probe = self._ring(self.accepted)
         Z = np.concatenate([self.keys[i](self.members[n]["Zw"]) for i, n in enumerate(self.accepted)])
         cat = lambda k: np.concatenate([self.members[n][k] for n in self.accepted])

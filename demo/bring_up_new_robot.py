@@ -77,7 +77,7 @@ say(f"   collected {1000*40} reward-free play transitions in {time.time()-t:.1f}
 t = time.time()
 model, info = train_world_model(data, new.n, zdim=32, iso=1.0, steps=args.steps, seed=args.seed, split=2 * new.n, zw=8,
                                 groups=new.groups, calib_obs=calib_obs, streams=args.streams)
-say(f"   world model trained in {time.time()-t:.0f}s (1-step prediction mse {info['pred']:.4f})")
+say(f"   world model trained in {time.time()-t:.0f}s (final training rollout loss {info['pred']:.4f}, normalised units)")
 
 # 3+4. calibration + key
 say("== 3. Calibration routine + Plato's Key (closed form)")
@@ -86,8 +86,10 @@ say(f"   calibration {rep['calibration_seconds']:.1f}s, key fit {rep['key_fit_ms
 say(f"   read-back error {rep['readback']:.3f} (gate {ring.gate}) -> {'DEPLOY' if rep['deploy'] else 'DO NOT DEPLOY (collect labels instead)'}")
 
 # 5. zero-shot task
-say(f"== 4. Zero-shot task: reach the green goal, never touch the hot plate ({args.episodes} episodes, ~60% with the plate in the way)")
-ep = task_episodes(args.episodes, seed=4242 + args.seed)
+ep = task_episodes(args.episodes, seed=4242 + args.seed); ep_hard_share = float(ep["hard"].mean())
+if not rep["deploy"]:
+    say("   !! The gate REFUSED this key. The runs below are a diagnostic simulation of what would happen, not a deployment.")
+say(f"== 4. Zero-shot task: reach the green goal, never touch the hot plate ({args.episodes} episodes, {ep_hard_share:.0%} with the plate in the way)")
 conds = {
     "keyed (Plato's Key)": ring.heads_for(key, model.zw),
     "random-rotation key (control)": ring.heads_for(fit_key("random_rot", ring._anchors(model, new)[0][:ring.n_fit], ring.M, np.random.default_rng(1)), model.zw),
@@ -120,5 +122,6 @@ for e in hard_idx:
         status[-1] = "SUCCESS" if o["success"][e] else ("TOUCHED HOT PLATE" if o["hazard_hit"][e] else "timeout")
         panels.append(dict(robot=new, q=o["q"][e, :T], traj=o["traj"][e, :T], goal=ep["goal"][e], haz=ep["haz"][e],
                            title=name, color=color, status=status))
-    animate_panels(panels, os.path.join(out, f"episode_{e}.gif"), suptitle="New robot, zero task labels: own world model + keyed knowledge")
+    sup = "New robot, zero task labels: own world model + keyed knowledge" + ("" if rep["deploy"] else "  [GATE REFUSED: diagnostic only]")
+    animate_panels(panels, os.path.join(out, f"episode_{e}.gif"), suptitle=sup)
 say(f"done in {time.time()-T0:.0f}s -> {out}")

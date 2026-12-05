@@ -19,7 +19,15 @@ def load(prefix):
     return pd.concat([pd.read_csv(f) for f in sorted(fs)], ignore_index=True) if fs else None
 
 
-S = {"runs": [os.path.basename(r) for r in runs]}
+S = {"runs": [os.path.basename(r) for r in runs], "checks": {}}
+
+
+def check_unique(df, keys, name):
+    """fail loudly on duplicated rows; record row counts."""
+    dup = int(df.duplicated(keys).sum())
+    if dup:
+        raise SystemExit(f"{name}: {dup} duplicated rows on {keys}")
+    S["checks"][name] = dict(rows=int(len(df)), unique_on=keys)
 
 def boot_diff(a, b, n=10000, seed=0, strata=None):
     """paired bootstrap over episodes of mean(a) - mean(b); returns point, 1st and 99th percentile (one-sided 99% bounds)."""
@@ -48,6 +56,10 @@ METRIC = {"A2", "B3", "D5", "F6"}; HEAT = {"C4", "E3"}
 # ---------------- E1 swap ----------------
 sw = load("swap")
 if sw is not None:
+    check_unique(sw, ["seed", "donor", "recipient", "method"], "swap")
+    exp = {"procrustes", "random_rot", "shuffled", "ridge", "mlp", "self"}
+    if not exp <= set(sw.method):
+        raise SystemExit(f"swap: missing methods {exp - set(sw.method)}")
     sw["pair_type"] = np.where(sw.donor.isin(HEAT) | sw.recipient.isin(HEAT), "involves_heat", "metric_only")
     tab = sw.groupby(["method"]).agg(r2_median=("r2", "median"), r2_mean=("r2", "mean"), acc_all3_median=("acc_all3", "median"),
                                      err_goal_median=("err_goal", "median"), err_haz_median=("err_haz", "median"),
@@ -61,8 +73,9 @@ if sw is not None:
     h1 = {}
     for ctrl in ["random_rot", "shuffled"]:
         c = sw[sw.method == ctrl].set_index(["seed", "donor", "recipient"]).loc[rot.index]
-        wins = int((rot.r2.values > c.r2.values).sum()); n = len(rot)
-        h1[ctrl] = dict(wins=wins, n=n, p_sign_one_sided=float(binomtest(wins, n, 0.5, alternative="greater").pvalue))
+        wins = int((rot.r2.values > c.r2.values).sum()); ties = int((rot.r2.values == c.r2.values).sum()); n = len(rot)
+        # ties count as non-wins (conservative); pairs within a seed share models, so p is approximate
+        h1[ctrl] = dict(wins=wins, ties=ties, n=n, p_sign_one_sided=float(binomtest(wins, n, 0.5, alternative="greater").pvalue))
     # retention vs self (recipient's own latent at the same calibration state)
     selfr2 = sw[sw.method == "self"].set_index(["seed", "recipient"]).r2
     rot_r = rot.reset_index()
@@ -78,16 +91,31 @@ if sw is not None:
     S["H1_swap"] = h1
 
 # ---------------- gate ----------------
-g = load("gate")
+g = load("gate"); FALLBACK = set()
 if g is not None:
     g.to_csv(os.path.join(OUT, "gate_all.csv"), index=False)
-    tg = g[g.kind == "target"][["seed", "robot", "readback_median_err", "accepted", "members"]]
+    tg = g[g.kind == "target"][["seed", "robot", "readback_median_err", "accepted", "members"]].copy()
+    # experiments/main.py falls back to all five candidates when no candidate passes leave-one-out (ERRATA 3)
+    loo = g[g.kind == "member_loo"].groupby(["seed", "target"]).accepted.sum().rename("n_candidates_passing_loo")
+    tg = tg.join(loo, on=["seed", "robot"])
+    tg["ring_fallback_all_candidates"] = tg.n_candidates_passing_loo == 0
     tg.to_csv(os.path.join(OUT, "gate_targets.csv"), index=False)
     S["gate_targets"] = tg.to_dict("records")
+    S["gate_fallback_targets"] = [f"seed{a}_{b}" for a, b in tg[tg.ring_fallback_all_candidates][["seed", "robot"]].values]
+    FALLBACK = set(S["gate_fallback_targets"])
 
 # ---------------- E3 control ----------------
 ct = load("control")
 if ct is not None:
+    check_unique(ct, ["seed", "target", "condition", "episode"], "control")
+    exp = {"keyring_procrustes", "keyring_random_rot", "keyring_shuffled", "keyring_ridge", "keyring_mlp",
+           "keyring_ungated_procrustes", "own_labels_full", "own_labels_1000", "own_labels_100", "straight_line_privileged"}
+    for (s_, t_), d_ in ct.groupby(["seed", "target"]):
+        miss = exp - set(d_.condition)
+        if miss:
+            raise SystemExit(f"control seed {s_} {t_}: missing conditions {miss}")
+        if d_.groupby("condition").size().nunique() != 1:
+            raise SystemExit(f"control seed {s_} {t_}: unequal episode counts")
     ct["stratum"] = ct.seed.astype(str) + "_" + ct.target
     summ = ct.groupby(["condition", "deploy"]).agg(success=("success", "mean"), hazard_hit=("hazard_hit", "mean"), n=("success", "size")).reset_index()
     summ.to_csv(os.path.join(OUT, "control_by_condition_deploy.csv"), index=False)
@@ -108,6 +136,12 @@ if ct is not None:
         if other in piv:
             h2[f"diff_vs_{other}"] = boot_diff(piv["keyring_procrustes"].values, piv[other].values, strata=strata)
     h2["retention_vs_own_full"] = float(piv["keyring_procrustes"].mean() / piv["own_labels_full"].mean())
+    # sensitivity (not pre-registered): drop deploy targets whose ring used the all-candidates fallback
+    keep = ~np.array([f"seed{x}" in FALLBACK for x in piv.stratum])
+    h2["sensitivity_excluding_fallback_rings"] = dict(
+        n_strata=int(pd.Series(strata[keep]).nunique()),
+        **{f"diff_vs_{c}": boot_diff(piv["keyring_procrustes"].values[keep], piv[c].values[keep], strata=strata[keep])
+           for c in ["keyring_random_rot", "keyring_shuffled", "straight_line_privileged"]}) if keep.sum() else None
     S["H2_control"] = h2
     # H4 descriptive
     S["H4_gate"] = ct[ct.condition == "keyring_procrustes"].groupby("deploy").success.mean().to_dict()
@@ -117,6 +151,7 @@ if ct is not None:
 # ---------------- E2 heads ----------------
 hd = load("heads")
 if hd is not None:
+    check_unique(hd, ["seed", "target", "source", "method", "n_labels_target"], "heads")
     hd.to_csv(os.path.join(OUT, "heads_all.csv"), index=False)
     ring = hd[hd.source == "keyring"]
     ring.groupby(["method", "deploy"])[["value_r2", "clear_r2", "danger_auc", "success_auc"]].median().reset_index().to_csv(os.path.join(OUT, "heads_ring_by_method.csv"), index=False)
