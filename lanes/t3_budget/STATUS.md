@@ -1,9 +1,16 @@
-# STATUS — lane t3_budget
+# T3 budget experiment
 
-Update at every gate (13:15 check-in, 14:00 go/no-go, 15:45 freeze). Newest entry on top. Facts only, each with a file.
+Local development branch: `t3_budget`. All experiment files live in this lane.
 
-| Time (AEDT) | Rung (floor/target/stretch) | State (not started / running / banked / failed) | Evidence file | Blockers / asks |
-|---|---|---|---|---|
-| | | not started | | |
+From the repository root, install the repository's requirements, then choose a run:
 
-Owner: _name_ · Agent: _Claude / Codex / …_ · Compute: _laptop / antioch_
+```sh
+python -m lanes.t3_budget.budget --mode pilot
+python -m lanes.t3_budget.budget --mode confirmatory
+```
+
+The pilot runs seed 30 with reduced training and task evaluation. The full run trains one fixed donor library per seed and evaluates all 24 seed/target/budget combinations. It saves both methods' metrics and individual episode outcomes after each completed combination. The final run directory contains `csv/paired.csv` and `budget_curve.png`. A completed confirmatory run also writes `verdict.json`; a null minimum means no tested budget met the registered rule.
+
+The experiment protocol is in [PREREG.md](PREREG.md). The runnable comparison covers the floor in [BRIEF.md](BRIEF.md). Warm-start and puck experiments are pending.
+
+Latest check: [seed-30 pilot completed](RESULTS.md). Full confirmation is pending.
