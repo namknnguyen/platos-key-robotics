@@ -371,8 +371,8 @@ Descriptive, no test; no robot was dropped or re-drawn. Source: `analysis/sweep/
 
 - The gate deployed 19 of 20 robots. It refused robot 2, a 2-link arm that reached only 42% of the calibration poses
   (read-back 0.142); this refusal was predicted before running from a local IK check. Its keyed success was 5%.
-- On all 19 deployed robots, keyed success was higher than both the random-rotation key and the straight-line controller.
-  Mean success: keyed 68.1%, straight line 35.9%, random rotation 2.6%. Plate hits: 16.3%, 62.8% and 27.7%.
+- On all 19 deployed robots, keyed success was higher than both the random-rotation key and the straight-line controller,
+  by at least 13 points over the straight line. Mean success: keyed 68.1%, straight line 35.9%, random rotation 2.6%. Plate hits: 16.3%, 62.8% and 27.7%.
 - Mean keyed success by sensor (deployed robots): Cartesian 80.4% (5 robots), heat-map 70.0% (5), polar 60.1% (9).
 - Per robot (median): world-model training 262 s, calibration 2.1 s, key fit 0.50 ms (at most 0.63 ms), on shared cloud
   CPUs (3 threads per robot, 8 robots at a time).

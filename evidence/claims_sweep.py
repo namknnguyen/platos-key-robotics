@@ -37,6 +37,7 @@ def _(ev):
     S = lambda k, c: ev.js(SJ, k, c)
     return [("On all |19| deployed", ev.js(SJ, "n_deployed_keyed_beats_both")),
             ("was higher than both", Fact(ev.js(SJ, "n_deployed_keyed_beats_both") == ev.js(SJ, "n_deployed"), "beats both on every deployed robot")),
+            ("at least |13| points", pct(min(r.keyed_success - r.straight_success for r in ev.csv(R).itertuples() if r.deploy))),
             ("keyed |68.1|%", pct(S("mean_success_deployed", "keyed"))), ("straight line |35.9|%", pct(S("mean_success_deployed", "straight"))),
             ("random rotation |2.6|%", pct(S("mean_success_deployed", "random_rot"))),
             ("Plate hits: |16.3|%", pct(S("mean_hazard_deployed", "keyed"))), ("|62.8|% and", pct(S("mean_hazard_deployed", "straight"))),

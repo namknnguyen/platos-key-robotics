@@ -59,3 +59,12 @@ Left: (1) v2 runs (`runs/20261205-121047`, `-121050`) finish ~15:15 → `python3
 0 uncovered; publish evidence page; (3) final demo is running (log `demo/logs/final_heat_console.txt`, output `demo/out/<time>/`) →
 copy to `demo/final/`, write §4.6; (4) Summary, README results, PITCH numbers, AUDIT.md, independent audit; (5) merge t1_3d at 15:45.
 Antioch was not used (session creation blocked by the local permission check).
+
+## MAIN update 15:15 AEDT
+Done since 14:10: v2 confirmatory analysed (§4.2), exploratory §4.3, fresh-seed ablation (§4.4, Antioch), head-start race
+(§4.7), 3-D lane integrated (§4.8; PRs #1 and #3 merged), 20-robot sweep (§4.9, Antioch run `20261205-034851`, copied
+back; Antioch session released). Summary, limits, provenance filled. `evidence/build.py` on REPORT.md: 98 claims,
+0 failures, 0 uncovered. Evidence page is `evidence/index.html` (publishing it as an artifact was blocked by the local
+permission check; open it locally or the user can publish it). ERRATA 8–9 added.
+Open: independent audit of REPORT.md (running) → fix findings, log in AUDIT.md; t2_rl draft PR #2 and t3_budget/t4 branches
+not yet proposed for merge; repo stays private until the user says otherwise.
