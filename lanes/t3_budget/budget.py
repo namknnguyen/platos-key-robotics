@@ -3,6 +3,8 @@
 From the repository root: python -m lanes.t3_budget.budget --mode pilot
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import multiprocessing
 from pathlib import Path
 import tempfile
 
@@ -94,9 +96,26 @@ def summarize(frame, cfg, run):
     plt.close(fig)
 
 
+def evaluate_cell(ring, seed, target, budget, cfg):
+    torch.set_num_threads(cfg["threads"])
+    episodes = task_episodes(cfg["episodes"], seed=555 + seed * 100 + TARGETS.index(target))
+    return evaluate(ring, target, budget, seed, episodes, cfg)
+
+
+def library_worker(seed, cfg):
+    torch.set_num_threads(cfg["threads"])
+    ring = build_library(seed, cfg)
+    # All fitted heads and calibration transforms are retained. New-robot
+    # evaluation no longer needs the individual donor training samples.
+    ring.members.clear()
+    return ring
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("pilot", "confirmatory"), required=True)
+    parser.add_argument("--workers", type=int, default=1, choices=range(1, 5),
+                        help="Independent one-thread training/evaluation processes (default: 1)")
     args = parser.parse_args()
     pilot = args.mode == "pilot"
     cfg = dict(lane="t3_budget", mode=args.mode, donors=DONORS, targets=TARGETS,
@@ -104,7 +123,7 @@ def main():
                donor_budget=50 if pilot else 1000, wm_steps=40 if pilot else 3000,
                head_steps=40 if pilot else 3000, episodes=8 if pilot else 200,
                candidates=32 if pilot else 256, recipe=RECIPE, torch=str(torch.__version__),
-               compute="local CPU", threads=1, horizon=3, max_steps=80, penalty=10, margin=0.08)
+               compute="local CPU", workers=args.workers, threads=1, horizon=3, max_steps=80, penalty=10, margin=0.08)
     torch.set_num_threads(cfg["threads"])
     base = LANE / "runs"
     base.mkdir(exist_ok=True)
@@ -115,19 +134,26 @@ def main():
         staged.rename(run)
     print(f"{args.mode} simulated-arm run: {run}", flush=True)
     tables = []
-    for seed in cfg["seeds"]:
-        ring = build_library(seed, cfg)
-        save_json(run, f"library_{seed}", dict(members=ring.accepted, donor_readback=ring.loo))
-        for i, target in enumerate(TARGETS):
-            episodes = task_episodes(cfg["episodes"], seed=555 + seed * 100 + i)
-            for budget in cfg["budgets"]:
-                summary, trials = evaluate(ring, target, budget, seed, episodes, cfg)
-                cell = f"{seed}_{target}_{budget}"
-                save_table(run, f"episodes_{cell}", trials)
-                save_table(run, f"metrics_{cell}", summary)
-                log_event(run, "complete_cell", "cell", cell)
-                print(f"Completed {cell}", flush=True)
-                tables.append(summary)
+    with ProcessPoolExecutor(max_workers=args.workers,
+                             mp_context=multiprocessing.get_context("spawn")) as pool:
+        libraries = {pool.submit(library_worker, seed, cfg): seed for seed in cfg["seeds"]}
+        cells = {}
+        for future in as_completed(libraries):
+            seed = libraries[future]
+            ring = future.result()
+            save_json(run, f"library_{seed}", dict(members=ring.accepted, donor_readback=ring.loo))
+            for target in TARGETS:
+                for budget in cfg["budgets"]:
+                    cell = f"{seed}_{target}_{budget}"
+                    cells[pool.submit(evaluate_cell, ring, seed, target, budget, cfg)] = cell
+        for future in as_completed(cells):
+            cell = cells[future]
+            summary, trials = future.result()
+            save_table(run, f"episodes_{cell}", trials)
+            save_table(run, f"metrics_{cell}", summary)
+            log_event(run, "complete_cell", "cell", cell)
+            print(f"Completed {cell}", flush=True)
+            tables.append(summary)
     summarize(pd.concat(tables, ignore_index=True), cfg, run)
     log_event(run, "end", "status", "complete")
 
