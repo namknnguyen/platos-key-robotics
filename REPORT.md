@@ -6,7 +6,27 @@ evidence page.*
 
 ## Summary
 
-RESULTS_SUMMARY_PENDING
+Separately trained world models of different robot bodies learned the same world up to one rotation, and a new robot
+used the fleet's value and hazard knowledge through that rotation with zero task labels of its own. All of this is in
+simulation.
+
+- **One rotation links different bodies (pre-registered H1, supported).** Six simulated 2-D arms differ in joints, action
+  space and sensors. A key fitted in closed form on shared calibration poses let each robot read another robot's world
+  state in 60 of 60 pair-seeds; with the improved (v2) recipe every pair reached R² ≥ 0.9 (§4.1, §4.2). On the published
+  kinematics of UR5e, Franka Panda and SO-101 the test passed in 12 of 12 pair-seeds, R² 0.950 to 0.973 (§4.8).
+- **A new robot steers with the fleet's knowledge and no task labels (H2, supported).** Keyed robots succeeded in 67.1%
+  of episodes (v2; v1: 61.8%), against 1.3% with a random rotation and 35.5% for a straight-line controller that knows
+  the goal. On real arm kinematics the key beat every baseline on UR5e (62.0%) and Panda (69.2%) but not on SO-101.
+- **The key is worth 100 to 1,000 labels and is fitted in under a millisecond.** A value head trained from scratch needed
+  between 100 and 1,000 of the robot's own labels to match the keyed head (§4.7, exploratory). Fitting the rotation took
+  a median 0.37 ms.
+- **A label-free gate says when to trust a key (v1).** Robots the gate deployed succeeded in 61.8% of episodes, robots it
+  refused in 7.9%; ignoring the gate cut success to 24.0%.
+- **What did not work.** An MLP adapter fitted on the same calibration poses steered better than the rotation (90.5% vs
+  67.1% in v2), at about 5,500 times the fitting cost. The robot's own heads trained on 1,000 labels beat the key (92.0%).
+  Keys without paired calibration poses failed (median R² −0.82). The gate did not flag SO-101's control failure. The
+  pre-registered v1 recipe did not key heat-map robots and its head-start hypothesis (H3) was not supported; v2 fixed
+  both but was chosen after the pilot.
 
 ## 1. The problem and the idea
 
@@ -306,6 +326,37 @@ Source: `analysis/race/race_summary.csv` (run `20261205-144958`, laptop, 4 threa
 time; it does give higher control success (§4.1, §4.2). Building the ring from five members (generalised Procrustes plus
 two pooled heads of 3,000 steps each) took 7 to 19 s. Source: `analysis/race/key_times.csv`.
 
+### 4.8 Real 3-D arm kinematics: UR5e, Franka Panda and SO-101 (lane t1_3d)
+
+A second team lane repeated the swap and control tests on the published kinematic chains of three real arms:
+UR5e (6 joints), Franka Panda (7) and SO-101 (5, geometry scaled ×2 to reach the same workspace). Kinematics only:
+no dynamics, contact, real sensors or hardware; base placement, task and sensor encodings are ours. Both tests were
+pre-registered (`lanes/t1_3d/PREREG.md`) before the confirmatory seeds 11 and 12 ran. Full write-up and sources:
+`lanes/t1_3d/RESULTS.md`.
+
+**Swap test (H1, passes in 12 of 12 pair-seeds).** Through one rotation fitted on 512 calibration poses, each arm reads
+another arm's 3-D world state (goal, hazard, end effector) with R² 0.950 to 0.973. Random-rotation and shuffled-anchor
+controls give −0.505 or lower; an arm reading its own latents gets 0.985 to 0.990. Mean position error through the key:
+goal 3.3 cm, hazard 3.4 cm, end effector 2.5 cm, against 22 to 25 cm for the controls.
+Source: `lanes/t1_3d/analysis/floor_verdict.json`.
+
+**Zero-shot control (H2, passes on 2 of 3 arms, the pre-registered bar).** Each arm plans with value and clearance
+heads trained only on the other two arms' data, reached through the key, with no task labels of its own. H2 holds for
+an arm if the key's success is above all three baselines. Source: `lanes/t1_3d/analysis/target_h2.csv`.
+
+| Target arm (seeds 11 and 12, 400 episodes each) | Key, zero-shot | Straight line | Random rotation | Shuffled anchors | Own labels (reference) | Key − straight line, 95% CI (points) |
+|---|---|---|---|---|---|---|
+| UR5e | 62.0% | 49.8% | 0.5% | 1.8% | 64.8% | +12.2 [+7.5, +17.0] |
+| Franka Panda | 69.2% | 54.2% | 1.2% | 0.0% | 61.5% | +15.0 [+9.2, +21.0] |
+| SO-101 | 45.8% | 50.0% | 0.2% | 0.2% | 67.5% | −4.2 [−9.0, +0.8] |
+
+On UR5e and Panda, heads borrowed from other arms steer about as well as the arm's own labelled heads. SO-101 is a
+negative result: the borrowed heads did worse than the straight-line controller. In a post hoc check (exploratory, run
+`20261205-143012`), the read-back gate deployed all three arms in both seeds (read-back error 2.8 to 3.6 cm, under the
+5 cm threshold fixed before it was computed), so it did not flag SO-101. SO-101's world state translates as accurately as
+the others'; what fails is steering its body with heads learned on other bodies. A position read-back alone is not
+enough to decide when to trust borrowed skills.
+
 ## 5. What is simulated, mocked or limited
 
 - Everything runs in a simple simulator: 2-D planar arms, kinematic joint-velocity control, contact checked
@@ -320,11 +371,22 @@ two pooled heads of 3,000 steps each) took 7 to 19 s. Source: `analysis/race/key
   but they share models. The bootstrap resamples episodes within each robot-seed, not robots.
 - A third head (success detector) is trained and scored in the head tables (`success_auc`) but is not used by
   the planner and is not part of any hypothesis. It is not discussed here.
-- LIMITS_PENDING
+- Sections 4.3 to 4.8 (except the 3-D lane's H1 and H2) are exploratory and descriptive. The fresh-seed ablation,
+  the never-seen-robot sweep and the head-start race were added after the confirmatory results were known, to answer
+  headline questions (cost, labels, unseen bodies); each was written down before it ran (`PREREGISTRATION.md`,
+  addenda C to E), but none was part of the original plan.
+- Three machines ran the experiments: the main laptop (confirmatory runs, race, demo), one Antioch cloud session
+  (ablation and sweep, a newer Python and torch, pandas installed there) and the 3-D lane's Windows laptop. Each run's
+  `config.json` records its environment. Wall-clock times come from shared machines with other jobs running and are rough.
+- The head-start race scores heads on held-out play states, not on control. Its label equivalent holds for this
+  simulator's exact labels; noisier real labels could move it either way.
 
 ## 6. Provenance
 
-PROVENANCE_PENDING
+Every number in this report is checked by `evidence/claims_*.py` against a saved output of the code that produced
+it (`cd evidence && python3 build.py ../REPORT.md --html`); the evidence page shows each claim with the value
+highlighted in its file. The finding → code → run → raw-output table is `PROVENANCE.md`. Pipeline problems and their
+effect on results are in `ERRATA.md`; audits are in `AUDIT.md`.
 
 ## AI tools used
 

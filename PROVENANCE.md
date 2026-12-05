@@ -1,7 +1,7 @@
 # Provenance
 
 Every number in `REPORT.md` is checked by `evidence/claims_*.py` against the files below
-(`cd evidence && python3 build.py ../REPORT.md --html`). Times are AEDT (UTC+11). Raw run folders are never edited.
+(`cd evidence && python3 build.py ../REPORT.md --html`). Times are AEDT (UTC+11), except run ids made on Antioch, which are UTC (ERRATA 8). Raw run folders are never edited.
 
 | Findings | Code (commit) | Run ID, date | Raw outputs | Analysis output | Re-checked by |
 |---|---|---|---|---|---|
@@ -9,6 +9,10 @@ Every number in `REPORT.md` is checked by `evidence/claims_*.py` against the fil
 | v1 confirmatory H1–H4 + exploratory (§4.1, §4.3) | `experiments/main.py` at `d56db6b` (pre-registered); `experiments/analyze.py` | `20261205-114143` (seed 1), `20261205-114144` (seed 2), launched 11:41 | `runs/<id>/csv/{swap,gate,heads,control,anchors,ring,finetune}_seed*.csv`, `events.csv`, `config.json` | `analysis/v1/` | `evidence/claims_v1.py` |
 | v2 confirmatory H1–H4 + exploratory (§4.2, §4.3) | `experiments/main.py --streams 2` at `954e680` | `20261205-121047` (seed 3), `20261205-121050` (seed 4), launched 12:10 | same layout | `analysis/v2/` | `evidence/claims_v2.py` |
 | Stretch: unpaired keys (§4.5, exploratory) | `experiments/stretch_unpaired.py`, `experiments/analyze_stretch.py` | `20261205-125950` (seed 3 models) | `runs/20261205-125950/csv/unpaired_seed3.csv` | `analysis/stretch/` | `evidence/claims_stretch.py` |
+| Recipe ablation on fresh seeds (§4.4, exploratory, addendum C) | `experiments/ablation_swap.py` at `d20fe97`; `experiments/analyze_extra.py ablation` | `20261205-033455` (UTC; Antioch), seeds 5–6 | `runs/20261205-033455/csv/`, `events.csv`, `config.json` | `analysis/ablation/recipe_fresh_seeds.csv` | `evidence/claims_ablation.py` |
+| Head-start race (§4.7, exploratory, addendum E) | `experiments/headstart_race.py` at `2f329b6`; `experiments/analyze_extra.py race`; `experiments/figures_extra.py race` | `20261205-144958` (laptop), v2 seed-3 cached ring | `runs/20261205-144958/csv/{race,keytimes}.csv`, `runs/headstart_race.log` | `analysis/race/`, `figures/race/` | `evidence/claims_race.py` |
+| Real 3-D arm kinematics (§4.8; lane t1_3d) | `lanes/t1_3d/swap3d.py`, `control3d.py`, `gate3d.py`, `analyze3d.py`, `analyze_control3d.py` (PREREG `30b7403`, `64a3547`) | floor `20261205-125926`/`-125929`, target `20261205-133343`/`-133346`, gate `20261205-143012` (Windows laptop) | `lanes/t1_3d/runs/<id>/csv/` | `lanes/t1_3d/analysis/` | `evidence/claims_t1_3d.py`; lane write-up `lanes/t1_3d/RESULTS.md` |
+| Summary and limits | — | — | — | the files above | `evidence/claims_summary.py` |
 | Live demo (§4.6) | `demo/bring_up_new_robot.py`, `robokey/keyring.py` | `demo/final/` | `demo/final/summary.json`, `console.txt`, GIFs | — | `evidence/claims_demo.py` |
 | Unit tests | `tests/test_geodesic.py`, `tests/test_keys.py` | 2026-12-05 | `tests/out/*.txt` | — | `evidence/claims_method.py` |
 | External facts | — | accessed 2026-12-05 | `sources/SOURCES.md` | — | quoted, not recomputed |

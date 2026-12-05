@@ -24,3 +24,11 @@
    pick the best of 20 restarts is computed with the last Hungarian assignment and the rotation updated after it, so it
    is an upper bound on that restart's matching cost rather than the exact cost. It affects only which restart is kept.
    The run was not restarted; the stretch is exploratory and reported with this note.
+8. **2026-12-05 15:05, pre-registration timestamps.** The headers of addenda C, D and E in `PREREGISTRATION.md` give
+   14:35, 14:50 and 14:58 AEDT, but git records the commits at 14:34:35 (`d20fe97`), 14:48:38 (`12cb757`) and
+   14:49:50 (`2f329b6`). The git times are the true ones (the header times were typed ahead). Each commit still precedes
+   its run: ablation `20261205-033455` (03:34:55 UTC = 14:34:55 AEDT), sweep `20261205-034851` (14:48:51 AEDT), race
+   `20261205-144958` (14:49:58 AEDT). The addendum text is left unchanged.
+9. **2026-12-05 15:05, Antioch runs: commit recorded in a different field.** The Antioch copy of the code is synced
+   without `.git`, so `env.git_commit` is empty in the ablation and sweep run configs. The commit is recorded instead in
+   `config.code_commit`, passed at launch (`d20fe97` for the ablation, `12cb757` for the sweep). No result changes.
