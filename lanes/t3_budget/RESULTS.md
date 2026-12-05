@@ -9,17 +9,6 @@ Both groups used the same new robot, practice data, planner and test layouts. Su
 - **Control (own labels):** The robot learned to score routes and hazard clearance from labelled examples in its own practice data.
 - **Experimental (fleet transfer):** The robot used its key to reuse the fleet’s route and clearance predictions, with zero target task labels.
 
-| Practice trajectories | Control successes | Experimental successes | Difference (out of 800) |
-|---:|---:|---:|---:|
-| 25 | 241 | 345 | +104 |
-| 50 | 418 | 456 | +38 |
-| 100 | 578 | 534 | -44 |
-| 250 | 705 | 542 | -163 |
-| 500 | 729 | 542 | -187 |
-| 1,000 | 739 | 524 | -215 |
-
-![Difference in successful reaches between methods at six practice budgets](control_comparison.png)
-
 ## Confirmatory results
 
 Run [20261205-133932](runs/20261205-133932/config.json) completed the [registered comparison](PREREG.md) on simulated D5 and F6 arms with seeds 31 and 32. The CPU run took 35 minutes 59 seconds using four workers. All 9,600 episode outcomes were checked against the 48 method summaries and the 24 paired comparisons.
