@@ -1,0 +1,76 @@
+{
+ "env": {
+  "run": "20261205-162328",
+  "timezone": "AEDT +1100",
+  "python": "3.11.9",
+  "host": "Nams-MacBook-Air-2.local",
+  "git_commit": "cb8ddd6"
+ },
+ "config": {
+  "dim": "3d",
+  "seed": 50,
+  "train": null,
+  "episodes": null,
+  "steps": 3000,
+  "n_traj": 1000,
+  "threads": 2,
+  "compute": "laptop",
+  "smoke": false,
+  "lane": "t5_body",
+  "status": "exploratory",
+  "robots": [
+   "SO101",
+   "SO101_cart",
+   "UR5e",
+   "Panda",
+   "xArm6"
+  ],
+  "pairs": [
+   [
+    "SO101",
+    "SO101_cart",
+    "same_body_other_sensor"
+   ],
+   [
+    "UR5e",
+    "xArm6",
+    "similar_body"
+   ],
+   [
+    "xArm6",
+    "UR5e",
+    "similar_body"
+   ]
+  ],
+  "ring": {
+   "SO101": [
+    "UR5e",
+    "Panda"
+   ]
+  },
+  "mpc": {
+   "n_cand": 256,
+   "H": 3,
+   "lam": 10.0,
+   "margin": 0.04,
+   "T": 80
+  },
+  "episodes_used": 100,
+  "recipe": {
+   "zdim": 32,
+   "zw": 12,
+   "streams": 3,
+   "balanced": true,
+   "calib_white": true,
+   "iso": 1.0
+  },
+  "calib_fit_seed": 333,
+  "calib_test_seed": 444,
+  "body_fit_seed": 333,
+  "body_test_seed": 444,
+  "task_seed_base": 555,
+  "machine": "macOS-26.3-arm64-arm-64bit",
+  "torch": "2.7.1",
+  "numpy": "1.26.4"
+ }
+}

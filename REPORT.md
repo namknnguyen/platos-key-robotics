@@ -450,6 +450,36 @@ design was pre-registered before any T3 seed (`lanes/t3_budget/PREREG.md`). Full
 
 ![Practice budget: key vs own labels](lanes/t3_budget/runs/20261205-133932/budget_curve.png)
 
+### 4.12 Borrowing a whole world model, body included (lane t5_body, exploratory)
+
+The key moves only the world part of the latent; each robot's body part (its joints) has always stayed its own. A sixth
+lane, added after the main results and therefore exploratory, asked whether the body part can be keyed too, so that a
+robot can plan with another robot's whole world model. The recipient encodes its own observation; a world key (fitted on
+the calibration poses, as before) and a body key (orthogonal Procrustes plus scale on the body latents of 512 matched joint
+configurations) map it into the donor's frame; the donor's latent dynamics and the donor's heads do the planning. Zero
+task labels. Seeds 50 and 51, plan and bars written before any run (`lanes/t5_body/PREREG.md`); 100 task episodes per
+recipient-seed, the same episodes in every condition. Full write-up: `lanes/t5_body/RESULTS.md`.
+
+- **Same body, other sensor (2-D): the whole world model transfers.** The fleet's D5 arm with each of the three sensors
+  (6 ordered pairs, 2 seeds). Steering with the donor's whole world model succeeded in 59.4% of episodes, against 34.3%
+  when the body key was replaced by a random rotation, 1.4% with both keys random and 35.7% for the straight line. It
+  beat all three in 12 of 12 pair-seeds and came within 10 points of the main method (own dynamics, donor heads: 62.8%)
+  in 10 of 12. Through the keys, the donor's dynamics predicted the recipient's end effector 5 steps ahead with a mean
+  error of 0.074 workspace units, against 0.737 with random keys and 0.186 for predicting no motion (its own model: 0.045).
+- **Similar but different arms (2-D).** B3 and E3 (both 3 links; different link lengths, base, gain and sensor; 2
+  ordered pairs, 2 seeds): 49.5% against 34.5% for the straight line, beating both random-key conditions and the
+  straight line in 4 of 4 pair-seeds. Body read-back R² was 0.91 to 0.96.
+- **SO-101 (3-D, seed 50 only).** Heads borrowed from a body-matched SO-101 twin with a Cartesian sensor succeeded in
+  66.0% of episodes, against 60.0% for heads from the UR5e + Panda ring (one seed, 100 episodes; own labels 80.0%,
+  straight line 49.0%). Its borrowed whole world model only matched the straight line (49.0%).
+- **Where it did not transfer.** The pre-set body read-back bar (R² ≥ 0.9) was missed for the same-body D5 pairs (0.81 to 0.86,
+  against −0.77 or lower for both controls). Between two different real 6-joint arms (UR5e and xArm6, 3-D, seed 50) the
+  body key did not hold (read-back R² 0.17 and 0.18) and the borrowed world model failed (1% and 2% success). Both
+  deviations were decided before any result existed, because the laptop was overloaded: 3-D used seed 50 only, and 2-D
+  used 100 episodes per recipient-seed instead of 200.
+
+![Body transfer: steering with another robot's whole world model](lanes/t5_body/figures/body_control.png)
+
 ### 4.13 Keyed reward shaping for reinforcement learning (lane t2_rl)
 
 A fifth lane asked whether the fleet's keyed knowledge speeds up reinforcement learning on a new arm. PPO trained each

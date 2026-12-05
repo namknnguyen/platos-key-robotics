@@ -1,0 +1,96 @@
+{
+ "env": {
+  "run": "20261205-162301",
+  "timezone": "AEDT +1100",
+  "python": "3.11.9",
+  "host": "Nams-MacBook-Air-2.local",
+  "git_commit": "cb8ddd6"
+ },
+ "config": {
+  "dim": "2d",
+  "seed": 51,
+  "train": null,
+  "episodes": null,
+  "steps": 3000,
+  "n_traj": 1000,
+  "threads": 2,
+  "compute": "laptop",
+  "smoke": false,
+  "lane": "t5_body",
+  "status": "exploratory",
+  "robots": [
+   "D5cart",
+   "D5polar",
+   "D5heat",
+   "B3",
+   "E3"
+  ],
+  "pairs": [
+   [
+    "D5cart",
+    "D5polar",
+    "same_body_other_sensor"
+   ],
+   [
+    "D5cart",
+    "D5heat",
+    "same_body_other_sensor"
+   ],
+   [
+    "D5polar",
+    "D5cart",
+    "same_body_other_sensor"
+   ],
+   [
+    "D5polar",
+    "D5heat",
+    "same_body_other_sensor"
+   ],
+   [
+    "D5heat",
+    "D5cart",
+    "same_body_other_sensor"
+   ],
+   [
+    "D5heat",
+    "D5polar",
+    "same_body_other_sensor"
+   ],
+   [
+    "B3",
+    "E3",
+    "similar_body"
+   ],
+   [
+    "E3",
+    "B3",
+    "similar_body"
+   ]
+  ],
+  "ring": {},
+  "mpc": {
+   "n_cand": 256,
+   "H": 3,
+   "lam": 10.0,
+   "margin": 0.08,
+   "T": 80
+  },
+  "episodes_used": 100,
+  "recipe": {
+   "zdim": 32,
+   "zw": 8,
+   "streams": 2,
+   "balanced": true,
+   "calib_white": true,
+   "iso": 1.0
+  },
+  "calib_fit_seed": 333,
+  "calib_test_seed": 444,
+  "body_fit_seed": 333,
+  "body_test_seed": 444,
+  "task_seed_base": 555,
+  "machine": "macOS-26.3-arm64-arm-64bit",
+  "torch": "2.7.1",
+  "numpy": "1.26.4"
+ }
+}
