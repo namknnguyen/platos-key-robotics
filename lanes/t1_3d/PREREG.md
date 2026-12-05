@@ -30,3 +30,26 @@ Changes after the first confirmatory run go in an "Amendment" section with time 
   (5 arms + keyring + read-back gate) get their own pre-registration entry below before they run.
 - What we will report if it fails: the per-pair table (R² and errors for every method) and which pairs / sensors
   fail, especially pairs involving the SO-101's RBF ("camera-like") sensor, the known weak case in 2-D.
+
+## Target rung entry (zero-shot control) — written 13:35 AEDT, before any confirmatory control run
+
+- Informed by: the control pilot (seed 10, run `20261205-132259`, exploratory). No settings were changed after it;
+  the primary metric below is overall success, as in the brief. The pilot showed key > straight line by 5–10 points
+  overall and ~20 points on hard episodes, with many hazard hits (~30%) for every controller.
+- Question: can a new arm reach a goal around a hazard zero-shot, using value + clearance heads that were trained only
+  on OTHER arms' play data and reached through one Procrustes key?
+- Setup (`control3d.py`, fixed): for each target arm in {UR5e, Panda, SO101}, the library ring = the other two arms
+  (GPA frame); value + clearance heads trained on the ring members' play data in that frame; the target's key into
+  the ring = Procrustes on 512 calibration anchors (seed 333). Random-shooting MPC in the target's own world model:
+  256 candidates, horizon 3, λ = 10, clearance margin 0.04 m (the core's 0.08 m scaled by hazard radius 0.08/0.15),
+  80 steps. 200 episodes per target per seed (task seed 555 + 100·seed + target index), ~60% "hard" (hazard on the
+  straight line). World models are the confirmatory floor models (seeds 11, 12, cached).
+- **H2 (target).** Pool seeds 11 and 12 (400 episodes per target). For a target arm, H2 holds if the success rate of
+  `keyring_procrustes` is **greater than** each of `keyring_random_rot`, `keyring_shuffled` and `straight_line`.
+  **Pass = H2 holds on at least 2 of the 3 target arms** (the brief's "≥ 2 target arms"). All 3 are reported.
+- H2b (reported, no threshold): the same comparisons on hard episodes only; hazard-hit and timeout rates; paired
+  bootstrap 95% CI (2,000 resamples of episodes) of key − straight-line success per target.
+- H2c (reported, no threshold): key vs `own_labels_full` (heads trained on the target's own labelled play data).
+- Script: `python lanes/t1_3d/control3d.py --seeds 11 --tag target` and `--seeds 12` (run in parallel), then
+  `lanes/t1_3d/analyze_control3d.py`.
+- If it fails: report the per-target table and which baseline the key did not beat.
