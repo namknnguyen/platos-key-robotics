@@ -14,4 +14,6 @@ SKIPS = [
     ("~Claude Code (Claude Opus 5.5)", "5.5", "model name"),
     ("~Source: analysis/stretch/unpaired_summary.csv", "20261205", "run id"),
     ("~Source: analysis/stretch/unpaired_summary.csv", "7", "ERRATA item number"),
+    ("~Runs 20261205-114143 (seed 1)", "20261205", "run id"), ("~Runs 20261205-114143 (seed 1)", "1", "seed label"),
+    ("~Runs 20261205-114143 (seed 1)", "2", "seed label"),
 ]

@@ -1,0 +1,70 @@
+{
+ "robot": {
+  "links": [
+   0.55,
+   0.5,
+   0.45,
+   0.3
+  ],
+  "base": [
+   -0.75,
+   0.6
+  ],
+  "theta": -0.6,
+  "gain": 1.0,
+  "modality": "heat"
+ },
+ "library": "A2,B3,C4,D5,E3,F6",
+ "ring_members": [
+  "A2",
+  "B3",
+  "C4",
+  "D5",
+  "E3",
+  "F6"
+ ],
+ "ring_loo_readback": {
+  "A2": 0.03421167166469079,
+  "B3": 0.06596185066654553,
+  "C4": 0.053394355109935475,
+  "D5": 0.0371232961517545,
+  "E3": 0.04878666364843956,
+  "F6": 0.06089394130083389
+ },
+ "key": {
+  "method": "procrustes",
+  "n_anchors": 512,
+  "ik_ok": 1.0,
+  "readback": 0.050384630377579176,
+  "deploy": true,
+  "calibration_seconds": 1.829874038696289,
+  "key_fit_ms": 1.0478496551513672
+ },
+ "wm_info": {
+  "train_seconds": 634.760134935379,
+  "step": 2999,
+  "loss": 0.1909601390361786,
+  "rec": 0.039566054940223694,
+  "pred": 0.05335472524166107,
+  "cons": 0.003956194967031479,
+  "iso": 0.05836792662739754
+ },
+ "results": {
+  "keyed (Plato's Key)": {
+   "success": 0.67,
+   "hazard_hit": 0.07,
+   "hard_success": 0.5901639344262295
+  },
+  "random-rotation key (control)": {
+   "success": 0.0,
+   "hazard_hit": 0.2,
+   "hard_success": 0.0
+  }
+ },
+ "straight": {
+  "success": 0.4,
+  "hazard_hit": 0.6
+ },
+ "episodes": 100,
+ "total_seconds": 1090.1151449680328
+}

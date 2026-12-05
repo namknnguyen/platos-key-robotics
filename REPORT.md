@@ -105,21 +105,21 @@ one frame to 7.98e-17 (`tests/test_keys.py`).
 
 Runs `20261205-114143` (seed 1) and `20261205-114144` (seed 2); analysis `analysis/v1/` (`summary.json`).
 
-**H1 (swap test): supported.** The rotation key beat the random-rotation control and the shuffled-anchor control in
+**H1, v1 (swap test): supported.** The rotation key beat the random-rotation control and the shuffled-anchor control in
 60 of 60 pair-seeds each (one-sided sign test p = 8.7e-19; pairs within a seed share models, so p is approximate).
 World-state R² through the rotation: median 0.97 (minimum 0.95) over the 24 pair-seeds between metric-sensor robots,
 median 0.56 over the 36 involving a heat-map robot.
 
-**Gate.** The read-back gate deployed all 8 metric-sensor target-seeds (read-back 0.036–0.085) and refused all 4
+**Gate, v1.** The read-back gate deployed all 8 metric-sensor target-seeds (read-back 0.036–0.085) and refused all 4
 heat-map target-seeds (0.196–0.362). For seed 1, A2's ring fell back to all five candidates (ERRATA 3).
 
-**H2 (zero-shot control): supported.** On the 8 deployed target-seeds × 200 episodes, the keyed rotation heads
+**H2, v1 (zero-shot control): supported.** On the 8 deployed target-seeds × 200 episodes, the keyed rotation heads
 succeeded in 61.8% of episodes (95% interval 59.5–64.0%), against 1.4% (random rotation), 0.9% (shuffled anchors) and
 37.1% (privileged straight line). Lower 99% bounds of the differences: +57.6, +58.2 and +20.9 points. Without the
 fallback target the differences stay positive (lower bounds +62.1, +63.0, +25.9 points; 7 target-seeds).
 The keyed robot hit the plate in 14.4% of episodes against 61.1% for the straight line.
 
-| Condition (8 deployed target-seeds, 1,600 episodes) | Success | Plate hits |
+| Condition (deployed target-seeds × 200 episodes) | v1 success | v1 plate hits |
 |---|---|---|
 | Keyed rotation, zero labels | 61.8% | 14.4% |
 | Keyed ridge, zero labels | 64.2% | 10.8% |
@@ -130,13 +130,13 @@ The keyed robot hit the plate in 14.4% of episodes against 61.1% for the straigh
 | Ungated ring (all five sources) | 24.0% | 50.7% |
 | Straight line (knows the goal) | 37.1% | 61.1% |
 
-**H3 (head start): not supported.** The keyed value head beat a head trained on 100 of the robot's own labels in 3 of
-8 deployed target-seeds (median R² 0.92 vs 0.93). Measured as labels, the key was worth 100 labels in 4 target-seeds
-and 300 in the other 4 (`analysis/v1/label_equivalent.csv`).
+**H3, v1 (head start): not supported.** The keyed value head beat a head trained on 100 of the robot's own labels in 3 of
+8 deployed target-seeds (median R² 0.92 vs 0.93). Measured as labels, the key was worth 100 labels in 5 target-seeds
+and 300 in the other 3 (`analysis/v1/label_equivalent.csv`).
 
-**H4 (gate validity, descriptive).** Keyed-rotation success was 61.8% on deployed targets and 7.9% on refused ones.
+**H4, v1 (gate validity, descriptive).** Keyed-rotation success was 61.8% on deployed targets and 7.9% on refused ones.
 
-Two results go against the Plato's-Key picture: a small MLP adapter fitted on the same 512 calibration poses beat
+In v1, two results go against the Plato's-Key picture: a small MLP adapter fitted on the same 512 calibration poses beat
 the rotation (84.8% vs 61.8% success), and it also worked on the refused heat-map robots (87.6%). The calibration
 anchors carry the transfer; in v1 a single rotation is not enough for every sensor.
 
@@ -197,7 +197,20 @@ approximate matching cost (ERRATA 7).
 
 ### 4.6 Live demo: bring up a robot that has never existed
 
-DEMO_PENDING
+`demo/bring_up_new_robot.py` brings up a robot that is not in the fleet: 4 links (0.55, 0.5, 0.45, 0.3), base at
+(−0.75, 0.6), a heat-map sensor. The library is the v2 fleet of seed 3; all six robots passed the leave-one-out
+read-back gate (0.034–0.066) and joined the KeyRing. The recorded run (`demo/final/`, one run, descriptive only):
+
+1. The new robot collected 40,000 reward-free play transitions and trained its own world model (3,000 steps, 635 s on
+   the laptop while other experiments were running).
+2. It ran the calibration routine with its own IK (1.8 s, every pose reached) and fitted the key in 1.0 ms.
+3. Read-back error 0.050, under the 0.10 gate: deploy.
+4. On 100 task episodes (61% with the plate in the way) it succeeded in 67% with zero task labels and hit the plate in
+   7%. The same robot with a random-rotation key succeeded in 0% (plate hits 20%); the straight-line controller that
+   knows the goal succeeded in 40% (plate hits 60%).
+
+The GIFs (`demo/final/episode_*.gif`) show the first three episodes with the plate in the way, keyed robot next to the
+random-rotation control; they were not selected by outcome.
 
 ## 5. What is simulated, mocked or limited
 
