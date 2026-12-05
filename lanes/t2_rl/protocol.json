@@ -1,0 +1,6 @@
+{
+  "seeds": [21, 22, 23],
+  "targets": ["D5", "B3", "F6"],
+  "updates": 64,
+  "learning_rate": 0.0003
+}
