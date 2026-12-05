@@ -1,0 +1,5 @@
+run,time,stage,key,value
+20261205-164631,2026-12-05T16:47:14,critic_init,critic_initialization_seconds,24.365687500016065
+20261205-164631,2026-12-05T16:48:45,critic_init,completed_steps,131072
+20261205-164631,2026-12-05T16:50:15,scratch,completed_steps,131072
+20261205-164631,2026-12-05T16:50:15,stretch,complete,True

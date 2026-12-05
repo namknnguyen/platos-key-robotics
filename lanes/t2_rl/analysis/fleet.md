@@ -6,6 +6,9 @@ Each accepted target and seed received 131,072 training steps per variant and 12
 |---|---:|---:|---:|---:|---:|
 | [D5](../figures/D5_learning_curves.png) | 384 | 2 / 24 | 14 / 94 | 3 / 56 | 16 / 58 |
 | [B3](../figures/B3_learning_curves.png) | 384 | 2 / 28 | 3 / 78 | 3 / 38 | 6 / 82 |
+| F6 | 0 | No completed comparison | — | — | — |
+
+**Incomplete at the handoff cutoff:** F6 seed 21 (fit incomplete), F6 seed 22 (fit incomplete), F6 seed 23 (fit incomplete). The table counts completed comparisons.
 
 Keyed shaping beat scratch on **4 of 6** evaluated target–seed pairs. The median paired change in safe success was +1.17 percentage points (range +0.00 to +4.69).
 

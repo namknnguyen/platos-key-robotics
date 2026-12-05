@@ -103,7 +103,7 @@ def fleet(through, snapshot=False):
     if not incomplete.empty:
         listing = ", ".join(f"{r.target} seed {r.seed} ({r.status})" for r in incomplete.itertuples())
         report.extend(["", f"**Incomplete at the handoff cutoff:** {listing}. "
-                       "The counts below cover completed comparisons only."])
+                       "The table counts completed comparisons."])
     report += ["", f"Keyed shaping beat scratch on **{int((gain > 0).sum())} of {len(gain)}** "
                f"evaluated target–seed pairs. The median paired change in safe success was "
                f"{gain.median():+.2f} percentage points (range {gain.min():+.2f} to {gain.max():+.2f}).",

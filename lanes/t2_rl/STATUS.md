@@ -2,6 +2,8 @@
 
 | Time (AEDT) | Rung | State | Evidence |
 |---|---|---|---|
+| Final handoff before 17:00 | Stretch | All three exploratory D5 critic pairs completed and the scratch results reproduced. D5 and B3 are banked. F6 was stopped at the owner's request. | [Critic outcomes and timings](analysis/critic.md), [cross-robot results](analysis/fleet.md), [follow-up merge request](https://github.com/namknnguyen/platos-key-robotics/pull/10) |
+| 16:49 | Target | Owner stopped F6 during world-model fitting. All three workers exited before a calibration or policy comparison. PR #2 merged the complete D5/B3 results. PR #10 carries the post-merge records. | [Merged D5/B3 PR](https://github.com/namknnguyen/platos-key-robotics/pull/2), [follow-up PR](https://github.com/namknnguyen/platos-key-robotics/pull/10), [case status](analysis/paired.csv) |
 | 16:38 | Target | D5 and B3 are verified. B3 keyed and random both achieved 3/384 safe reaches; scratch achieved 2/384. The three F6 seeds are fitting their models. | [Cross-robot results](analysis/fleet.md), [B3 learning curves](figures/B3_learning_curves.png) |
 | 16:22 | Handoff | Owner set a hard 17:00 AEDT cutoff. PR #2 is ready for review. B3 and F6 have compute priority. The extra seed-20 calibration fit was stopped after its source fit; both scratch pilots and all three registered D5 gates are complete. | [Pilot timing](runs/20261205-144308/events.csv), [D5 evidence](RESULTS.md) |
 | 16:14 | Target | All three B3 fits reached 1,500 of 3,000 updates. F6 will reuse each seed's saved A2 model and donor head. The repository smoke test passed. | [Seed 21 events](runs/20261205-155524/events.csv), [22](runs/20261205-155522/events.csv), [23](runs/20261205-155531/events.csv) |

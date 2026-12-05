@@ -1,0 +1,3 @@
+run,seed,target,variant,seconds,gpu_minutes,success,hazard_rate,steps_to_80,seconds_to_80
+20261205-164631,22,D5,critic_init,115.70816039998317,0,0.0078125,0.109375,,
+20261205-164631,22,D5,scratch,89.83627380002872,0,0.0,0.0234375,,
